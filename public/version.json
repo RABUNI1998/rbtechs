@@ -1,6 +1,18 @@
 {
   "version": "1.0.6",
   "download_url": "https://apps.microsoft.com/detail/9PNMJ4TXZ4BZ",
-  "release_notes": "Version 1.0.4: Added playlist cover photos and Microsoft Store Pro subscription.",
-  "mandatory": false
+  "release_notes": "Version 1.0.6: Added playlist cover photos and Microsoft Store Pro subscription.",
+  "mandatory": false,
+  "android": {
+    "version": "1.0.3",
+    "download_url": "https://rbtechs.online/products/rbplayer",
+    "release_notes": "Universal Video & Audio Playback, 3-Tier TikTok unshortener, MediaStore Instant Indexing, and 1-Tap Session Sync.",
+    "mandatory": false
+  },
+  "windows": {
+    "version": "1.0.6",
+    "download_url": "https://apps.microsoft.com/detail/9PNMJ4TXZ4BZ",
+    "release_notes": "Version 1.0.6: Added playlist cover photos and Microsoft Store Pro subscription.",
+    "mandatory": false
+  }
 }
