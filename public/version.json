@@ -1,7 +1,7 @@
 {
-  "version": "1.0.6",
-  "download_url": "https://apps.microsoft.com/detail/9PNMJ4TXZ4BZ",
-  "release_notes": "Version 1.0.6: Added playlist cover photos and Microsoft Store Pro subscription.",
+  "version": "1.0.7",
+  "download_url": "https://apps.microsoft.com/detail/RBPLAYER",
+  "release_notes": "• Bundled native streaming engine for instant playback.\n• Smart WebM audio/video auto-categorization.\n• Added full playlist deletion support."
   "mandatory": false,
   "android": {
     "version": "1.0.3",
