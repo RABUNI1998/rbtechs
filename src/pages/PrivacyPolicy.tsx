@@ -1,10 +1,12 @@
+import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { getProductById } from '../data/products';
-import { ArrowLeft, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ShieldCheck, Globe } from 'lucide-react';
 
 export default function PrivacyPolicy() {
   const { id } = useParams<{ id: string }>();
   const product = getProductById(id || '');
+  const [language, setLanguage] = useState<'en' | 'cn'>('cn'); // Default to CN for Huawei AppGallery compliance
 
   if (!product) {
     return (
@@ -17,65 +19,205 @@ export default function PrivacyPolicy() {
     );
   }
 
+  const developerName = product.developer || 'RBTECHS TEAM';
+  const appName = product.name || 'RB Player';
+
   return (
     <div className="bg-gray-50 min-h-screen font-sans">
       {/* Header */}
       <div className="bg-white border-b border-gray-200 pt-32 pb-12 px-4">
         <div className="max-w-4xl mx-auto">
-          <Link to={`/products/${product.id}`} className="inline-flex items-center gap-2 text-blue-600 font-semibold hover:underline mb-8">
-            <ArrowLeft size={18} /> Back to {product.name}
-          </Link>
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <Link to={`/products/${product.id}`} className="inline-flex items-center gap-2 text-blue-600 font-semibold hover:underline">
+              <ArrowLeft size={18} /> Back to {appName}
+            </Link>
+
+            {id === 'rb-player' && (
+              <div className="inline-flex items-center bg-gray-100 p-1 rounded-xl border border-gray-200">
+                <button
+                  onClick={() => setLanguage('cn')}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                    language === 'cn'
+                      ? 'bg-blue-600 text-white shadow-sm'
+                      : 'text-gray-600 hover:text-gray-900'
+                  }`}
+                >
+                  <Globe size={14} /> 简体中文 (Chinese)
+                </button>
+                <button
+                  onClick={() => setLanguage('en')}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                    language === 'en'
+                      ? 'bg-blue-600 text-white shadow-sm'
+                      : 'text-gray-600 hover:text-gray-900'
+                  }`}
+                >
+                  <Globe size={14} /> English
+                </button>
+              </div>
+            )}
+          </div>
+
           <div className="flex items-center gap-4 mb-4">
             <div className="w-12 h-12 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center">
               <ShieldCheck size={28} />
             </div>
-            <h1 className="text-4xl font-extrabold text-gray-900">Privacy Policy</h1>
+            <div>
+              <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900">
+                {language === 'cn' ? '隐私政策 (Privacy Policy)' : 'Privacy Policy'}
+              </h1>
+              <p className="text-sm font-medium text-gray-500 mt-1">
+                {language === 'cn'
+                  ? `应用名称: ${appName} | 开发者: ${developerName}`
+                  : `App Name: ${appName} | Developer: ${developerName}`}
+              </p>
+            </div>
           </div>
-          <p className="text-xl text-gray-500">Effective Date: {product.releaseDate}</p>
+          <p className="text-sm text-gray-400">Effective Date / 生效日期: 2026-08-03</p>
         </div>
       </div>
 
       {/* Content */}
-      <div className="max-w-4xl mx-auto px-4 py-16">
+      <div className="max-w-4xl mx-auto px-4 py-12">
         <div className="bg-white rounded-[2rem] p-8 md:p-12 shadow-sm border border-gray-100 prose prose-lg max-w-none text-gray-700">
-          <p className="lead text-xl">
-            This Privacy Policy governs your use of <strong>{product.name}</strong>, created by {product.developer}. We respect your privacy and are committed to protecting it.
-          </p>
-
+          
           {id === 'rb-player' ? (
-            <>
-              {/* APP STORE COMPLIANCE SECTION */}
-              <div className="bg-blue-50/50 rounded-2xl p-6 md:p-8 my-8 border border-blue-100">
-                <h2 className="text-2xl font-bold text-blue-900 mt-0 mb-4 flex items-center gap-2">
-                  <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>
-                  App Store & Official Editions (Microsoft Store, Play Store & Web)
-                </h2>
-                <p className="font-bold text-gray-900 mb-2">100% Private & User-Controlled Data</p>
-                <p className="text-gray-700">
-                  <strong>RB Player is designed as a privacy-first universal local and network media player.</strong> All local file indexing, playback processing, and AES-256 Private Vault encryption occur entirely offline on your local device. We do not harvest, track, or sell your personal consumption data.
+            language === 'cn' ? (
+              /* --- CHINESE VERSION --- */
+              <>
+                <div className="bg-blue-50/70 rounded-2xl p-6 md:p-8 my-6 border border-blue-100">
+                  <h2 className="text-xl font-bold text-blue-900 mt-0 mb-3 flex items-center gap-2">
+                    <ShieldCheck className="text-blue-600" size={24} />
+                    应用商店与华为应用市场 (AppGallery) 隐私说明
+                  </h2>
+                  <p className="text-gray-800 text-sm leading-relaxed mb-0">
+                    本隐私政策适用于由 <strong>{developerName}</strong> 开发和运营的应用程序 <strong>{appName}</strong>。我们高度重视您的个人隐私与数据安全。<strong>{appName}</strong> 旨在打造一款以隐私保护为核心的本地媒体播放与网络流媒体工具。您的本地文件索引、媒体播放、AES-256 私密保险箱加密均在您的设备本地完成，我们绝不会未经授权收集、出售或共享您的个人数据。
+                  </p>
+                </div>
+
+                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">1. 个人信息收集与处理规则</h2>
+                <p className="text-sm text-gray-700">为向您提供核心的播放与管理服务，<strong>{appName}</strong> 可能会在征得您明确同意的前提下申请以下必要权限：</p>
+                <ul className="text-sm text-gray-700 space-y-2">
+                  <li>
+                    <strong>本地存储与媒体文件读取权限 (Storage / Media Access)</strong>：用于扫描并展现您设备上的本地视频与音频文件、提取封面缩略图、管理播放列表以及将您指定的私密文件加密存入私密保险箱。所有媒体文件与索引数据均存储在您的本地设备中，绝不上传至任何外部服务器。
+                  </li>
+                  <li>
+                    <strong>网络访问权限 (Network Access)</strong>：用于您使用“通用网络流媒体播放”功能时解析您输入的在线视频/音频链接、下载字幕文件（通过 OpenSubtitles API）以及流媒体数据缓存。
+                  </li>
+                  <li>
+                    <strong>设备诊断与性能数据 (Device Diagnostics)</strong>：仅在发生严重崩溃时收集必要的系统版本与硬件型号，用于改善播放器解码稳定性与提升用户体验，不包含任何个人身份标识信息。
+                  </li>
+                </ul>
+
+                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">2. 信息的存储与安全保障</h2>
+                <p className="text-sm text-gray-700">
+                  我们采取行业标准的安全加密措施来保护您的数据。<strong>{appName}</strong> 内置的“私密保险箱”功能采用 AES-256 高强度加密算法。您的 PIN 密码以及加密后的文件均完全保存在本地存储空间中。即使开发者也无法远程获取或解密您的私密文件。
                 </p>
-              </div>
 
-              <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">Network Streaming & Services Privacy</h2>
-              
-              <h3 className="text-xl font-bold text-gray-900 mt-6 mb-3">1. Universal Network Link Streamer</h3>
-              <p>
-                RB Player includes a Universal Link Streamer allowing you to paste direct media URLs (such as MP4, HLS, or web streams) for instant playback or offline caching. Communication happens directly between your device and the remote host server. RB TECHS does not record, log, or track your stream URLs, search queries, or downloaded files.
-              </p>
+                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">3. 第三方 SDK 与服务说明</h2>
+                <p className="text-sm text-gray-700">
+                  <strong>{appName}</strong> 仅集成维持基础功能所必需的开源模块与服务：
+                </p>
+                <ul className="text-sm text-gray-700 space-y-2">
+                  <li><strong>MediaKit / FFmpeg 原生解码引擎</strong>：用于本地与网络视频的硬件/软件解码，全部处理过程在本地完成。</li>
+                  <li><strong>OpenSubtitles API</strong>：用于在线搜索与匹配电影字幕，不传输任何用户个人信息。</li>
+                </ul>
+                <p className="text-sm text-gray-700">我们绝不集成任何未经授权的数据追踪、广告分析或数据抓取第三方 SDK。</p>
 
-              <h3 className="text-xl font-bold text-gray-900 mt-6 mb-3">2. OpenSubtitles Integration</h3>
-              <p>
-                When searching for movie subtitles, the app queries the OpenSubtitles API directly to fetch matched subtitle files. No user account data or personal identifiers are collected during this process.
-              </p>
+                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">4. 用户权利：访问、撤回与删除</h2>
+                <p className="text-sm text-gray-700">
+                  您对自己的个人信息与应用数据拥有完全的控制权：
+                </p>
+                <ul className="text-sm text-gray-700 space-y-2">
+                  <li><strong>撤回权限</strong>：您随时可以在 Android/Windows 系统设置中关闭 <strong>{appName}</strong> 的存储或网络权限。</li>
+                  <li><strong>清除历史与缓存</strong>：在应用内“设置”页面中，您可以一键清除全部播放历史、缓存与应用配置。</li>
+                  <li><strong>删除保险箱数据</strong>：删除保险箱内的文件将永久从您的设备中彻底清理。</li>
+                </ul>
 
-              <h3 className="text-xl font-bold text-gray-900 mt-6 mb-3">3. Local Storage & Vault Security</h3>
-              <p>
-                Local file permissions (`MANAGE_EXTERNAL_STORAGE` / `runFullTrust`) are used strictly to index your audio/video libraries, update ID3 tags, and encrypt files in your PIN-protected Private Vault. Your media files and encryption PINs never leave your device.
-              </p>
-            </>
+                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">5. 未成年人隐私保护</h2>
+                <p className="text-sm text-gray-700">
+                  <strong>{appName}</strong> 适合通用人群使用。我们不会故意收集 14 周岁以下未成年人的个人数据。如果家长或监护人发现未成年人向我们提供了数据，请通过下方联系方式联系我们，我们将立即处理。
+                </p>
+
+                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">6. 隐私政策的更新</h2>
+                <p className="text-sm text-gray-700">
+                  我们可能会不时更新本隐私政策。更新后的隐私政策将在本页面发布，并在显著位置提示生效日期。建议您定期查阅以了解最新内容。
+                </p>
+
+                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">7. 联系开发者 (Contact Us)</h2>
+                <p className="text-sm text-gray-700">
+                  如您对本隐私政策或个人信息保护有任何疑问、意见或建议，请通过以下方式联系开发者团队：
+                </p>
+                <ul className="text-sm text-gray-700 space-y-1">
+                  <li><strong>开发者名称</strong>：{developerName}</li>
+                  <li><strong>应用名称</strong>：{appName}</li>
+                  <li><strong>支持页面</strong>：<Link to={`/support/${product.id}`} className="text-blue-600 hover:underline">在线支持与反馈 ({appName} Support)</Link></li>
+                </ul>
+              </>
+            ) : (
+              /* --- ENGLISH VERSION --- */
+              <>
+                <div className="bg-blue-50/70 rounded-2xl p-6 md:p-8 my-6 border border-blue-100">
+                  <h2 className="text-xl font-bold text-blue-900 mt-0 mb-3 flex items-center gap-2">
+                    <ShieldCheck className="text-blue-600" size={24} />
+                    App Store & Huawei AppGallery Privacy Compliance Notice
+                  </h2>
+                  <p className="text-gray-800 text-sm leading-relaxed mb-0">
+                    This Privacy Policy governs your use of the application <strong>{appName}</strong>, developed and operated by <strong>{developerName}</strong>. We respect your privacy and are committed to protecting your personal information. <strong>{appName}</strong> is built as a privacy-first universal media player. All local file indexing, playback decoding, and AES-256 Private Vault encryption are performed locally on your device. We do not harvest, sell, or share user personal data.
+                  </p>
+                </div>
+
+                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">1. Personal Information Collection & Usage</h2>
+                <p className="text-sm text-gray-700">To provide core video/audio playback and media management services, <strong>{appName}</strong> requests access to necessary device permissions with your explicit consent:</p>
+                <ul className="text-sm text-gray-700 space-y-2">
+                  <li>
+                    <strong>Storage & Media Access (`READ_MEDIA_VIDEO`, `READ_MEDIA_AUDIO`, `MANAGE_EXTERNAL_STORAGE`)</strong>: Used exclusively to scan, display, and play your local audio and video files, extract poster thumbnails, organize playlists, and encrypt user-selected files inside the local Private Vault. Your media files remain on your device and are never uploaded to remote servers.
+                  </li>
+                  <li>
+                    <strong>Network Access</strong>: Used when you paste links into the "Universal Link Streamer" to resolve media streams, download subtitle files via the OpenSubtitles API, or buffer online streams.
+                  </li>
+                  <li>
+                    <strong>Device Identifiers & Diagnostics</strong>: Technical hardware and OS version details are collected only in case of critical app crashes to improve software stability and user experience, with no personal identification details attached.
+                  </li>
+                </ul>
+
+                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">2. Data Security & Local Storage</h2>
+                <p className="text-sm text-gray-700">
+                  We implement industry-standard encryption protocols. Files stored in the <strong>{appName}</strong> Private Vault are secured using AES-256 bit encryption. Encryption keys and PIN codes remain strictly within your device local storage.
+                </p>
+
+                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">3. Third-Party SDKs & Services</h2>
+                <p className="text-sm text-gray-700">
+                  <strong>{appName}</strong> integrates only essential, verified open-source libraries required for core playback:
+                </p>
+                <ul className="text-sm text-gray-700 space-y-2">
+                  <li><strong>MediaKit / FFmpeg Native Engine</strong>: Powers hardware/software video decoding locally.</li>
+                  <li><strong>OpenSubtitles API</strong>: Fetches matched subtitle files directly without collecting user identity.</li>
+                </ul>
+
+                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">4. User Rights: Control & Data Deletion</h2>
+                <p className="text-sm text-gray-700">
+                  You retain complete control over your personal data:
+                </p>
+                <ul className="text-sm text-gray-700 space-y-2">
+                  <li><strong>Permission Revocation</strong>: You can revoke storage or network permissions at any time via Android/Windows System Settings.</li>
+                  <li><strong>Clear History & Cache</strong>: You can clear all playback history and app caches with a single tap inside the App Settings screen.</li>
+                </ul>
+
+                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">5. Developer Contact Information</h2>
+                <p className="text-sm text-gray-700">
+                  If you have questions or suggestions regarding this Privacy Policy, please contact the developer team:
+                </p>
+                <ul className="text-sm text-gray-700 space-y-1">
+                  <li><strong>Application Name</strong>: {appName}</li>
+                  <li><strong>Developer Name</strong>: {developerName}</li>
+                  <li><strong>Support Portal</strong>: <Link to={`/support/${product.id}`} className="text-blue-600 hover:underline">Official Support Page</Link></li>
+                </ul>
+              </>
+            )
           ) : (
+            /* --- GENERIC PRIVACY POLICY FOR OTHER APPS --- */
             <>
-              {/* GENERIC PRIVACY POLICY FOR OTHER APPS */}
               <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">1. Data Collection</h2>
               <p>
                 <strong>{product.name}</strong> operates entirely locally on your device. We do not collect, transmit, or store any personal information, telemetry, usage data, or analytics. Your files and data remain strictly on your device.
@@ -83,29 +225,23 @@ export default function PrivacyPolicy() {
 
               <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">2. Permissions</h2>
               <p>
-                The application may require local storage permissions to function correctly (e.g., reading and writing files). These permissions are used exclusively for the core functionality of the app as requested by the user.
+                The application may require local storage permissions to function correctly. These permissions are used exclusively for core functionality as requested by the user.
               </p>
 
-              <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">3. Third-Party Services</h2>
+              <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">3. Contact Us</h2>
               <p>
-                This application does not integrate with or send data to any third-party services, advertising networks, or tracking systems.
+                Contact developer <strong>{developerName}</strong> at our <Link to={`/support/${product.id}`} className="text-blue-600 hover:underline">Support Page</Link>.
               </p>
             </>
           )}
 
           <hr className="my-10 border-gray-200" />
-          
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">Changes to This Policy</h2>
-          <p>
-            We may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. We will notify you of any changes by posting the new Privacy Policy on this page.
-          </p>
-
-          <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">Contact Us</h2>
-          <p>
-            If you have any questions or suggestions about our Privacy Policy, do not hesitate to contact us at our dedicated <Link to={`/support/${product.id}`} className="text-blue-600 hover:underline">Support Page</Link>.
+          <p className="text-xs text-gray-400">
+            © 2026 {developerName}. All rights reserved. Registered Privacy Statement for {appName}.
           </p>
         </div>
       </div>
     </div>
   );
 }
+
