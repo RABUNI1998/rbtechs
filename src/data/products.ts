@@ -21,6 +21,15 @@ import rbCalcAndroid6 from '../assets/rbcalculator/android/Screenshot 6.jpg';
 import rbCalcAndroid7 from '../assets/rbcalculator/android/Screenshot 7.jpg';
 import rbCalcAndroid8 from '../assets/rbcalculator/android/Screenshot 8.jpg';
 
+import rbAudioExtractorLogo from '../assets/rbaudioextractor/logo.png';
+import rbAudioExtractorBanner from '../assets/rbaudioextractor/banner.png';
+import rbAudioExtractorMainUi from '../assets/rbaudioextractor/main_ui.png';
+import rbAudioExtractorProFx from '../assets/rbaudioextractor/pro_fx.png';
+import rbAudioExtractorTrim from '../assets/rbaudioextractor/trim.png';
+import rbAudioExtractorTagEdit from '../assets/rbaudioextractor/tag_edit.png';
+import rbAudioExtractorInAppPlay from '../assets/rbaudioextractor/in_app_play.png';
+import rbAudioExtractorWhiteTheme from '../assets/rbaudioextractor/white_theme.png';
+
 export interface Product {
   id: string;
   name: string;
@@ -53,6 +62,78 @@ export interface Product {
 }
 
 export const productsData: Product[] = [
+  {
+    id: 'rb-audio-extractor',
+    name: 'RB Audio Extractor',
+    category: 'Audio & Music Studio',
+    description: 'Ultra-fast native C++ audio extractor, high-bitrate MP3/FLAC converter, DSP studio & ID3 tag editor.',
+    longDescription: 'RB Audio Extractor is a professional, high-performance desktop studio app for Windows designed to extract crystal-clear audio from any video or audio file with lightning speed.\n\nBuilt with Flutter and native embedded FFmpeg, it offers instant zero-second batch processing, high-bitrate MP3 (320 kbps), bit-for-bit FLAC lossless, uncompressed WAV PCM, AI Vocal & Instrumental stem separation, live audition audio trimming, DSP volume normalization, 2s smooth fade transitions, equalizer presets, and ID3 metadata + album cover tagging.\n\nFeatures custom app color skins (Emerald, Sunset Orange, Crimson Red, Electric Purple, Sapphire Blue) and Pitch Black OLED dark mode.',
+    platforms: ['Windows (Direct)'],
+    downloadUrls: {
+      'Windows (Direct)': '/downloads/RBAudioExtractor_Setup.exe',
+    },
+    rating: 5.0,
+    downloads: '10k+',
+    featured: true,
+    iconUrl: rbAudioExtractorLogo,
+    bannerUrl: rbAudioExtractorBanner,
+    screenshots: [
+      rbAudioExtractorMainUi,
+      rbAudioExtractorProFx,
+      rbAudioExtractorTrim,
+      rbAudioExtractorTagEdit,
+      rbAudioExtractorInAppPlay,
+      rbAudioExtractorWhiteTheme,
+    ],
+    features: [
+      'Native C++ Engine: 0.2s Direct Copy M4A Instant & 320 kbps High-Bitrate MP3/FLAC/WAV extraction.',
+      'AI Stem Focus Modes: AI Vocal Focus and Karaoke Mode phase-cancel filters.',
+      'Live Audition Trimmer: Visual wave audition trimmer to cut audio with millisecond accuracy.',
+      'Pro DSP Studio: Automatic Volume Normalization (loudnorm), 2s Fade In/Out transitions & Bass/Vocal EQ presets.',
+      'ID3 Tag & Cover Editor: Edit track titles, artist, album, genre, year, and embed custom high-res album artwork.',
+      'In-App Background Player: Listen to extracted files in-app without interrupting background playback.',
+      'Custom App Color Skins: Switch between Studio Emerald, Sunset Orange, Crimson Red, Electric Purple, and Sapphire Blue.',
+    ],
+    privacyPolicyUrl: '/privacy/rb-audio-extractor',
+    supportUrl: '/support/rb-audio-extractor',
+    size: '~45 MB',
+    developer: 'RBTECHS TEAM',
+    ageRating: '4+',
+    version: '1.2.0',
+    releaseDate: '2026-08-04',
+    pricing: { type: 'Pro Version', price: '20 GHS Lifetime' },
+    languages: ['English'],
+    systemRequirements: {
+      'Windows': { os: 'Windows 10 / 11 (64-bit)', ram: '2 GB minimum', storage: '150 MB', architecture: 'x64' }
+    },
+    changelog: [
+      {
+        version: '1.2.0',
+        date: '2026-08-04',
+        changes: [
+          'Release Version 1.2.0 for Windows Desktop',
+          'Embedded native C++ FFmpeg engine with M4A, MP3 320k, FLAC, WAV',
+          'Pro DSP FX Studio (Normalize Volume, Fade In/Out, EQ presets)',
+          'Live Audition Audio Trimmer and ID3 Artwork Editor',
+          'Custom Accent Color Skins & Paystack Pro License Integration'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: 'Does RB Audio Extractor require installing FFmpeg separately?',
+        answer: 'No! The app bundles native C++ FFmpeg dynamic libraries internally. It runs 100% standalone and offline without requiring external software.'
+      },
+      {
+        question: 'What audio formats can I extract to?',
+        answer: 'You can extract to M4A Instant (0.2s direct copy), MP3 320 kbps, MP3 256 kbps, MP3 192 kbps, FLAC Lossless, WAV Studio PCM, AAC, OGG, AI Vocal Focus, and AI Instrumental Karaoke Mode.'
+      },
+      {
+        question: 'How does the Pro License work?',
+        answer: 'The Pro License is a one-time 20 GHS lifetime purchase via Paystack (Mobile Money or Credit Card) that unlocks unlimited daily extractions, high-res FLAC/320k formats, DSP FX, and ID3 artwork tagging.'
+      }
+    ]
+  },
   {
     id: 'rb-player',
     name: 'RB Player',

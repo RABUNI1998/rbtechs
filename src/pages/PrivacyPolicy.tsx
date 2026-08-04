@@ -32,7 +32,7 @@ export default function PrivacyPolicy() {
               <ArrowLeft size={18} /> Back to {appName}
             </Link>
 
-            {id === 'rb-player' && (
+            {(id === 'rb-player' || id === 'rb-audio-extractor') && (
               <div className="inline-flex items-center bg-gray-100 p-1 rounded-xl border border-gray-200">
                 <button
                   onClick={() => setLanguage('cn')}
@@ -73,7 +73,7 @@ export default function PrivacyPolicy() {
               </p>
             </div>
           </div>
-          <p className="text-sm text-gray-400">Effective Date / 生效日期: 2026-08-03</p>
+          <p className="text-sm text-gray-400">Effective Date / 生效日期: August 2026</p>
         </div>
       </div>
 
@@ -81,7 +81,87 @@ export default function PrivacyPolicy() {
       <div className="max-w-4xl mx-auto px-4 py-12">
         <div className="bg-white rounded-[2rem] p-8 md:p-12 shadow-sm border border-gray-100 prose prose-lg max-w-none text-gray-700">
           
-          {id === 'rb-player' ? (
+          {id === 'rb-audio-extractor' ? (
+            language === 'cn' ? (
+              /* --- RB AUDIO EXTRACTOR CHINESE VERSION --- */
+              <>
+                <div className="bg-emerald-50/70 rounded-2xl p-6 md:p-8 my-6 border border-emerald-100">
+                  <h2 className="text-xl font-bold text-emerald-900 mt-0 mb-3 flex items-center gap-2">
+                    <ShieldCheck className="text-emerald-600" size={24} />
+                    RB AUDIOEXTRACTOR 隐私政策 (PRIVACY POLICY)
+                  </h2>
+                  <p className="text-gray-800 text-sm leading-relaxed mb-0">
+                    RB-TECHS（以下简称“我们”）高度重视并承诺保护您的个人隐私。本隐私政策旨在说明 <strong>{appName}</strong> 如何处理您的信息。
+                  </p>
+                </div>
+
+                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">1. 零数据收集 (ZERO DATA COLLECTION)</h2>
+                <p className="text-sm text-gray-700">
+                  <strong>{appName}</strong> 是一款 100% 本地离线运行的桌面应用程序。我们绝不收集、传输、存储或处理任何个人信息、遥测数据、使用统计或分析数据。
+                </p>
+
+                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">2. 本地媒体处理 (LOCAL MEDIA PROCESSING)</h2>
+                <p className="text-sm text-gray-700">
+                  所有音频提取、视频处理、裁切以及 ID3 标签编辑均使用内置的原生 C++ 引擎在您的本地计算机上独立完成。您的视频与音频文件绝不会被上传至任何外部服务器或第三方云端服务。
+                </p>
+
+                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">3. 隐私与安全保障 (PRIVACY & SECURITY)</h2>
+                <p className="text-sm text-gray-700">
+                  由于所有操作均在您的设备本地完成，您的私密媒体文件、元数据及提取后的音频完全由您掌控。
+                </p>
+
+                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">4. 联系我们与技术支持 (CONTACT US & SUPPORT)</h2>
+                <p className="text-sm text-gray-700">
+                  如果您对本隐私政策有任何疑问或需要技术支持，随时可以通过以下方式联系 RB-TECHS 团队：
+                </p>
+                <ul className="text-sm text-gray-700 space-y-1">
+                  <li><strong>应用名称</strong>: {appName}</li>
+                  <li><strong>开发者团队</strong>: {developerName}</li>
+                  <li><strong>官方技术支持邮箱</strong>: <a href="mailto:josephmarfo1998@gmail.com" className="text-blue-600 font-semibold hover:underline">josephmarfo1998@gmail.com</a></li>
+                  <li><strong>在线支持中心</strong>: <Link to={`/support/${product.id}`} className="text-blue-600 font-semibold hover:underline">开发者官方支持页面</Link></li>
+                </ul>
+              </>
+            ) : (
+              /* --- RB AUDIO EXTRACTOR ENGLISH VERSION --- */
+              <>
+                <div className="bg-emerald-50/70 rounded-2xl p-6 md:p-8 my-6 border border-emerald-100">
+                  <h2 className="text-xl font-bold text-emerald-900 mt-0 mb-3 flex items-center gap-2">
+                    <ShieldCheck className="text-emerald-600" size={24} />
+                    PRIVACY POLICY FOR RB AUDIOEXTRACTOR
+                  </h2>
+                  <p className="text-gray-800 text-sm leading-relaxed mb-0">
+                    RB-TECHS ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains how <strong>{appName}</strong> handles your information.
+                  </p>
+                </div>
+
+                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">1. ZERO DATA COLLECTION</h2>
+                <p className="text-sm text-gray-700">
+                  <strong>{appName}</strong> is a 100% offline desktop application. We do NOT collect, transmit, store, or process any personal information, telemetry, usage statistics, or analytics.
+                </p>
+
+                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">2. LOCAL MEDIA PROCESSING</h2>
+                <p className="text-sm text-gray-700">
+                  All audio extraction, video processing, trimming, and ID3 tag editing occur exclusively on your local computer using embedded C++ native engines. Your video and audio files are never uploaded to any external server or third-party cloud service.
+                </p>
+
+                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">3. PRIVACY & SECURITY</h2>
+                <p className="text-sm text-gray-700">
+                  Because all operations are performed locally on your device, your private media files, metadata, and extracted audio remain entirely under your control.
+                </p>
+
+                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">4. CONTACT US & SUPPORT</h2>
+                <p className="text-sm text-gray-700">
+                  If you have any questions regarding this Privacy Policy or need technical support, you may contact RB-TECHS support:
+                </p>
+                <ul className="text-sm text-gray-700 space-y-1">
+                  <li><strong>Application Name</strong>: {appName}</li>
+                  <li><strong>Developer Name</strong>: {developerName}</li>
+                  <li><strong>Support Email</strong>: <a href="mailto:josephmarfo1998@gmail.com" className="text-blue-600 font-semibold hover:underline">josephmarfo1998@gmail.com</a></li>
+                  <li><strong>Support Portal</strong>: <Link to={`/support/${product.id}`} className="text-blue-600 font-semibold hover:underline">Official Developer Support Page</Link></li>
+                </ul>
+              </>
+            )
+          ) : id === 'rb-player' ? (
             language === 'cn' ? (
               /* --- CHINESE VERSION --- */
               <>
