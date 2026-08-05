@@ -74,9 +74,9 @@ export default function Support() {
             {id === 'rb-player' ? (
               <div className="space-y-8">
                 <div>
-                  <h3 className="text-lg font-bold text-gray-900 mb-2">Why isn't YouTube available in the Microsoft Store version?</h3>
+                  <h3 className="text-lg font-bold text-gray-900 mb-2">How do network streaming and video downloads work in RB Player?</h3>
                   <p className="text-gray-600 leading-relaxed">
-                    Due to strict Microsoft Store guidelines regarding third-party video platforms, the Windows Store version is designed strictly as a local media player. If you want YouTube capabilities, you must use the Android version.
+                    Simply paste any compatible media link (MP4, HLS, or web streams) into the player to stream online media or download content directly to your device for offline playback.
                   </p>
                 </div>
                 <div>
