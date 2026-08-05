@@ -1,7 +1,7 @@
 import rbPlayerLogo from '../assets/rbplayer/logo.png';
 import rbPlayerBanner from '../assets/rbplayer/windows/network screen.png';
 import rbPlayerAndroid1 from '../assets/rbplayer/android/Screenshot 1.jpg';
-import rbPlayerAndroid2 from '../assets/rbplayer/android/Screenshot 2.jpg';
+import rbPlayerAndroid2 from '../assets/rbplayer/android/Screenshot 2.png';
 import rbPlayerAndroid3 from '../assets/rbplayer/android/Screenshot 3.jpg';
 import rbPlayerAndroid4 from '../assets/rbplayer/android/Screenshot 4.jpg';
 import rbPlayerAndroid5 from '../assets/rbplayer/android/Screenshot 5.jpg';
@@ -13,7 +13,7 @@ import rbPlayerWin4 from '../assets/rbplayer/windows/network screen.png';
 
 import rbCalcLogo from '../assets/rbcalculator/logo.png';
 import rbCalcAndroid1 from '../assets/rbcalculator/android/Screenshot 1.jpg';
-import rbCalcAndroid2 from '../assets/rbcalculator/android/Screenshot 2.jpg';
+import rbCalcAndroid2 from '../assets/rbcalculator/android/Screenshot 2.png';
 import rbCalcAndroid3 from '../assets/rbcalculator/android/Screenshot 3.jpg';
 import rbCalcAndroid4 from '../assets/rbcalculator/android/Screenshot 4.jpg';
 import rbCalcAndroid5 from '../assets/rbcalculator/android/Screenshot 5.jpg';
