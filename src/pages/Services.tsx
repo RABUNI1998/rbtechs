@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Code, Smartphone, Globe, Table, CheckCircle2, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 
 import imgSoftware from '../assets/service-software.png';
 import imgMobile from '../assets/sercice-mobile.png';
@@ -56,6 +57,10 @@ export default function Services() {
 
   return (
     <div className="flex flex-col w-full bg-gray-50 text-gray-900 min-h-screen selection:bg-brand-secondary selection:text-brand-primary">
+      <Helmet>
+        <title>Software Engineering Services | RBTECHS</title>
+        <meta name="description" content="Explore RBTECHS services: custom enterprise software development, mobile app engineering, modern web applications, and advanced Excel automation." />
+      </Helmet>
       {/* Page Header */}
       <section className="w-full relative pt-40 pb-48 px-4" style={{ backgroundColor: 'var(--color-brand-primary)', color: 'var(--text-inverse)' }}>
         <div className="max-w-7xl mx-auto text-center relative z-10">

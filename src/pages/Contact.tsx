@@ -1,6 +1,7 @@
 import { Mail, MapPin, Phone, Send, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Helmet } from 'react-helmet-async';
 
 export default function Contact() {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -43,6 +44,10 @@ export default function Contact() {
 
   return (
     <div className="flex flex-col items-center justify-center w-full overflow-hidden bg-gray-50">
+      <Helmet>
+        <title>Contact Us | RBTECHS (Rabuni Tech Solutions)</title>
+        <meta name="description" content="Get in touch with RBTECHS. Partner with our elite software engineering team to build custom web applications, mobile apps, and enterprise software." />
+      </Helmet>
       {/* Page Header */}
       <section className="w-full relative pt-40 pb-48 px-4" style={{ backgroundColor: 'var(--color-brand-primary)', color: 'var(--text-inverse)' }}>
         <div className="max-w-7xl mx-auto text-center relative z-10">

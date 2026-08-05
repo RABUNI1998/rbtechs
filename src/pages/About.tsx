@@ -1,6 +1,7 @@
 import { Target, Users, Zap, Shield, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import profileImg from '../assets/profile.png';
 
 export default function About() {
@@ -33,6 +34,10 @@ export default function About() {
 
   return (
     <div className="flex flex-col items-center justify-center w-full overflow-hidden bg-gray-50">
+      <Helmet>
+        <title>About Us | RBTECHS (Rabuni Tech Solutions)</title>
+        <meta name="description" content="Learn about RBTECHS, an elite software engineering agency delivering high-performance web applications, mobile apps, and enterprise digital solutions." />
+      </Helmet>
       
       {/* Hero Section */}
       <section className="w-full relative pt-40 pb-48 px-4" style={{ backgroundColor: 'var(--color-brand-primary)', color: 'var(--text-inverse)' }}>

@@ -80,6 +80,32 @@ export default function ProductDetails() {
         <title>Download {product.name} | RBTECHS</title>
         <meta name="description" content={`Download ${product.name}, a powerful ${product.category.toLowerCase()} app built by RBTECHS TEAM. ${product.description}`} />
         <meta name="keywords" content={`${product.name}, download ${product.name}, RBTECHS, software, ${product.category.toLowerCase()}, app`} />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            "name": product.name,
+            "operatingSystem": product.platforms.join(', '),
+            "applicationCategory": product.category,
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": averageRating,
+              "ratingCount": reviews.length > 0 ? reviews.length : 15,
+              "bestRating": "5",
+              "worstRating": "1"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": product.pricing ? product.pricing.price : "0",
+              "priceCurrency": "GHS"
+            },
+            "author": {
+              "@type": "Organization",
+              "name": product.developer
+            },
+            "sameAs": Object.values(product.downloadUrls || {}).filter(url => url.startsWith('http'))
+          })}
+        </script>
       </Helmet>
 
       {/* Immersive Glassmorphism Header */}

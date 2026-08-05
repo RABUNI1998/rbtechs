@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rbtechs.com/sitemap.xml
+Sitemap: https://rbtechs.online/sitemap.xml

@@ -29,6 +29,8 @@ import rbAudioExtractorTrim from '../assets/rbaudioextractor/trim.png';
 import rbAudioExtractorTagEdit from '../assets/rbaudioextractor/tag_edit.png';
 import rbAudioExtractorInAppPlay from '../assets/rbaudioextractor/in_app_play.png';
 import rbAudioExtractorWhiteTheme from '../assets/rbaudioextractor/white_theme.png';
+import rbPdfReaderLogo from '../assets/rbpdfreader/logo.png';
+import rbPdfReaderScreenshot from '../assets/rbpdfreader/screenshot.png';
 
 export interface Product {
   id: string;
@@ -68,9 +70,10 @@ export const productsData: Product[] = [
     category: 'Audio & Music Studio',
     description: 'Ultra-fast native C++ audio extractor, high-bitrate MP3/FLAC converter, DSP studio & ID3 tag editor.',
     longDescription: 'RB Audio Extractor is a professional, high-performance desktop studio app for Windows designed to extract crystal-clear audio from any video or audio file with lightning speed.\n\nBuilt with Flutter and native embedded FFmpeg, it offers instant zero-second batch processing, high-bitrate MP3 (320 kbps), bit-for-bit FLAC lossless, uncompressed WAV PCM, AI Vocal & Instrumental stem separation, live audition audio trimming, DSP volume normalization, 2s smooth fade transitions, equalizer presets, and ID3 metadata + album cover tagging.\n\nFeatures custom app color skins (Emerald, Sunset Orange, Crimson Red, Electric Purple, Sapphire Blue) and Pitch Black OLED dark mode.',
-    platforms: ['Windows (Direct)'],
+    platforms: ['Windows (Direct)', 'Microsoft Store'],
     downloadUrls: {
-      'Windows (Direct)': '/downloads/RBAudioExtractor_Setup.exe',
+      'Windows (Direct)': '/downloads/RB_AudioExtractor_Installer_1.2.0.exe',
+      'Microsoft Store': 'https://apps.microsoft.com/detail/9p1xr5lk893d?hl=en-US&gl=AZ',
     },
     rating: 5.0,
     downloads: '10k+',
@@ -142,7 +145,7 @@ export const productsData: Product[] = [
     longDescription: 'RB Player is a powerful, all-in-one local media player and universal network streamer for Windows & Android. Built with Flutter and native C++ FFmpeg, it seamlessly blends your local music and video libraries with high-performance link streaming, 4K video downloads, 60 FPS animated audio visualizers, and OpenSubtitles integration, all wrapped in a sleek, dark-mode interface.\n\nWhether you are watching 4K movies via the hardware-accelerated MediaKit engine, stream-caching online audio for offline playback, tuning frequencies with the 10-band DSP equalizer, or securing your private media in an AES-256 encrypted Vault, RB Player is the ultimate media companion.',
     platforms: ['Windows (Direct)', 'Microsoft Store', 'Uptodown', 'Android'],
     downloadUrls: {
-      'Windows (Direct)': '/downloads/RBPlayer_Store_Installer_1.0.3.exe',
+      'Windows (Direct)': '/downloads/RBPlayer_Store_Installer_1.0.6.exe',
       'Microsoft Store': 'https://apps.microsoft.com/store/detail/9PNMJ4TXZ4BZ?cid=DevShareMCLPCS',
       'Uptodown': 'https://rb-player-windows.en.uptodown.com/windows',
       'Android': '/downloads/RBPlayer.apk'
@@ -267,10 +270,9 @@ export const productsData: Product[] = [
     downloads: '80k+',
     featured: false,
     comingSoon: true,
-    iconUrl: 'https://placehold.co/512x512/e63946/ffffff?text=RB+PDF\nIcon',
+    iconUrl: rbPdfReaderLogo,
     screenshots: [
-      'https://placehold.co/1920x1080/f1faee/e63946?text=PDF+Reader+Desktop',
-      'https://placehold.co/1080x1920/f1faee/e63946?text=PDF+Reader+Mobile',
+      rbPdfReaderScreenshot,
     ],
     features: [
       'Lightning-fast rendering engine',

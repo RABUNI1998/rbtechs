@@ -22,18 +22,18 @@ export default function Support() {
   return (
     <div className="bg-gray-50 min-h-screen font-sans">
       {/* Header */}
-      <div className="bg-white border-b border-gray-200 pt-32 pb-12 px-4">
+      <div className="relative w-full pt-32 pb-16 px-4" style={{ backgroundColor: 'var(--color-brand-primary)', color: 'var(--text-inverse)' }}>
         <div className="max-w-4xl mx-auto">
-          <Link to={`/products/${product.id}`} className="inline-flex items-center gap-2 text-blue-600 font-semibold hover:underline mb-8">
+          <Link to={`/products/${product.id}`} className="inline-flex items-center gap-2 font-semibold hover:opacity-80 transition-opacity text-white/80 mb-8">
             <ArrowLeft size={18} /> Back to {product.name}
           </Link>
           <div className="flex items-center gap-4 mb-4">
-            <div className="w-12 h-12 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center">
+            <div className="w-12 h-12 rounded-full bg-white/10 text-purple-400 flex items-center justify-center border border-white/20">
               <LifeBuoy size={28} />
             </div>
-            <h1 className="text-4xl font-extrabold text-gray-900">Developer Support</h1>
+            <h1 className="text-4xl font-extrabold text-white">Developer Support</h1>
           </div>
-          <p className="text-xl text-gray-500">How can we help you with {product.name}?</p>
+          <p className="text-xl text-white/70">How can we help you with {product.name}?</p>
         </div>
       </div>
 

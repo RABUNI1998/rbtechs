@@ -1,7 +1,7 @@
 {
   "version": "1.0.9",
   "download_url": "https://apps.microsoft.com/detail/RBPLAYER",
-  "release_notes": "• Bundled native streaming engine for instant playback.\n• Smart WebM audio/video auto-categorization.\n• Added full playlist deletion support."
+  "release_notes": "• Bundled native streaming engine for instant playback.\n• Smart WebM audio/video auto-categorization.\n• Added full playlist deletion support.",
   "mandatory": false,
   "android": {
     "version": "1.0.3",

@@ -2,7 +2,7 @@
 
 **An Elite Software & Web Development Agency Website**
 
-![RBTECHS Preview](https://rbtechs.com/og-image.jpg) <!-- Update this URL once you host your image -->
+![RBTECHS Preview](https://rbtechs.online/og-image.jpg) <!-- Update this URL once you host your image -->
 
 Welcome to the official repository for the **RBTECHS** agency website. We engineer world-class websites, bespoke mobile applications, and advanced enterprise Excel solutions tailored to supercharge business workflows.
 

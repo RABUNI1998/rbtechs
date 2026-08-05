@@ -1,7 +1,9 @@
-import { Star, Code2, LineChart, Globe, ArrowRight, LayoutDashboard, Smartphone } from 'lucide-react';
+import { Star, Code2, LineChart, Globe, ArrowRight, LayoutDashboard, Smartphone, Download, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion, useInView, animate } from 'framer-motion';
 import { useRef, useEffect } from 'react';
+import { Helmet } from 'react-helmet-async';
+import { productsData } from '../data/products';
 import heroImg from '../assets/hero.png';
 import clientDannieApps from '../assets/DannieApps.png';
 import clientNecel from '../assets/necel.png';
@@ -62,6 +64,10 @@ export default function Home() {
 
   return (
     <div className="flex flex-col items-center justify-center w-full font-sans overflow-hidden">
+      <Helmet>
+        <title>RBTECHS (Rabuni Tech Solutions) | Elite Software Engineering</title>
+        <meta name="description" content="RBTECHS is an elite software agency specializing in bespoke mobile apps, web development, and advanced Excel analytics. We engineer digital excellence." />
+      </Helmet>
       {/* Hero Section */}
       <section className="w-full relative pt-40 pb-56 px-4" style={{ backgroundColor: 'var(--color-brand-primary)', color: 'var(--text-inverse)' }}>
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center relative z-10">
@@ -231,6 +237,81 @@ export default function Home() {
                 <div className="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                   <span className="text-gray-400">↗</span>
                 </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* Featured Apps Showcase Section */}
+      <section className="w-full py-20 px-4 max-w-7xl mx-auto z-20 relative bg-white border border-gray-100 rounded-[3rem] shadow-sm my-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 px-4">
+          <div>
+            <span className="font-bold tracking-widest uppercase text-sm mb-2 block" style={{ color: 'var(--color-brand-primary)' }}>
+              Flagship Software
+            </span>
+            <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 tracking-tight">
+              Featured Applications
+            </h2>
+          </div>
+          <Link to="/products" className="mt-4 md:mt-0 font-bold flex items-center gap-2 text-blue-600 hover:text-blue-800 transition-colors group text-lg">
+            Browse All Apps <ChevronRight size={20} className="group-hover:translate-x-1 transition-transform" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 px-4">
+          {productsData.slice(0, 2).map((app) => (
+            <motion.div
+              key={app.id}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              whileHover={{ y: -6 }}
+              transition={{ type: 'spring', stiffness: 200, damping: 20 }}
+              className="bg-gray-50/80 rounded-[2.5rem] p-8 md:p-10 border border-gray-200/80 flex flex-col justify-between group relative overflow-hidden shadow-md hover:shadow-2xl transition-all duration-400"
+            >
+              <div className="flex items-start gap-6 mb-6">
+                <img
+                  src={app.iconUrl}
+                  alt={app.name}
+                  className="w-24 h-24 md:w-28 md:h-28 rounded-[22%] shadow-lg border border-gray-200 object-cover flex-shrink-0"
+                />
+                <div>
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-bold uppercase tracking-wider">
+                      {app.category}
+                    </span>
+                    <div className="flex items-center gap-1 text-amber-500 font-bold text-sm">
+                      <Star size={16} className="fill-current" />
+                      <span>{app.rating}</span>
+                    </div>
+                  </div>
+                  <h3 className="text-3xl font-extrabold text-gray-900 mb-2">{app.name}</h3>
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {app.platforms.map((platform) => (
+                      <span key={platform} className="text-[11px] uppercase font-bold px-2.5 py-1 bg-white border border-gray-200 rounded-md text-gray-700">
+                        {platform}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <p className="text-gray-600 text-base leading-relaxed mb-8 flex-grow">
+                {app.description}
+              </p>
+
+              <div className="flex items-center justify-between pt-6 border-t border-gray-200/60 mt-auto">
+                <span className="text-sm font-semibold text-gray-500">
+                  Version {app.version}
+                </span>
+                <Link
+                  to={`/products/${app.id}`}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-sm text-white shadow-md hover:shadow-lg transition-transform group-hover:scale-105"
+                  style={{ backgroundColor: 'var(--color-brand-primary)' }}
+                >
+                  <Download size={16} /> Get App
+                </Link>
               </div>
             </motion.div>
           ))}
