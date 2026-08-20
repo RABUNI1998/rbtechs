@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RB Player - Media Studio 隐私政策 (Privacy Policy)</title>
+    <meta name="description" content="RB Player - Media Studio Privacy Policy. Developer: josephmarfo.">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 24px 16px;
+        }
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            padding: 36px 28px;
+        }
+        .header {
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 24px;
+        }
+        .lang-switch {
+            display: inline-flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .lang-btn {
+            background: #eff6ff;
+            color: var(--primary);
+            border: 1px solid #bfdbfe;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .lang-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        h1 { font-size: 26px; color: #0f172a; margin-bottom: 8px; font-weight: 800; }
+        .meta-tag {
+            display: inline-block;
+            background: #f1f5f9;
+            color: var(--text-muted);
+            font-size: 13px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 6px;
+        }
+        .highlight-box {
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            border-radius: 12px;
+            padding: 18px;
+            margin: 20px 0;
+            color: #1e40af;
+            font-size: 14px;
+        }
+        h2 { font-size: 18px; color: #0f172a; margin: 24px 0 12px 0; font-weight: 700; border-left: 4px solid var(--primary); padding-left: 10px; }
+        p { font-size: 14px; margin-bottom: 12px; color: #334155; }
+        ul { margin: 10px 0 16px 24px; font-size: 14px; color: #334155; }
+        li { margin-bottom: 8px; }
+        .footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12px;
+            color: var(--text-muted);
+            text-align: center;
+        }
+        a { color: var(--primary); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="lang-switch">
+            <button class="lang-btn active" onclick="showLang('cn')">简体中文 (Chinese)</button>
+            <button class="lang-btn" onclick="showLang('en')">English</button>
+        </div>
+        <h1>RB Player - Media Studio 隐私政策</h1>
+        <div class="meta-tag">应用名称: RB Player - Media Studio</div>
+        <div class="meta-tag">开发者: josephmarfo</div>
+        <div class="meta-tag">生效日期: 2026年8月3日</div>
+    </div>
+
+    <!-- CHINESE SECTION -->
+    <div id="section-cn">
+        <div class="highlight-box">
+            <strong>应用商店与华为应用市场 (AppGallery) 隐私合规声明：</strong><br>
+            本隐私政策适用于由 <strong>josephmarfo</strong> 开发和运营的应用程序 <strong>RB Player - Media Studio</strong>。我们高度重视您的个人隐私与数据安全。本应用旨在打造一款以隐私保护为核心的本地媒体播放与网络流媒体工具。您的本地文件索引、媒体播放、AES-256 私密保险箱加密均在您的设备本地完成，我们绝不会未经授权收集、出售或共享您的个人数据。
+        </div>
+
+        <h2>1. 个人信息收集与处理规则</h2>
+        <p>为向您提供核心的播放与管理服务，RB Player - Media Studio 可能会在征得您明确同意的前提下申请以下必要权限：</p>
+        <ul>
+            <li><strong>本地存储与多媒体权限 (READ/WRITE_EXTERNAL_STORAGE / MANAGE_EXTERNAL_STORAGE)</strong>：用于扫描并展现您设备上的本地视频与音频文件、提取封面缩略图、管理离线播放列表以及将您指定的私密文件加密存入私密保险箱。所有媒体文件与索引数据均存储在您的本地设备中，绝不上传至任何外部服务器。</li>
+            <li><strong>网络访问权限 (INTERNET / ACCESS_NETWORK_STATE)</strong>：用于您使用“通用网络流媒体播放”功能时解析您输入的在线视频/音频链接、下载字幕文件（通过 OpenSubtitles API）以及本地局域网 Wi-Fi 串流传输。</li>
+            <li><strong>设备诊断与性能数据</strong>：仅在发生严重崩溃时收集必要的系统版本与硬件型号，用于改善播放器解码稳定性与提升用户体验，不包含任何个人身份标识信息。</li>
+        </ul>
+
+        <h2>2. 信息的存储与安全保障</h2>
+        <p>我们采取行业标准的安全加密措施来保护您的数据。RB Player - Media Studio 内置的“私密保险箱”功能采用 AES-256 高强度加密算法。您的 PIN 密码以及加密后的文件均完全保存在本地存储空间中。即使开发者也无法远程获取或解密您的私密文件。</p>
+
+        <h2>3. 第三方 SDK 与服务说明</h2>
+        <p>RB Player - Media Studio 仅集成维持基础功能所必需的开源模块与服务：</p>
+        <ul>
+            <li><strong>MediaKit / FFmpeg 原生解码引擎</strong>：用于本地与网络视频的硬件/软件解码，全部处理过程在本地完成。</li>
+            <li><strong>OpenSubtitles API</strong>：用于在线搜索与匹配电影字幕，不传输任何用户个人信息。</li>
+        </ul>
+        <p>我们绝不集成任何未经授权的数据追踪、广告分析或数据抓取第三方 SDK。</p>
+
+        <h2>4. 用户权利：访问、撤回与删除</h2>
+        <p>您对自己的个人信息与应用数据拥有完全的控制权：</p>
+        <ul>
+            <li><strong>撤回权限</strong>：您随时可以在 Android/Windows 系统设置中关闭本应用的存储或网络权限。</li>
+            <li><strong>清除历史与缓存</strong>：在应用内“设置”页面中，您可以一键清除全部播放历史、缓存与应用配置。</li>
+            <li><strong>删除保险箱数据</strong>：删除保险箱内的文件将永久从您的设备中彻底清理。</li>
+        </ul>
+
+        <h2>5. 未成年人隐私保护</h2>
+        <p>本应用适合通用人群使用。我们不会故意收集 14 周岁以下未成年人的个人数据。如果家长或监护人发现未成年人向我们提供了数据，请通过下方联系方式联系我们，我们将立即处理。</p>
+
+        <h2>6. 联系开发者 (Contact Us)</h2>
+        <p>如您对本隐私政策或个人信息保护有任何疑问、意见或建议，请通过以下方式联系开发者团队：</p>
+        <ul>
+            <li><strong>开发者名称</strong>：josephmarfo</li>
+            <li><strong>应用名称</strong>：RB Player - Media Studio</li>
+            <li><strong>支持页面</strong>：<a href="https://rbtechs.online/support/rb-player">https://rbtechs.online/support/rb-player</a></li>
+        </ul>
+    </div>
+
+    <!-- ENGLISH SECTION -->
+    <div id="section-en" style="display: none;">
+        <div class="highlight-box">
+            <strong>App Store & Huawei AppGallery Privacy Compliance Notice:</strong><br>
+            This Privacy Policy governs your use of the application <strong>RB Player - Media Studio</strong>, developed and operated by <strong>josephmarfo</strong>. We respect your privacy and are committed to protecting your personal information. RB Player - Media Studio is built as a privacy-first universal media player. All local file indexing, playback decoding, and AES-256 Private Vault encryption are performed locally on your device. We do not harvest, sell, or share user personal data.
+        </div>
+
+        <h2>1. Personal Information Collection & Usage</h2>
+        <p>To provide core video/audio playback and media management services, RB Player - Media Studio requests access to necessary device permissions with your explicit consent:</p>
+        <ul>
+            <li><strong>Storage & Media Access (READ/WRITE_EXTERNAL_STORAGE / MANAGE_EXTERNAL_STORAGE)</strong>: Used exclusively to scan, display, and play your local audio and video files, extract poster thumbnails, organize playlists, and encrypt user-selected files inside the local Private Vault. Your media files remain on your device and are never uploaded to remote servers.</li>
+            <li><strong>Network Access (INTERNET / Wi-Fi LAN)</strong>: Used when you paste links into the Universal Link Streamer to resolve media streams, download subtitle files via the OpenSubtitles API, or stream media across local Wi-Fi.</li>
+            <li><strong>Device Identifiers & Diagnostics</strong>: Technical hardware and OS version details are collected only in case of critical app crashes to improve software stability, with no personal identification details attached.</li>
+        </ul>
+
+        <h2>2. Data Security & Local Storage</h2>
+        <p>We implement industry-standard encryption protocols. Files stored in the Private Vault are secured using AES-256 bit encryption. Encryption keys and PIN codes remain strictly within your device local storage.</p>
+
+        <h2>3. Third-Party SDKs & Services</h2>
+        <ul>
+            <li><strong>MediaKit / FFmpeg Native Engine</strong>: Powers hardware/software video decoding locally.</li>
+            <li><strong>OpenSubtitles API</strong>: Fetches matched subtitle files directly without collecting user identity.</li>
+        </ul>
+
+        <h2>4. User Rights: Control & Data Deletion</h2>
+        <ul>
+            <li><strong>Permission Revocation</strong>: You can revoke storage or network permissions at any time via Android/Windows System Settings.</li>
+            <li><strong>Clear History & Cache</strong>: You can clear all playback history and app caches with a single tap inside the App Settings screen.</li>
+        </ul>
+
+        <h2>5. Developer Contact Information</h2>
+        <ul>
+            <li><strong>Application Name</strong>: RB Player - Media Studio</li>
+            <li><strong>Developer Name</strong>: josephmarfo</li>
+            <li><strong>Official Support Portal</strong>: <a href="https://rbtechs.online/support/rb-player">https://rbtechs.online/support/rb-player</a></li>
+        </ul>
+    </div>
+
+    <div class="footer">
+        © 2026 josephmarfo. All rights reserved. Registered Privacy Statement for RB Player - Media Studio.
+    </div>
+</div>
+
+<script>
+    function showLang(lang) {
+        const cnSec = document.getElementById('section-cn');
+        const enSec = document.getElementById('section-en');
+        const btns = document.querySelectorAll('.lang-btn');
+        if (lang === 'cn') {
+            cnSec.style.display = 'block';
+            enSec.style.display = 'none';
+            btns[0].classList.add('active');
+            btns[1].classList.remove('active');
+        } else {
+            cnSec.style.display = 'none';
+            enSec.style.display = 'block';
+            btns[0].classList.remove('active');
+            btns[1].classList.add('active');
+        }
+    }
+</script>
+
+</body>
+</html>

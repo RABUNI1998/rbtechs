@@ -19,8 +19,8 @@ export default function PrivacyPolicy() {
     );
   }
 
-  const developerName = product.developer || 'RBTECHS TEAM';
-  const appName = product.name || 'RB Player';
+  const developerName = id === 'rb-player' ? 'josephmarfo' : (product.developer || 'RBTECHS TEAM');
+  const appName = id === 'rb-player' ? 'RB Player - Media Studio' : (product.name || 'RB Player');
 
   return (
     <div className="bg-gray-50 min-h-screen font-sans">
