@@ -32,7 +32,7 @@ export default function PrivacyPolicy() {
               <ArrowLeft size={18} /> Back to {appName}
             </Link>
 
-            {(id === 'rb-player' || id === 'rb-audio-extractor') && (
+            {(id === 'rb-player' || id === 'rb-audio-extractor' || id === 'rb-share') && (
               <div className="inline-flex items-center bg-white/10 p-1 rounded-xl border border-white/20 backdrop-blur-md">
                 <button
                   onClick={() => setLanguage('cn')}
@@ -81,7 +81,87 @@ export default function PrivacyPolicy() {
       <div className="max-w-4xl mx-auto px-4 py-12">
         <div className="bg-white rounded-[2rem] p-8 md:p-12 shadow-sm border border-gray-100 prose prose-lg max-w-none text-gray-700">
           
-          {id === 'rb-audio-extractor' ? (
+          {id === 'rb-share' ? (
+            language === 'cn' ? (
+              /* --- RB SHARE CHINESE VERSION --- */
+              <>
+                <div className="bg-blue-50/70 rounded-2xl p-6 md:p-8 my-6 border border-blue-100">
+                  <h2 className="text-xl font-bold text-blue-900 mt-0 mb-3 flex items-center gap-2">
+                    <ShieldCheck className="text-blue-600" size={24} />
+                    RBSHARE 隐私政策与数据安全声明 (PRIVACY POLICY)
+                  </h2>
+                  <p className="text-gray-800 text-sm leading-relaxed mb-0">
+                    RB-TECHS（以下简称“我们”）高度重视并承诺保护您的个人隐私。<strong>{appName}</strong> 是一款以隐私和速度为核心的高速本地局域网点对点文件互传工具。
+                  </p>
+                </div>
+
+                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">1. 100% 局域网本地传输 (100% LOCAL LAN)</h2>
+                <p className="text-sm text-gray-700">
+                  <strong>{appName}</strong> 的全部文件传输、剪贴板同步及设备发现仅在您的私有局域网（Wi-Fi 或手机热点）内直接在两台设备之间点对点进行。您的文件与剪贴板内容绝不经过任何外部中继服务器或第三方云端存储。
+                </p>
+
+                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">2. 军工级 AES-256 链路加密 (MILITARY AES-256 ENCRYPTION)</h2>
+                <p className="text-sm text-gray-700">
+                  数据流采用 AES-256 CBC 模式加密与动态 SHA-256 密钥派生，有效防止局域网内的数据嗅探与拦截。
+                </p>
+
+                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">3. 零遥测与零追踪 (ZERO TELEMETRY & NO ADS)</h2>
+                <p className="text-sm text-gray-700">
+                  应用内不集成任何第三方广告 SDK、遥测 SDK、数据抓取工具或分析跟踪器。
+                </p>
+
+                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">4. 联系与支持 (CONTACT & SUPPORT)</h2>
+                <p className="text-sm text-gray-700">
+                  如有疑问，欢迎通过以下方式联系开发团队：
+                </p>
+                <ul className="text-sm text-gray-700 space-y-1">
+                  <li><strong>应用名称</strong>: {appName}</li>
+                  <li><strong>开发者团队</strong>: {developerName}</li>
+                  <li><strong>官方技术支持邮箱</strong>: <a href="mailto:josephmarfo1998@gmail.com" className="text-blue-600 font-semibold hover:underline">josephmarfo1998@gmail.com</a></li>
+                  <li><strong>支持中心</strong>: <Link to={`/support/${product.id}`} className="text-blue-600 font-semibold hover:underline">开发者官方支持页面</Link></li>
+                </ul>
+              </>
+            ) : (
+              /* --- RB SHARE ENGLISH VERSION --- */
+              <>
+                <div className="bg-blue-50/70 rounded-2xl p-6 md:p-8 my-6 border border-blue-100">
+                  <h2 className="text-xl font-bold text-blue-900 mt-0 mb-3 flex items-center gap-2">
+                    <ShieldCheck className="text-blue-600" size={24} />
+                    PRIVACY POLICY FOR RBSHARE
+                  </h2>
+                  <p className="text-gray-800 text-sm leading-relaxed mb-0">
+                    RB-TECHS ("we", "our", or "us") is committed to protecting your privacy. <strong>{appName}</strong> is built from the ground up as a private, high-speed local Wi-Fi file sharing tool.
+                  </p>
+                </div>
+
+                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">1. 100% LOCAL PEER-TO-PEER TRANSMISSION</h2>
+                <p className="text-sm text-gray-700">
+                  All file transfers, clipboard synchronization, and device discoveries occur strictly over your local Wi-Fi or mobile hotspot. No file content or clipboard data is ever sent to or stored on external cloud servers.
+                </p>
+
+                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">2. MILITARY AES-256 WIRE ENCRYPTION</h2>
+                <p className="text-sm text-gray-700">
+                  All data streams are protected using industry-standard AES-256 encryption in CBC mode with dynamic SHA-256 key derivation, preventing packet sniffing across open Wi-Fi networks.
+                </p>
+
+                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">3. ZERO TRACKING & ZERO TELEMETRY</h2>
+                <p className="text-sm text-gray-700">
+                  We do not collect personal identifiers, telemetry, or user analytics. There are zero tracking SDKs and zero third-party ads.
+                </p>
+
+                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">4. CONTACT US & SUPPORT</h2>
+                <p className="text-sm text-gray-700">
+                  If you have questions regarding this Privacy Policy, please contact the developer team:
+                </p>
+                <ul className="text-sm text-gray-700 space-y-1">
+                  <li><strong>Application Name</strong>: {appName}</li>
+                  <li><strong>Developer Name</strong>: {developerName}</li>
+                  <li><strong>Support Email</strong>: <a href="mailto:josephmarfo1998@gmail.com" className="text-blue-600 font-semibold hover:underline">josephmarfo1998@gmail.com</a></li>
+                  <li><strong>Support Portal</strong>: <Link to={`/support/${product.id}`} className="text-blue-600 font-semibold hover:underline">Official Developer Support Page</Link></li>
+                </ul>
+              </>
+            )
+          ) : id === 'rb-audio-extractor' ? (
             language === 'cn' ? (
               /* --- RB AUDIO EXTRACTOR CHINESE VERSION --- */
               <>
@@ -324,4 +404,3 @@ export default function PrivacyPolicy() {
     </div>
   );
 }
-

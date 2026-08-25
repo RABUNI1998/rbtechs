@@ -71,7 +71,28 @@ export default function Support() {
           <div className="bg-white rounded-[2rem] p-8 md:p-10 shadow-sm border border-gray-100">
             <h2 className="text-2xl font-bold text-gray-900 mb-8">Frequently Asked Questions</h2>
             
-            {id === 'rb-player' ? (
+            {id === 'rb-share' ? (
+              <div className="space-y-8">
+                <div>
+                  <h3 className="text-lg font-bold text-gray-900 mb-2">Do I need an active internet connection to share files?</h3>
+                  <p className="text-gray-600 leading-relaxed">
+                    No. RBShare operates 100% offline over your local Wi-Fi network or direct mobile phone Wi-Fi hotspot. Zero cellular data or internet bandwidth is used.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold text-gray-900 mb-2">How do I send files to an iPhone or Mac without installing the app?</h3>
+                  <p className="text-gray-600 leading-relaxed">
+                    Open RBShare on Windows or Android, tap WebShare, and scan the QR code with the iPhone's camera or type the local IP in Safari. The recipient can immediately download or upload files with zero setup.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold text-gray-900 mb-2">Where are received files stored?</h3>
+                  <p className="text-gray-600 leading-relaxed">
+                    On Windows, files are saved directly to your user Downloads folder under <code className="bg-gray-100 px-2 py-0.5 rounded text-sm text-blue-600">Downloads\RBShare</code>. On Android, they are saved in the RBShare storage directory.
+                  </p>
+                </div>
+              </div>
+            ) : id === 'rb-player' ? (
               <div className="space-y-8">
                 <div>
                   <h3 className="text-lg font-bold text-gray-900 mb-2">How do network streaming and video downloads work in RB Player?</h3>

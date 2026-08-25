@@ -1,3 +1,5 @@
+import rbShareLogo from '../assets/rbshare/logo.png';
+
 import rbPlayerLogo from '../assets/rbplayer/logo.png';
 import rbPlayerBanner from '../assets/rbplayer/windows/network screen.png';
 import rbPlayerAndroid1 from '../assets/rbplayer/android/Screenshot 1.jpg';
@@ -64,6 +66,77 @@ export interface Product {
 }
 
 export const productsData: Product[] = [
+  {
+    id: 'rb-share',
+    name: 'RBShare',
+    category: 'File Sharing & Utilities',
+    description: 'Ultra high-speed local Wi-Fi P2P file transfer, 4-worker chunk accelerator, military AES-256 vault & cross-platform clipboard sync.',
+    longDescription: 'RBShare is a high-speed, 100% private Local P2P File Transfer & Vault application engineered for Windows, Android, and Web.\n\nPowered by a custom multi-worker chunk acceleration engine, RBShare streams 4K videos, heavy folder structures, APKs, documents, and large datasets over your local Wi-Fi or hotspot at speeds up to 100+ MB/s—without using internet data, cellular bandwidth, or third-party cloud servers.\n\nFeatures 2-way real-time clipboard synchronization, zero-install WebShare portal for iPhones & Macs with HTML5 Screen WakeLock, military-grade AES-256 wire encryption, and automatic Windows Explorer right-click integration.',
+    platforms: ['Windows (Direct)', 'Android', 'Web Portal'],
+    downloadUrls: {
+      'Windows (Direct)': '/downloads/RBShare_Setup_1.0.0.exe',
+      'Android': '/downloads/RBShare.apk',
+      'Web Portal': 'http://127.0.0.1:52520/web'
+    },
+    rating: 5.0,
+    downloads: '15k+',
+    featured: true,
+    iconUrl: rbShareLogo,
+    bannerUrl: rbShareLogo,
+    screenshots: [
+      rbShareLogo,
+    ],
+    features: [
+      '🚀 Turbo 4-Worker Chunk Accelerator: Parallel HTTP Range streaming reaching speeds up to 100+ MB/s over local Wi-Fi.',
+      '🛡️ Military AES-256 Wire Encryption: Secure CBC mode with dynamic SHA-256 key derivation and random IV prefixing.',
+      '📋 Two-Way Live Clipboard Sync: Instantly bridge copied text, URLs, OTPs, and notes across PC and mobile in real time.',
+      '🌐 Zero-Install WebShare Portal: Web browser interface allowing iPhones, iPads, and MacBooks to upload and download files directly.',
+      '📂 Folder & App Vault: Transfer entire recursive directory structures and installed Android APKs with zero compression loss.',
+      '🖱️ Windows Explorer Context Menu: 1-click right-click "Send with RBShare" integrated into Windows Explorer.',
+      '🔒 100% Private Local LAN: Zero cloud transmission, zero tracking SDKs, zero telemetry, and zero ads.'
+    ],
+    privacyPolicyUrl: '/privacy/rb-share',
+    supportUrl: '/support/rb-share',
+    size: '~25 MB',
+    developer: 'RBTECHS TEAM',
+    ageRating: '4+',
+    version: '1.0.0',
+    releaseDate: '2026-08-25',
+    pricing: { type: 'Free & Open', price: 'Free' },
+    languages: ['English', 'Spanish', 'French', 'German', 'Arabic', 'Chinese', 'Hindi', 'Portuguese'],
+    systemRequirements: {
+      'Windows': { os: 'Windows 10 / 11 (64-bit)', ram: '2 GB minimum', storage: '80 MB', architecture: 'x64' },
+      'Android': { os: 'Android 8.0 or higher', ram: '2 GB minimum', storage: '40 MB' }
+    },
+    changelog: [
+      {
+        version: '1.0.0',
+        date: '2026-08-25',
+        changes: [
+          'Initial Release of RBShare for Windows & Android',
+          'Turbo Multi-Worker Chunk Accelerator (100MB/s+)',
+          'Two-Way Real-Time Clipboard Synchronization',
+          'Light & Dark OLED UI Modes with 8 Localized Languages',
+          'Zero-Install WebShare Portal with HTML5 Screen WakeLock & Auto-Resume',
+          'Windows Explorer Right-Click Context Menu Integration'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: 'Do I need an internet connection or Wi-Fi router to use RBShare?',
+        answer: 'No! RBShare works 100% offline. You can transfer files over an existing local Wi-Fi network, a mobile phone Wi-Fi hotspot, or a direct PC-to-phone hotspot with zero internet data consumed.'
+      },
+      {
+        question: 'Can I send files to iPhones, iPads, or MacBooks?',
+        answer: 'Yes! RBShare includes a built-in zero-install WebShare Portal. When you share files, nearby iOS or Mac devices simply open the displayed IP/QR link in Safari or Chrome to download or upload files.'
+      },
+      {
+        question: 'Is there a limit on file sizes?',
+        answer: 'There are no file size limits. You can send gigabytes of 4K videos, full software installers, and large backup archives with automatic HTTP Range pause & resume support.'
+      }
+    ]
+  },
   {
     id: 'rb-audio-extractor',
     name: 'RB Audio Extractor',
