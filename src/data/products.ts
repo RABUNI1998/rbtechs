@@ -74,8 +74,8 @@ export const productsData: Product[] = [
     longDescription: 'RBShare is a high-speed, 100% private Local P2P File Transfer & Vault application engineered for Windows, Android, and Web.\n\nPowered by a custom multi-worker chunk acceleration engine, RBShare streams 4K videos, heavy folder structures, APKs, documents, and large datasets over your local Wi-Fi or hotspot at speeds up to 100+ MB/s—without using internet data, cellular bandwidth, or third-party cloud servers.\n\nFeatures 2-way real-time clipboard synchronization, zero-install WebShare portal for iPhones & Macs with HTML5 Screen WakeLock, military-grade AES-256 wire encryption, and automatic Windows Explorer right-click integration.',
     platforms: ['Windows (Direct)', 'Android', 'Web Portal'],
     downloadUrls: {
-      'Windows (Direct)': '/downloads/RBShare_Setup_1.0.0.exe',
-      'Android': '/downloads/RBShare.apk',
+      'Windows (Direct)': 'https://github.com/RABUNI1998/rb-apps-releases/releases/latest/download/RBShare_Setup_1.0.0.exe',
+      'Android': 'https://github.com/RABUNI1998/rb-apps-releases/releases/latest/download/RBShare.apk',
       'Web Portal': 'http://127.0.0.1:52520/web'
     },
     rating: 5.0,
@@ -145,7 +145,7 @@ export const productsData: Product[] = [
     longDescription: 'RB Audio Extractor is a professional, high-performance desktop studio app for Windows designed to extract crystal-clear audio from any video or audio file with lightning speed.\n\nBuilt with Flutter and native embedded FFmpeg, it offers instant zero-second batch processing, high-bitrate MP3 (320 kbps), bit-for-bit FLAC lossless, uncompressed WAV PCM, AI Vocal & Instrumental stem separation, live audition audio trimming, DSP volume normalization, 2s smooth fade transitions, equalizer presets, and ID3 metadata + album cover tagging.\n\nFeatures custom app color skins (Emerald, Sunset Orange, Crimson Red, Electric Purple, Sapphire Blue) and Pitch Black OLED dark mode.',
     platforms: ['Windows (Direct)', 'Microsoft Store'],
     downloadUrls: {
-      'Windows (Direct)': '/downloads/RB_AudioExtractor_Installer_1.2.0.exe',
+      'Windows (Direct)': 'https://github.com/RABUNI1998/rb-apps-releases/releases/latest/download/RB_AudioExtractor_Installer_1.2.0.exe',
       'Microsoft Store': 'https://apps.microsoft.com/detail/9p1xr5lk893d?hl=en-US&gl=AZ',
     },
     rating: 5.0,
@@ -218,10 +218,10 @@ export const productsData: Product[] = [
     longDescription: 'RB Player is a powerful, modern 4K Universal Media Player & High-Speed Video Downloader for Windows & Android. Effortlessly stream online media, paste video links to download content offline, and enjoy your local music and video collection with hardware acceleration and dynamic 3D audio visualizers.\n\nWhether you are watching 4K movies, stream-caching online media, tuning frequencies with the 10-band DSP equalizer, or extracting high-bitrate audio from videos, RB Player is the ultimate media companion.\n\n⚠️ Personal Use Notice: RB Player is designed for personal media playback and caching of user-owned or permissioned content. Please respect copyright rules and the terms of service of video platforms.',
     platforms: ['Windows (Direct)', 'Microsoft Store', 'Uptodown', 'Android'],
     downloadUrls: {
-      'Windows (Direct)': '/downloads/RBPlayer_Store_Installer_1.0.6.exe',
+      'Windows (Direct)': 'https://github.com/RABUNI1998/rb-apps-releases/releases/latest/download/RBPlayer_Setup_1.0.6.exe',
       'Microsoft Store': 'https://apps.microsoft.com/store/detail/9PNMJ4TXZ4BZ?cid=DevShareMCLPCS',
       'Uptodown': 'https://rb-player-windows.en.uptodown.com/windows',
-      'Android': '/downloads/RBPlayer.apk'
+      'Android': 'https://github.com/RABUNI1998/rb-apps-releases/releases/latest/download/RBPlayer.apk'
     },
     rating: 4.9,
     downloads: '50k+',
