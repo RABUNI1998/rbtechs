@@ -124,7 +124,7 @@ export default function Support() {
                 <div>
                   <h3 className="text-lg font-bold text-gray-900 mb-2">How do I update the app?</h3>
                   <p className="text-gray-600 leading-relaxed">
-                    If you downloaded the app from the Microsoft Store or Google Play Store, updates will be installed automatically. 
+                    You can download the latest updates directly from our official Release Hub or website. Running the installer will automatically upgrade your existing installation without losing your settings.
                   </p>
                 </div>
               </div>
