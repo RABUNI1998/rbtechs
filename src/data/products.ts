@@ -71,11 +71,10 @@ export const productsData: Product[] = [
     category: 'File Sharing & Utilities',
     description: 'Ultra high-speed local Wi-Fi P2P file transfer, 4-worker chunk accelerator, military AES-256 vault & cross-platform clipboard sync.',
     longDescription: 'RBShare is a high-speed, 100% private Local P2P File Transfer & Vault application engineered for Windows, Android, and Web.\n\nPowered by a custom multi-worker chunk acceleration engine, RBShare streams 4K videos, heavy folder structures, APKs, documents, and large datasets over your local Wi-Fi or hotspot at speeds up to 100+ MB/s—without using internet data, cellular bandwidth, or third-party cloud servers.\n\nFeatures 2-way real-time clipboard synchronization, zero-install WebShare portal for iPhones & Macs with HTML5 Screen WakeLock, military-grade AES-256 wire encryption, and automatic Windows Explorer right-click integration.',
-    platforms: ['Windows (Direct)', 'Android', 'Web Portal'],
+    platforms: ['Windows (Direct)', 'Android'],
     downloadUrls: {
       'Windows (Direct)': 'https://github.com/RB-TECHS/rb-apps-releases/releases/latest/download/RBShare_Setup_1.0.0.exe',
       'Android': 'https://github.com/RB-TECHS/rb-apps-releases/releases/latest/download/RBShare.apk',
-      'Web Portal': 'http://127.0.0.1:52520/web'
     },
     rating: 5.0,
     downloads: '15k+',
