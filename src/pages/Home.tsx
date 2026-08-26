@@ -89,7 +89,7 @@ export default function Home() {
             </h1>
             
             <p className="text-lg opacity-80 max-w-md leading-relaxed border-l-2 pl-5" style={{ borderColor: 'var(--color-brand-secondary)' }}>
-              From bespoke mobile apps and high-performance websites to advanced Excel analytics. RBTECH transforms your complex ideas into powerful software.
+              From bespoke mobile apps and high-performance websites to advanced Excel analytics. RBTECHS transforms your complex ideas into powerful software.
             </p>
             
             <div className="flex flex-wrap items-center gap-6 pt-4">

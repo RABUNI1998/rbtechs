@@ -50,7 +50,7 @@ export default function About() {
             <div className="inline-block mb-6 px-4 py-1.5 rounded-full border border-white/20 bg-white/5 backdrop-blur-md text-sm font-bold tracking-widest uppercase" style={{ color: 'var(--color-brand-secondary)' }}>
               Who We Are
             </div>
-            <h1 className="text-5xl md:text-7xl font-extrabold mb-8 tracking-tight">About RBTECH.</h1>
+            <h1 className="text-5xl md:text-7xl font-extrabold mb-8 tracking-tight">About RBTECHS.</h1>
             <p className="text-xl md:text-2xl opacity-80 max-w-3xl mx-auto font-light leading-relaxed">
               We are an elite software development firm dedicated to engineering world-class digital experiences that empower businesses and individuals.
             </p>
@@ -82,7 +82,7 @@ export default function About() {
           <div className="w-full md:w-1/2">
             <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-8 leading-tight">Driven by a passion <br/>for code.</h2>
             <p className="text-lg text-gray-600 mb-6 leading-relaxed">
-              Founded by <strong>Joseph Marfo</strong>, RBTECH started with a simple goal: to build software that doesn't just work, but feels extraordinary to use. What began as a passion for solving complex problems has evolved into a premier agency delivering bespoke solutions globally.
+              Founded by <strong>Joseph Marfo</strong>, RBTECHS started with a simple goal: to build software that doesn't just work, but feels extraordinary to use. What began as a passion for solving complex problems has evolved into a premier agency delivering bespoke solutions globally.
             </p>
             <p className="text-lg text-gray-600 leading-relaxed mb-8">
               From crafting the high-performance <strong>RB Player</strong> to developing intricate Excel architectures, full-scale E-commerce platforms, School & Church Management Software, Hospital Systems, and robust POS solutions. We approach every single line of code with craftsmanship and care.

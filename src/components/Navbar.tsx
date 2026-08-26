@@ -21,10 +21,10 @@ export default function Navbar() {
           <div className="flex items-center">
             <Link to="/" className="flex items-center space-x-3 group">
               <div className="w-10 h-10 rounded-xl bg-white/10 p-1 backdrop-blur-md border border-white/20 shadow-lg flex items-center justify-center transition-transform group-hover:scale-105">
-                <img src={brandLogo} alt="RBTECH Logo" className="w-full h-full object-contain" />
+                <img src={brandLogo} alt="RBTECHS Logo" className="w-full h-full object-contain" />
               </div>
               <span className="text-2xl font-black tracking-tight text-white group-hover:text-brand-secondary transition-colors">
-                RBTECH
+                RBTECHS
               </span>
             </Link>
           </div>

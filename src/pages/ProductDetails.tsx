@@ -126,7 +126,7 @@ export default function ProductDetails() {
                 if (navigator.share) {
                   navigator.share({
                     title: product.name,
-                    text: `Check out ${product.name} on RB-TECH App Store!`,
+                    text: `Check out ${product.name} on RBTECHS App Store!`,
                     url: window.location.href,
                   }).catch(console.error);
                 } else {
