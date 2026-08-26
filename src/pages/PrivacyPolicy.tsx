@@ -8,7 +8,10 @@ export default function PrivacyPolicy() {
   const product = getProductById(id || '');
   const [language, setLanguage] = useState<'en' | 'cn'>('cn'); // Default to CN for Huawei AppGallery compliance
 
-  if (!product) {
+  const isSecurityPolicy = id === 'security-policy' || id === 'security';
+  const isGeneralPrivacy = id === 'privacy-policy' || id === 'general';
+
+  if (!product && !isSecurityPolicy && !isGeneralPrivacy) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50">
         <h1 className="text-4xl font-bold text-gray-900 mb-4">Page Not Found</h1>
@@ -19,8 +22,14 @@ export default function PrivacyPolicy() {
     );
   }
 
-  const developerName = id === 'rb-player' ? 'josephmarfo' : (product.developer || 'RBTECHS TEAM');
-  const appName = id === 'rb-player' ? 'RB Player - Media Studio' : (product.name || 'RB Player');
+  const developerName = id === 'rb-player' ? 'josephmarfo' : (product?.developer || 'RBTECHS TEAM');
+  const appName = isSecurityPolicy
+    ? 'RBTECHS Security & Vulnerability Policy'
+    : isGeneralPrivacy
+    ? 'RBTECHS General Privacy Policy'
+    : id === 'rb-player'
+    ? 'RB Player - Media Studio'
+    : (product?.name || 'RBTECH Application');
 
   return (
     <div className="bg-gray-50 min-h-screen font-sans">
@@ -28,8 +37,8 @@ export default function PrivacyPolicy() {
       <div className="relative w-full pt-32 pb-16 px-4" style={{ backgroundColor: 'var(--color-brand-primary)', color: 'var(--text-inverse)' }}>
         <div className="max-w-4xl mx-auto">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-            <Link to={`/products/${product.id}`} className="inline-flex items-center gap-2 font-semibold hover:opacity-80 transition-opacity text-white/80">
-              <ArrowLeft size={18} /> Back to {appName}
+            <Link to={product ? `/products/${product.id}` : '/products'} className="inline-flex items-center gap-2 font-semibold hover:opacity-80 transition-opacity text-white/80">
+              <ArrowLeft size={18} /> Back to {product ? appName : 'Products'}
             </Link>
 
             {(id === 'rb-player' || id === 'rb-audio-extractor' || id === 'rb-share') && (
@@ -117,8 +126,8 @@ export default function PrivacyPolicy() {
                 <ul className="text-sm text-gray-700 space-y-1">
                   <li><strong>应用名称</strong>: {appName}</li>
                   <li><strong>开发者团队</strong>: {developerName}</li>
-                  <li><strong>官方技术支持邮箱</strong>: <a href="mailto:josephmarfo1998@gmail.com" className="text-blue-600 font-semibold hover:underline">josephmarfo1998@gmail.com</a></li>
-                  <li><strong>支持中心</strong>: <Link to={`/support/${product.id}`} className="text-blue-600 font-semibold hover:underline">开发者官方支持页面</Link></li>
+                  <li><strong>官方技术支持邮箱</strong>: <a href="mailto:support@rbtechs.online" className="text-blue-600 font-semibold hover:underline">support@rbtechs.online</a></li>
+                  <li><strong>支持中心</strong>: <Link to={`/support/${product?.id || id}`} className="text-blue-600 font-semibold hover:underline">开发者官方支持页面</Link></li>
                 </ul>
               </>
             ) : (
@@ -156,8 +165,8 @@ export default function PrivacyPolicy() {
                 <ul className="text-sm text-gray-700 space-y-1">
                   <li><strong>Application Name</strong>: {appName}</li>
                   <li><strong>Developer Name</strong>: {developerName}</li>
-                  <li><strong>Support Email</strong>: <a href="mailto:josephmarfo1998@gmail.com" className="text-blue-600 font-semibold hover:underline">josephmarfo1998@gmail.com</a></li>
-                  <li><strong>Support Portal</strong>: <Link to={`/support/${product.id}`} className="text-blue-600 font-semibold hover:underline">Official Developer Support Page</Link></li>
+                  <li><strong>Support Email</strong>: <a href="mailto:support@rbtechs.online" className="text-blue-600 font-semibold hover:underline">support@rbtechs.online</a></li>
+                  <li><strong>Support Portal</strong>: <Link to={`/support/${product?.id || id}`} className="text-blue-600 font-semibold hover:underline">Official Developer Support Page</Link></li>
                 </ul>
               </>
             )
@@ -197,8 +206,8 @@ export default function PrivacyPolicy() {
                 <ul className="text-sm text-gray-700 space-y-1">
                   <li><strong>应用名称</strong>: {appName}</li>
                   <li><strong>开发者团队</strong>: {developerName}</li>
-                  <li><strong>官方技术支持邮箱</strong>: <a href="mailto:josephmarfo1998@gmail.com" className="text-blue-600 font-semibold hover:underline">josephmarfo1998@gmail.com</a></li>
-                  <li><strong>在线支持中心</strong>: <Link to={`/support/${product.id}`} className="text-blue-600 font-semibold hover:underline">开发者官方支持页面</Link></li>
+                  <li><strong>官方技术支持邮箱</strong>: <a href="mailto:support@rbtechs.online" className="text-blue-600 font-semibold hover:underline">support@rbtechs.online</a></li>
+                  <li><strong>在线支持中心</strong>: <Link to={`/support/${product?.id || id}`} className="text-blue-600 font-semibold hover:underline">开发者官方支持页面</Link></li>
                 </ul>
               </>
             ) : (
@@ -236,8 +245,8 @@ export default function PrivacyPolicy() {
                 <ul className="text-sm text-gray-700 space-y-1">
                   <li><strong>Application Name</strong>: {appName}</li>
                   <li><strong>Developer Name</strong>: {developerName}</li>
-                  <li><strong>Support Email</strong>: <a href="mailto:josephmarfo1998@gmail.com" className="text-blue-600 font-semibold hover:underline">josephmarfo1998@gmail.com</a></li>
-                  <li><strong>Support Portal</strong>: <Link to={`/support/${product.id}`} className="text-blue-600 font-semibold hover:underline">Official Developer Support Page</Link></li>
+                  <li><strong>Support Email</strong>: <a href="mailto:support@rbtechs.online" className="text-blue-600 font-semibold hover:underline">support@rbtechs.online</a></li>
+                  <li><strong>Support Portal</strong>: <Link to={`/support/${product?.id || id}`} className="text-blue-600 font-semibold hover:underline">Official Developer Support Page</Link></li>
                 </ul>
               </>
             )
@@ -311,7 +320,7 @@ export default function PrivacyPolicy() {
                 <ul className="text-sm text-gray-700 space-y-1">
                   <li><strong>开发者名称</strong>：{developerName}</li>
                   <li><strong>应用名称</strong>：{appName}</li>
-                  <li><strong>支持页面</strong>：<Link to={`/support/${product.id}`} className="text-blue-600 hover:underline">在线支持与反馈 ({appName} Support)</Link></li>
+                  <li><strong>支持页面</strong>：<Link to={`/support/${product?.id || id}`} className="text-blue-600 hover:underline">在线支持与反馈 ({appName} Support)</Link></li>
                 </ul>
               </>
             ) : (
@@ -371,16 +380,49 @@ export default function PrivacyPolicy() {
                 <ul className="text-sm text-gray-700 space-y-1">
                   <li><strong>Application Name</strong>: {appName}</li>
                   <li><strong>Developer Name</strong>: {developerName}</li>
-                  <li><strong>Support Portal</strong>: <Link to={`/support/${product.id}`} className="text-blue-600 hover:underline">Official Support Page</Link></li>
+                  <li><strong>Support Portal</strong>: <Link to={`/support/${product?.id || id}`} className="text-blue-600 hover:underline">Official Support Page</Link></li>
                 </ul>
               </>
             )
+          ) : isSecurityPolicy ? (
+            /* --- RBTECHS SECURITY & VULNERABILITY POLICY --- */
+            <>
+              <div className="bg-slate-900 text-white rounded-2xl p-6 md:p-8 my-6 border border-slate-800">
+                <h2 className="text-xl font-bold text-white mt-0 mb-3 flex items-center gap-2">
+                  <ShieldCheck className="text-emerald-400" size={24} />
+                  RBTECHS Security & Vulnerability Disclosure Policy
+                </h2>
+                <p className="text-slate-300 text-sm leading-relaxed mb-0">
+                  RBTECHS is dedicated to maintaining the highest security and privacy standards across all our mobile, web, and desktop software. We operate in accordance with <strong>RFC 9116</strong> security disclosure guidelines.
+                </p>
+              </div>
+
+              <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">1. Binary Integrity & Transparency</h2>
+              <p className="text-sm text-gray-700">
+                All application releases distributed through <strong>rbtechs.online</strong> and our official GitHub repositories are clean, transparent, and independently verified. Binaries are compiled directly from source and scanned with 70+ antivirus engines via VirusTotal.
+              </p>
+
+              <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">2. Reporting Security Vulnerabilities</h2>
+              <p className="text-sm text-gray-700">
+                If you are a security researcher or user and believe you have discovered a security or privacy vulnerability, please contact our security team directly:
+              </p>
+              <ul className="text-sm text-gray-700 space-y-1">
+                <li><strong>Security Contact</strong>: <a href="mailto:security@rbtechs.online" className="text-blue-600 font-semibold hover:underline">security@rbtechs.online</a></li>
+                <li><strong>Administrative Contact</strong>: <a href="mailto:admin@rbtechs.online" className="text-blue-600 font-semibold hover:underline">admin@rbtechs.online</a></li>
+                <li><strong>Canonical Security RFC</strong>: <a href="/.well-known/security.txt" className="text-blue-600 font-semibold hover:underline">/.well-known/security.txt</a></li>
+              </ul>
+
+              <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">3. Safe Harbor Guarantee</h2>
+              <p className="text-sm text-gray-700">
+                We will not initiate legal action against security researchers who report vulnerabilities in good faith and allow a reasonable remediation period before public disclosure.
+              </p>
+            </>
           ) : (
             /* --- GENERIC PRIVACY POLICY FOR OTHER APPS --- */
             <>
               <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">1. Data Collection</h2>
               <p>
-                <strong>{product.name}</strong> operates entirely locally on your device. We do not collect, transmit, or store any personal information, telemetry, usage data, or analytics. Your files and data remain strictly on your device.
+                <strong>{product?.name || 'RBTECHS Software'}</strong> operates entirely locally on your device. We do not collect, transmit, or store any personal information, telemetry, usage data, or analytics. Your files and data remain strictly on your device.
               </p>
 
               <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">2. Permissions</h2>
@@ -390,7 +432,7 @@ export default function PrivacyPolicy() {
 
               <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">3. Contact Us</h2>
               <p>
-                Contact developer <strong>{developerName}</strong> at our <Link to={`/support/${product.id}`} className="text-blue-600 hover:underline">Support Page</Link>.
+                Contact developer <strong>{developerName}</strong> at our <Link to={product ? `/support/${product.id}` : '/contact'} className="text-blue-600 hover:underline">Support Page</Link>.
               </p>
             </>
           )}

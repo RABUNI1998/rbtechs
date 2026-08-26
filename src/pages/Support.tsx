@@ -17,7 +17,7 @@ export default function Support() {
     );
   }
 
-  const supportEmail = 'josephmarfo1998@gmail.com';
+  const supportEmail = 'support@rbtechs.online';
 
   return (
     <div className="bg-gray-50 min-h-screen font-sans">

@@ -1,6 +1,7 @@
 import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import brandLogo from '../assets/ICON.png';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -18,8 +19,13 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center">
-            <Link to="/" className="text-2xl font-bold tracking-tight">
-              RBTECH
+            <Link to="/" className="flex items-center space-x-3 group">
+              <div className="w-10 h-10 rounded-xl bg-white/10 p-1 backdrop-blur-md border border-white/20 shadow-lg flex items-center justify-center transition-transform group-hover:scale-105">
+                <img src={brandLogo} alt="RBTECH Logo" className="w-full h-full object-contain" />
+              </div>
+              <span className="text-2xl font-black tracking-tight text-white group-hover:text-brand-secondary transition-colors">
+                RBTECH
+              </span>
             </Link>
           </div>
           <div className="hidden md:block">

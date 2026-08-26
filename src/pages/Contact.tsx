@@ -95,7 +95,11 @@ export default function Contact() {
                   </div>
                   <div>
                     <h3 className="font-extrabold text-2xl text-gray-900 mb-2">Email Us</h3>
-                    <p className="text-gray-500 text-lg">josephmarfo1998@gmail.com</p>
+                    <p className="text-gray-500 text-lg">
+                      <a href="mailto:support@rbtechs.online" className="hover:text-blue-600 transition-colors">support@rbtechs.online</a>
+                      <br />
+                      <a href="mailto:admin@rbtechs.online" className="text-sm text-gray-400 hover:text-blue-600 transition-colors">admin@rbtechs.online</a>
+                    </p>
                   </div>
                 </div>
                 <div className="flex items-start gap-6 group">

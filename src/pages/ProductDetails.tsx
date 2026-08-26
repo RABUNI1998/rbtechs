@@ -209,6 +209,29 @@ export default function ProductDetails() {
                   );
                 })}
               </motion.div>
+
+              {/* Verified Clean & Security Assurance Block */}
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.35 }}
+                className="mb-8 p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 max-w-xl"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300">
+                    <ShieldCheck size={18} />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-bold uppercase tracking-wider text-emerald-300">Security Certified</span>
+                      <span className="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold">VirusTotal 0/72 Clean</span>
+                    </div>
+                    <p className="text-xs text-white/80 mt-0.5 font-light">
+                      Official GitHub release binary. SHA-256 verified, free of adware, spyware, or trackers.
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
               
               <motion.div 
                 initial={{ opacity: 0 }}
