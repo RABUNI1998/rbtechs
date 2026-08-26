@@ -10,7 +10,6 @@ export default function Navbar() {
     { name: 'About', path: '/about' },
     { name: 'Services', path: '/services' },
     { name: 'Store', path: '/products' },
-    { name: 'Pricing', path: '/#pricing' },
     { name: 'Resources', path: '/#resources' },
   ];
 

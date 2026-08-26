@@ -96,8 +96,8 @@ export default function ProductDetails() {
             },
             "offers": {
               "@type": "Offer",
-              "price": product.pricing ? product.pricing.price : "0",
-              "priceCurrency": "GHS"
+              "price": "0",
+              "priceCurrency": "USD"
             },
             "author": {
               "@type": "Organization",
@@ -243,24 +243,6 @@ export default function ProductDetails() {
           </div>
         </section>
       </div>
-
-      {/* Pricing Banner */}
-      {product.pricing && (
-        <div className="bg-gradient-to-r from-yellow-600 via-amber-400 to-yellow-600 text-gray-900 py-6 border-b border-yellow-700/20 shadow-inner">
-          <div className="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center">
-            <div>
-              <h3 className="text-2xl font-extrabold flex items-center gap-2">
-                <CheckCircle size={24} className="text-gray-900" />
-                Upgrade to {product.pricing.type}
-              </h3>
-              <p className="opacity-90 mt-1 font-semibold">Unlock all premium features, remove ads, and get priority support.</p>
-            </div>
-            <div className="mt-4 sm:mt-0 text-3xl font-extrabold bg-gray-900/10 px-6 py-2 rounded-full border border-gray-900/20 shadow-sm">
-              {product.pricing.price}
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Ad Banner injected below the hero section */}
       <div className="max-w-6xl mx-auto px-4 mt-8">

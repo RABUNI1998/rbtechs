@@ -60,7 +60,6 @@ export interface Product {
   systemRequirements?: Record<string, { os: string; ram: string; storage: string; architecture?: string }>;
   videoTrailerUrl?: string;
   languages?: string[];
-  pricing?: { type: string; price: string };
   faqs?: { question: string; answer: string }[];
   comingSoon?: boolean;
 }
@@ -102,7 +101,6 @@ export const productsData: Product[] = [
     ageRating: '4+',
     version: '1.0.0',
     releaseDate: '2026-08-25',
-    pricing: { type: 'Free & Open', price: 'Free' },
     languages: ['English', 'Spanish', 'French', 'German', 'Arabic', 'Chinese', 'Hindi', 'Portuguese'],
     systemRequirements: {
       'Windows': { os: 'Windows 10 / 11 (64-bit)', ram: '2 GB minimum', storage: '80 MB', architecture: 'x64' },
@@ -176,7 +174,6 @@ export const productsData: Product[] = [
     ageRating: '4+',
     version: '1.2.0',
     releaseDate: '2026-08-04',
-    pricing: { type: 'Pro Version', price: '20 GHS Lifetime' },
     languages: ['English'],
     systemRequirements: {
       'Windows': { os: 'Windows 10 / 11 (64-bit)', ram: '2 GB minimum', storage: '150 MB', architecture: 'x64' }
@@ -190,7 +187,7 @@ export const productsData: Product[] = [
           'Embedded native C++ FFmpeg engine with M4A, MP3 320k, FLAC, WAV',
           'Pro DSP FX Studio (Normalize Volume, Fade In/Out, EQ presets)',
           'Live Audition Audio Trimmer and ID3 Artwork Editor',
-          'Custom Accent Color Skins & Paystack Pro License Integration'
+          'Custom Accent Color Skins'
         ]
       }
     ],
@@ -204,8 +201,8 @@ export const productsData: Product[] = [
         answer: 'You can extract to M4A Instant (0.2s direct copy), MP3 320 kbps, MP3 256 kbps, MP3 192 kbps, FLAC Lossless, WAV Studio PCM, AAC, OGG, AI Vocal Focus, and AI Instrumental Karaoke Mode.'
       },
       {
-        question: 'How does the Pro License work?',
-        answer: 'The Pro License is a one-time 20 GHS lifetime purchase via Paystack (Mobile Money or Credit Card) that unlocks unlimited daily extractions, high-res FLAC/320k formats, DSP FX, and ID3 artwork tagging.'
+        question: 'Is RB Audio Extractor free to use?',
+        answer: 'Yes! RB Audio Extractor is 100% free with unlimited extractions, high-res FLAC/320k formats, DSP FX, and ID3 artwork tagging.'
       }
     ]
   },
@@ -255,7 +252,6 @@ export const productsData: Product[] = [
     ageRating: '4+',
     version: '1.2.1',
     releaseDate: '2026-08-26',
-    pricing: { type: 'Pro Version', price: '20 GHS/month' },
     languages: ['English'],
     videoTrailerUrl: 'https://www.w3schools.com/html/mov_bbb.mp4',
     systemRequirements: {
@@ -290,8 +286,8 @@ export const productsData: Product[] = [
         answer: 'No, your local audio and video files play 100% offline. Internet connection is only required for network streaming, OpenSubtitles search, and software updates.'
       },
       {
-        question: 'What features are included in RB Player Pro?',
-        answer: 'RB Player Pro includes unlimited high-speed HD/4K downloads, full access to the AES-256 Encrypted Vault, 10-band audio DSP equalizer, and OpenSubtitles auto-search.'
+        question: 'What features are included in RB Player?',
+        answer: 'RB Player includes unlimited high-speed HD/4K downloads, full access to the AES-256 Encrypted Vault, 10-band audio DSP equalizer, and OpenSubtitles auto-search with zero ads.'
       }
     ]
   },
