@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Star, Download, ChevronRight, ShieldCheck, LifeBuoy, ArrowLeft, Share2, Info, Monitor, Smartphone, Video, Plus, ChevronDown, CheckCircle } from 'lucide-react';
+import { Star, Download, ChevronRight, ShieldCheck, LifeBuoy, ArrowLeft, Share2, Info, Monitor, Smartphone, Video, Plus, ChevronDown } from 'lucide-react';
 import { getProductById, productsData } from '../data/products';
 import { trackAppDownload, getAppDownloads, getProductReviews, addProductReview, type Review } from '../lib/firebase';
 import { Helmet } from 'react-helmet-async';
