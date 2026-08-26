@@ -215,7 +215,7 @@ export const productsData: Product[] = [
     downloadUrls: {
       'Windows (Direct)': 'https://github.com/RB-TECHS/rb-apps-releases/releases/latest/download/RBPlayer_Setup_1.2.1.exe',
       'Uptodown': 'https://rb-player-windows.en.uptodown.com/windows',
-      'Android': 'https://github.com/RB-TECHS/rb-apps-releases/releases/latest/download/RBPlayer.apk'
+      'Android': 'https://github.com/RB-TECHS/rb-apps-releases/releases/latest/download/RBPLAYER_android.apk'
     },
     rating: 4.9,
     downloads: '50k+',
