@@ -601,8 +601,8 @@ function generateHtmlForRoute(seo) {
   if (seo.schema) {
     const formattedJsonLd = JSON.stringify(seo.schema, null, 2);
     html = html.replace(
-      /<script type="application\/ld\+json">[\s\S]*?<\/script>/i,
-      `<script type="application/ld+json">\n${formattedJsonLd}\n    </script>`
+      /<script type="application\/ld\+json".*?>[\s\S]*?<\/script>/i,
+      `<script type="application/ld+json" data-rh="true">\n${formattedJsonLd}\n    </script>`
     );
   }
 
