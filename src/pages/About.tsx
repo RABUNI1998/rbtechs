@@ -2,9 +2,11 @@ import { Target, Users, Zap, Shield, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import { SEO_REGISTRY } from '../data/seoRegistry';
 import profileImg from '../assets/profile.png';
 
 export default function About() {
+  const pageSeo = SEO_REGISTRY['/about'];
   const values = [
     {
       icon: <Target size={28} className="text-white" />,
@@ -56,7 +58,7 @@ export default function About() {
         "@type": "AboutPage",
         "name": "About RBTECHS",
         "url": "https://rbtechs.online/about",
-        "description": "Learn about RBTECHS, an elite software engineering agency delivering high-performance web applications, mobile apps, and enterprise digital solutions."
+        "description": pageSeo.description
       }
     ]
   };
@@ -64,23 +66,24 @@ export default function About() {
   return (
     <div className="flex flex-col items-center justify-center w-full overflow-hidden bg-gray-50">
       <Helmet>
-        <title>About RBTECHS | Elite Software Engineering & Digital Solutions</title>
-        <meta name="title" content="About RBTECHS | Elite Software Engineering & Digital Solutions" />
-        <meta name="description" content="Discover RBTECHS (Rabuni Tech Solutions) — engineering robust digital infrastructure, high-performance apps, and bespoke enterprise solutions." />
-        <meta name="keywords" content="about RBTECHS, Rabuni Tech Solutions, software engineering company, Joseph Marfo, enterprise software" />
+        <title>{pageSeo.title}</title>
+        <meta name="title" content={pageSeo.title} />
+        <meta name="description" content={pageSeo.description} />
+        <meta name="keywords" content={pageSeo.keywords} />
         
         {/* Open Graph */}
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://rbtechs.online/about" />
-        <meta property="og:title" content="About RBTECHS | Elite Software Engineering & Digital Solutions" />
-        <meta property="og:description" content="Discover RBTECHS (Rabuni Tech Solutions) — engineering robust digital infrastructure, high-performance apps, and bespoke enterprise solutions." />
-        <meta property="og:image" content="https://rbtechs.online/og-image.png" />
+        <meta property="og:title" content={pageSeo.title} />
+        <meta property="og:description" content={pageSeo.description} />
+        <meta property="og:image" content={pageSeo.image || "https://rbtechs.online/og-image.png"} />
 
         {/* Twitter */}
         <meta property="twitter:card" content="summary_large_image" />
         <meta property="twitter:url" content="https://rbtechs.online/about" />
-        <meta property="twitter:title" content="About RBTECHS | Elite Software Engineering & Digital Solutions" />
-        <meta property="twitter:description" content="Discover RBTECHS (Rabuni Tech Solutions) — engineering robust digital infrastructure, high-performance apps, and bespoke enterprise solutions." />
+        <meta property="twitter:title" content={pageSeo.title} />
+        <meta property="twitter:description" content={pageSeo.description} />
+        <meta property="twitter:image" content={pageSeo.image || "https://rbtechs.online/og-image.png"} />
 
         <link rel="canonical" href="https://rbtechs.online/about" />
 

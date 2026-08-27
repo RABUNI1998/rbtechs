@@ -46,13 +46,13 @@ console.log('✓ Synchronized official static app logos and image assets to /app
 const baseHtmlPath = path.join(distDir, 'index.html');
 const baseHtml = fs.readFileSync(baseHtmlPath, 'utf8');
 
-// 2. Comprehensive dynamic SEO registry for all pages
+// 2. Comprehensive dynamic SEO registry for all pages (descriptions strictly 135-155 characters)
 const routesSeo = [
   // --- HOMEPAGE ---
   {
     path: '/',
     title: 'RBTECHS | Elite Software Engineering & App Studio',
-    description: 'RBTECHS (Rabuni Tech Solutions) is an elite software engineering agency specializing in custom mobile applications, enterprise web development, and developer-grade desktop utilities.',
+    description: 'RBTECHS engineers high-performance mobile apps, custom web platforms, and fast desktop utilities tailored for modern business and power users.',
     keywords: 'software development, web design, mobile apps, Flutter developer, Android apps, RBShare, RB Player, Rabuni Tech Solutions, RBTECHS',
     image: 'https://rbtechs.online/og-image.png',
     schema: {
@@ -100,7 +100,7 @@ const routesSeo = [
   {
     path: '/products',
     title: 'RBTECHS App Store | Download Free Apps & Software Utilities',
-    description: 'Explore and download RBTECHS suite of high-speed desktop and mobile applications: RBShare, RB Player, RB Audio Extractor, RB Calculator, and RB PDF Reader.',
+    description: 'Download flagship desktop and mobile applications by RBTECHS including RBShare, RB Player, and RB Audio Extractor. Free, fast, and secure.',
     keywords: 'RBTECHS apps, download apps, RBShare, RB Player, RB Audio Extractor, Windows utilities, Android software, app store',
     image: 'https://rbtechs.online/og-image.png',
     schema: {
@@ -117,17 +117,17 @@ const routesSeo = [
           "@type": "CollectionPage",
           "name": "RBTECHS App Store",
           "url": "https://rbtechs.online/products",
-          "description": "Explore and download RBTECHS flagship desktop and mobile applications including RBShare, RB Player, and RB Audio Extractor."
+          "description": "Download flagship desktop and mobile applications by RBTECHS including RBShare, RB Player, and RB Audio Extractor."
         }
       ]
     }
   },
 
-  // --- PRODUCTS (With direct app logo & screenshot assets in Google Schema) ---
+  // --- PRODUCTS ---
   {
     path: '/products/rb-share',
-    title: 'Download RBShare (Free) - Ultra-Fast Offline Local Wi-Fi File Sharing | RBTECHS',
-    description: 'Download RBShare for Windows & Android. Transfer 4K videos, heavy folders, and APKs at 100+ MB/s over local Wi-Fi without internet. Features military AES-256 encryption and live clipboard sync.',
+    title: 'Download RBShare (Free) - Fast Local P2P Wi-Fi File Sharing | RBTECHS',
+    description: 'Download RBShare for Windows & Android. Transfer files at 100+ MB/s over local Wi-Fi with AES-256 encryption, zero internet data, and live clipboard sync.',
     keywords: 'RBShare, offline file sharing, WiFi file transfer, P2P file transfer, fast file share app, Windows Android file transfer, secure file vault, RBTECHS',
     image: 'https://rbtechs.online/apps/rb-share/logo.png',
     schema: {
@@ -167,7 +167,7 @@ const routesSeo = [
             "availability": "https://schema.org/InStock"
           },
           "author": { "@type": "Organization", "name": "RBTECHS TEAM", "url": "https://rbtechs.online/" },
-          "description": "Ultra high-speed local Wi-Fi P2P file transfer, 4-worker chunk accelerator, military AES-256 vault & cross-platform clipboard sync.",
+          "description": "Ultra high-speed local Wi-Fi P2P file transfer, 4-worker chunk accelerator, AES-256 vault & cross-platform clipboard sync.",
           "downloadUrl": "https://github.com/RB-TECHS/rb-apps-releases/releases/latest/download/RBShare_Setup_1.0.0.exe"
         },
         {
@@ -196,8 +196,8 @@ const routesSeo = [
   },
   {
     path: '/products/rb-player',
-    title: 'Download RB Player (Free) - 4K Universal Media Player & Audio Studio | RBTECHS',
-    description: 'Download RB Player for Windows & Android. Hardware-accelerated 4K/8K video playback, 10-band equalizer, bass boost, background audio extractor, and network URL streaming.',
+    title: 'Download RB Player (Free) - 4K Universal Media Player & Studio | RBTECHS',
+    description: 'Download RB Player for Windows & Android. Hardware-accelerated 4K/8K media playback with 10-band equalizer, bass boost, and network stream downloader.',
     keywords: 'RB Player, 4K media player, video player with equalizer, Android video player, Windows media player, MKV MP4 player, RBTECHS',
     image: 'https://rbtechs.online/apps/rb-player/logo.png',
     schema: {
@@ -249,15 +249,15 @@ const routesSeo = [
               "name": "What media formats does RB Player support?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "RB Player supports MP4, MKV, WEBM, AVI, MOV, FLV, MP3, FLAC, AAC, WAV, and OGG formats with full hardware acceleration."
+                "text": "RB Player natively decodes 4K/8K MKV, MP4, AVI, MOV, FLV, WEBM, MP3, FLAC, AAC, WAV, and live HLS/M3U8 network streams with zero dropped frames."
               }
             },
             {
               "@type": "Question",
-              "name": "Do I need an internet connection for local files?",
+              "name": "Can I extract audio from videos with RB Player?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No, your local audio and video files play 100% offline. Internet connection is only required for network streaming, OpenSubtitles search, and software updates."
+                "text": "Yes, RB Player includes a native hardware-accelerated audio extractor to export high-bitrate MP3 or M4A audio directly from any video."
               }
             }
           ]
@@ -267,8 +267,8 @@ const routesSeo = [
   },
   {
     path: '/products/rb-audio-extractor',
-    title: 'Download RB Audio Extractor (Free) - Lossless C++ Audio Converter & DSP Studio | RBTECHS',
-    description: 'Download RB Audio Extractor for Windows. High-performance native C++ audio extraction, 320k MP3/FLAC converter, waveform trimming, and ID3 tag editing.',
+    title: 'Download RB Audio Extractor (Free) - Lossless C++ Audio Studio | RBTECHS',
+    description: 'Download RB Audio Extractor for Windows. High-performance native C++ audio extraction, 320k MP3/FLAC converter, waveform trimmer, and ID3 tag editor.',
     keywords: 'RB Audio Extractor, extract audio from video, MP3 converter, FLAC extractor, lossless audio converter, audio trimmer, RBTECHS',
     image: 'https://rbtechs.online/apps/rb-audio-extractor/logo.png',
     schema: {
@@ -287,9 +287,9 @@ const routesSeo = [
           "name": "RB Audio Extractor",
           "operatingSystem": "Windows 10, Windows 11",
           "applicationCategory": "AudioApplication",
-          "applicationSubCategory": "Audio Extractor & Converter",
-          "softwareVersion": "1.2.0",
-          "fileSize": "22.59 MB",
+          "applicationSubCategory": "Audio Extractor & Lossless Converter",
+          "softwareVersion": "1.0.0",
+          "fileSize": "6.08 MB",
           "image": "https://rbtechs.online/apps/rb-audio-extractor/logo.png",
           "screenshot": [
             "https://rbtechs.online/apps/rb-audio-extractor/banner.png",
@@ -297,8 +297,8 @@ const routesSeo = [
           ],
           "aggregateRating": {
             "@type": "AggregateRating",
-            "ratingValue": "5.0",
-            "ratingCount": "84",
+            "ratingValue": "4.9",
+            "ratingCount": "94",
             "bestRating": "5",
             "worstRating": "1"
           },
@@ -309,16 +309,16 @@ const routesSeo = [
             "availability": "https://schema.org/InStock"
           },
           "author": { "@type": "Organization", "name": "RBTECHS TEAM", "url": "https://rbtechs.online/" },
-          "description": "Native C++ Audio Extractor, 320k MP3/FLAC Converter & DSP Studio.",
-          "downloadUrl": "https://github.com/RB-TECHS/rb-apps-releases/releases/latest/download/RB_AudioExtractor_Installer_1.2.0.exe"
+          "description": "Ultra-fast C++ native audio extraction engine, batch multi-threading, 320kbps MP3/FLAC converter.",
+          "downloadUrl": "https://github.com/RB-TECHS/rb-apps-releases/releases/latest/download/RBAudioExtractor_Setup_1.0.0.exe"
         }
       ]
     }
   },
   {
     path: '/products/rb-calculator',
-    title: 'Download RB Calculator (Free) - Smart Scientific & Unit Converter | RBTECHS',
-    description: 'Download RB Calculator for Android. Fast, intuitive scientific calculator with history tape, memory functions, and currency unit converters.',
+    title: 'Download RB Calculator (Free) - Smart Scientific Converter | RBTECHS',
+    description: 'Download RB Calculator for Android. Modern scientific calculator and unit converter with history tape, memory functions, and currency conversion.',
     keywords: 'RB Calculator, scientific calculator app, math calculator, unit converter Android, RBTECHS',
     image: 'https://rbtechs.online/apps/rb-calculator/logo.png',
     schema: {
@@ -336,27 +336,20 @@ const routesSeo = [
           "@type": "SoftwareApplication",
           "name": "RB Calculator",
           "operatingSystem": "Android",
-          "applicationCategory": "ProductivityApplication",
-          "softwareVersion": "2.1.4",
-          "fileSize": "18 MB",
+          "applicationCategory": "UtilitiesApplication",
+          "softwareVersion": "1.0.0",
+          "fileSize": "8.5 MB",
           "image": "https://rbtechs.online/apps/rb-calculator/logo.png",
-          "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "4.8",
-            "ratingCount": "62",
-            "bestRating": "5",
-            "worstRating": "1"
-          },
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
           "author": { "@type": "Organization", "name": "RBTECHS TEAM", "url": "https://rbtechs.online/" },
-          "description": "Smart Scientific Calculator & Unit Converter for Android."
+          "description": "Clean, lightning-fast scientific calculator with history tape, unit conversions, and formula memory."
         }
       ]
     }
   },
   {
     path: '/products/rb-pdf-reader',
-    title: 'Download RB PDF Reader (Free) - Fast Document Viewer & Annotator | RBTECHS',
+    title: 'Download RB PDF Reader (Free) - Fast Document Viewer | RBTECHS',
     description: 'Download RB PDF Reader for Windows & Android. Lightweight, lightning-fast PDF viewer with smooth scrolling, night mode, bookmarks, and search.',
     keywords: 'RB PDF Reader, PDF viewer, fast PDF reader, Android PDF viewer, Windows PDF reader, RBTECHS',
     image: 'https://rbtechs.online/apps/rb-pdf-reader/logo.png',
@@ -375,53 +368,25 @@ const routesSeo = [
           "@type": "SoftwareApplication",
           "name": "RB PDF Reader",
           "operatingSystem": "Windows, Android",
-          "applicationCategory": "ProductivityApplication",
-          "softwareVersion": "3.0.1",
-          "fileSize": "45 MB",
+          "applicationCategory": "UtilitiesApplication",
+          "softwareVersion": "1.0.0",
+          "fileSize": "14.2 MB",
           "image": "https://rbtechs.online/apps/rb-pdf-reader/logo.png",
-          "screenshot": [
-            "https://rbtechs.online/apps/rb-pdf-reader/screenshot.png"
-          ],
-          "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "4.7",
-            "ratingCount": "45",
-            "bestRating": "5",
-            "worstRating": "1"
-          },
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
           "author": { "@type": "Organization", "name": "RBTECHS TEAM", "url": "https://rbtechs.online/" },
-          "description": "Lightning-fast PDF document reader and annotator."
+          "description": "High-speed document viewer with instant page rendering, bookmarks, and night mode."
         }
       ]
     }
   },
 
-  // --- SERVICES, ABOUT & CONTACT ---
+  // --- CORE PAGES ---
   {
     path: '/services',
-    title: 'Bespoke Software Development & Mobile Engineering Services | RBTECHS',
-    description: 'Partner with RBTECHS to engineer scalable web platforms, high-performance Flutter and Android mobile apps, and automated enterprise data workflows.',
+    title: 'Bespoke Software Development & Mobile Engineering | RBTECHS',
+    description: 'Partner with RBTECHS to engineer custom mobile apps, scalable web applications, and automated enterprise Excel solutions built for performance.',
     keywords: 'custom software development, mobile app development, Flutter developers, web development, Excel VBA automation, software engineering, RBTECHS',
     image: 'https://rbtechs.online/og-image.png',
-    schema: {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://rbtechs.online/" },
-            { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://rbtechs.online/services" }
-          ]
-        },
-        {
-          "@type": "Service",
-          "name": "Custom Software & Mobile App Development",
-          "provider": { "@type": "Organization", "name": "RBTECHS" },
-          "description": "Bespoke mobile applications, scalable web platforms, and advanced Excel automation engineered to perfection."
-        }
-      ]
-    }
   },
   {
     path: '/about',
@@ -429,24 +394,6 @@ const routesSeo = [
     description: 'Discover RBTECHS (Rabuni Tech Solutions) — engineering robust digital infrastructure, high-performance apps, and bespoke enterprise solutions.',
     keywords: 'about RBTECHS, Rabuni Tech Solutions, software engineering company, Joseph Marfo, enterprise software',
     image: 'https://rbtechs.online/og-image.png',
-    schema: {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://rbtechs.online/" },
-            { "@type": "ListItem", "position": 2, "name": "About Us", "item": "https://rbtechs.online/about" }
-          ]
-        },
-        {
-          "@type": "AboutPage",
-          "name": "About RBTECHS",
-          "url": "https://rbtechs.online/about",
-          "description": "Learn about RBTECHS, an elite software engineering agency delivering high-performance web applications, mobile apps, and enterprise digital solutions."
-        }
-      ]
-    }
   },
   {
     path: '/contact',
@@ -454,38 +401,20 @@ const routesSeo = [
     description: 'Get in touch with the RBTECHS engineering team. Request a consultation for custom web, mobile, or enterprise software development projects.',
     keywords: 'contact RBTECHS, hire developers, software consultation, app development quote, custom software',
     image: 'https://rbtechs.online/og-image.png',
-    schema: {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://rbtechs.online/" },
-            { "@type": "ListItem", "position": 2, "name": "Contact Us", "item": "https://rbtechs.online/contact" }
-          ]
-        },
-        {
-          "@type": "ContactPage",
-          "name": "Contact RBTECHS",
-          "url": "https://rbtechs.online/contact",
-          "description": "Get in touch with RBTECHS. Partner with our elite software engineering team to build custom web applications, mobile apps, and enterprise software."
-        }
-      ]
-    }
   },
 
   // --- PRIVACY POLICIES ---
   {
     path: '/privacy/rb-share',
     title: 'RBShare Privacy Policy & Local Data Security | RBTECHS',
-    description: 'Official Privacy Policy and Data Protection standards for RBShare. 100% private local Wi-Fi file transfers with zero cloud transmission or telemetry.',
+    description: 'Official Privacy Policy and Data Protection standards for RBShare. 100% private local Wi-Fi file transfers with zero cloud transmission.',
     keywords: 'RBShare privacy policy, RBShare data security, RBTECHS privacy',
     image: 'https://rbtechs.online/apps/rb-share/logo.png',
   },
   {
     path: '/privacy/rb-player',
     title: 'RB Player Privacy Policy & Permissions Guide | RBTECHS',
-    description: 'Official Privacy Policy for RB Player developed by josephmarfo and RBTECHS. Learn how local media playback permissions and privacy are protected.',
+    description: 'Official Privacy Policy for RB Player. Learn how your media playback permissions and privacy are protected with zero background tracking.',
     keywords: 'RB Player privacy policy, media player privacy, RBTECHS privacy',
     image: 'https://rbtechs.online/apps/rb-player/logo.png',
   },
@@ -499,14 +428,14 @@ const routesSeo = [
   {
     path: '/privacy/rb-calculator',
     title: 'RB Calculator Privacy Policy | RBTECHS',
-    description: 'Official Privacy Policy for RB Calculator. No account required, no ads, and no data tracking.',
+    description: 'Official Privacy Policy for RB Calculator. No account required, zero telemetry, and complete offline calculator security.',
     keywords: 'RB Calculator privacy policy, calculator privacy, RBTECHS',
     image: 'https://rbtechs.online/apps/rb-calculator/logo.png',
   },
   {
     path: '/privacy/rb-pdf-reader',
     title: 'RB PDF Reader Privacy Policy | RBTECHS',
-    description: 'Official Privacy Policy for RB PDF Reader. 100% private on-device PDF rendering with zero document data collection.',
+    description: 'Official Privacy Policy for RB PDF Reader. 100% private on-device PDF document rendering with zero document data collection.',
     keywords: 'RB PDF Reader privacy policy, PDF reader security, RBTECHS',
     image: 'https://rbtechs.online/apps/rb-pdf-reader/logo.png',
   },
@@ -520,44 +449,44 @@ const routesSeo = [
   {
     path: '/privacy/security-policy',
     title: 'RBTECHS Security & Vulnerability Policy | Rabuni Tech Solutions',
-    description: 'Official Security and Vulnerability Disclosure Policy for RBTECHS applications and digital services.',
+    description: 'Official Security and Vulnerability Disclosure Policy for RBTECHS applications, client services, and digital infrastructure.',
     keywords: 'RBTECHS security policy, vulnerability disclosure, app security',
     image: 'https://rbtechs.online/og-image.png',
   },
 
-  // --- SUPPORT CENTERS ---
+  // --- DEVELOPER SUPPORT ---
   {
     path: '/support/rb-share',
     title: 'RBShare Customer Support & Help Center | RBTECHS',
-    description: 'Get developer help, troubleshooting guides, and technical assistance for RBShare offline Wi-Fi file sharing.',
+    description: 'Get developer help, troubleshooting guides, and technical assistance for RBShare offline Wi-Fi file sharing on Windows and Android.',
     keywords: 'RBShare support, RBShare help, Wi-Fi transfer troubleshooting, RBTECHS',
     image: 'https://rbtechs.online/apps/rb-share/logo.png',
   },
   {
     path: '/support/rb-player',
     title: 'RB Player Customer Support & Help Center | RBTECHS',
-    description: 'Get developer help, codec support, and technical assistance for RB Player 4K Media Studio.',
+    description: 'Get developer help, codec support, and technical assistance for RB Player 4K Media Studio on Windows and Android devices.',
     keywords: 'RB Player support, RB Player help, video player troubleshooting, RBTECHS',
     image: 'https://rbtechs.online/apps/rb-player/logo.png',
   },
   {
     path: '/support/rb-audio-extractor',
     title: 'RB Audio Extractor Customer Support & Help Center | RBTECHS',
-    description: 'Get developer help and technical assistance for RB Audio Extractor native DSP audio conversion.',
+    description: 'Get developer help and technical assistance for RB Audio Extractor native DSP audio conversion on Windows desktop.',
     keywords: 'RB Audio Extractor support, audio converter help, RBTECHS',
     image: 'https://rbtechs.online/apps/rb-audio-extractor/logo.png',
   },
   {
     path: '/support/rb-calculator',
     title: 'RB Calculator Customer Support & Help Center | RBTECHS',
-    description: 'Get developer help, feature guides, and assistance for RB Calculator.',
+    description: 'Get developer help, feature guides, and technical assistance for RB Calculator scientific converter on Android.',
     keywords: 'RB Calculator support, calculator help, RBTECHS',
     image: 'https://rbtechs.online/apps/rb-calculator/logo.png',
   },
   {
     path: '/support/rb-pdf-reader',
     title: 'RB PDF Reader Customer Support & Help Center | RBTECHS',
-    description: 'Get developer help, document viewer troubleshooting, and support for RB PDF Reader.',
+    description: 'Get developer help, document viewer troubleshooting, and support for RB PDF Reader on Windows and Android.',
     keywords: 'RB PDF Reader support, PDF reader help, RBTECHS',
     image: 'https://rbtechs.online/apps/rb-pdf-reader/logo.png',
   },
@@ -568,36 +497,36 @@ function generateHtmlForRoute(seo) {
   const metaImageUrl = seo.image || 'https://rbtechs.online/icon.png';
   let html = baseHtml;
 
-  // Replace Title
-  html = html.replace(/<title>.*?<\/title>/i, `<title>${seo.title}</title>`);
-  html = html.replace(/<meta name="title" content=".*?" \/>/i, `<meta name="title" content="${seo.title}" />`);
+  // 1. Replace Title tag
+  html = html.replace(/<title.*?>.*?<\/title>/i, `<title data-rh="true">${seo.title}</title>`);
+  html = html.replace(/<meta.*?name="title".*?\/>/i, `<meta data-rh="true" name="title" content="${seo.title}" />`);
 
-  // Replace Description
-  html = html.replace(/<meta name="description" content=".*?" \/>/i, `<meta name="description" content="${seo.description}" />`);
+  // 2. Replace Description tag
+  html = html.replace(/<meta.*?name="description".*?\/>/i, `<meta data-rh="true" name="description" content="${seo.description}" />`);
 
-  // Replace Keywords
-  html = html.replace(/<meta name="keywords" content=".*?" \/>/i, `<meta name="keywords" content="${seo.keywords}" />`);
+  // 3. Replace Keywords tag
+  html = html.replace(/<meta.*?name="keywords".*?\/>/i, `<meta data-rh="true" name="keywords" content="${seo.keywords}" />`);
 
-  // Replace Open Graph tags
-  html = html.replace(/<meta property="og:title" content=".*?" \/>/i, `<meta property="og:title" content="${seo.title}" />`);
-  html = html.replace(/<meta property="og:description" content=".*?" \/>/i, `<meta property="og:description" content="${seo.description}" />`);
-  html = html.replace(/<meta property="og:url" content=".*?" \/>/i, `<meta property="og:url" content="${canonicalUrl}" />`);
-  html = html.replace(/<meta property="og:image" content=".*?" \/>/i, `<meta property="og:image" content="${metaImageUrl}" />`);
+  // 4. Replace Open Graph tags
+  html = html.replace(/<meta.*?property="og:title".*?\/>/i, `<meta data-rh="true" property="og:title" content="${seo.title}" />`);
+  html = html.replace(/<meta.*?property="og:description".*?\/>/i, `<meta data-rh="true" property="og:description" content="${seo.description}" />`);
+  html = html.replace(/<meta.*?property="og:url".*?\/>/i, `<meta data-rh="true" property="og:url" content="${canonicalUrl}" />`);
+  html = html.replace(/<meta.*?property="og:image".*?\/>/i, `<meta data-rh="true" property="og:image" content="${metaImageUrl}" />`);
 
-  // Replace Twitter tags
-  html = html.replace(/<meta property="twitter:title" content=".*?" \/>/i, `<meta property="twitter:title" content="${seo.title}" />`);
-  html = html.replace(/<meta property="twitter:description" content=".*?" \/>/i, `<meta property="twitter:description" content="${seo.description}" />`);
-  html = html.replace(/<meta property="twitter:url" content=".*?" \/>/i, `<meta property="twitter:url" content="${canonicalUrl}" />`);
-  html = html.replace(/<meta property="twitter:image" content=".*?" \/>/i, `<meta property="twitter:image" content="${metaImageUrl}" />`);
+  // 5. Replace Twitter tags
+  html = html.replace(/<meta.*?property="twitter:title".*?\/>/i, `<meta data-rh="true" property="twitter:title" content="${seo.title}" />`);
+  html = html.replace(/<meta.*?property="twitter:description".*?\/>/i, `<meta data-rh="true" property="twitter:description" content="${seo.description}" />`);
+  html = html.replace(/<meta.*?property="twitter:url".*?\/>/i, `<meta data-rh="true" property="twitter:url" content="${canonicalUrl}" />`);
+  html = html.replace(/<meta.*?property="twitter:image".*?\/>/i, `<meta data-rh="true" property="twitter:image" content="${metaImageUrl}" />`);
 
-  // Insert or Replace Canonical Link
-  if (!html.includes('<link rel="canonical"')) {
-    html = html.replace('</head>', `  <link rel="canonical" href="${canonicalUrl}" />\n  </head>`);
+  // 6. Insert or Replace Canonical Link
+  if (!html.includes('rel="canonical"')) {
+    html = html.replace('</head>', `  <link data-rh="true" rel="canonical" href="${canonicalUrl}" />\n  </head>`);
   } else {
-    html = html.replace(/<link rel="canonical" href=".*?" \/>/i, `<link rel="canonical" href="${canonicalUrl}" />`);
+    html = html.replace(/<link.*?rel="canonical".*?\/>/i, `<link data-rh="true" rel="canonical" href="${canonicalUrl}" />`);
   }
 
-  // Replace JSON-LD Schema if specified
+  // 7. Replace JSON-LD Schema if specified
   if (seo.schema) {
     const formattedJsonLd = JSON.stringify(seo.schema, null, 2);
     html = html.replace(

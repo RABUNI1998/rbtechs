@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Star, Download, ChevronRight, ShieldCheck, LifeBuoy, ArrowLeft, Share2, Info, Monitor, Smartphone, Video, Plus, ChevronDown } from 'lucide-react';
 import { getProductById, productsData } from '../data/products';
+import { SEO_REGISTRY } from '../data/seoRegistry';
 import { trackAppDownload, getAppDownloads, getProductReviews, addProductReview, type Review } from '../lib/firebase';
 import { Helmet } from 'react-helmet-async';
 import AdBanner from '../components/AdBanner';
@@ -146,26 +147,33 @@ export default function ProductDetails() {
     ]
   };
 
+  const pageSeo = product ? SEO_REGISTRY[`/products/${product.id}`] : null;
+  const pageTitle = pageSeo ? pageSeo.title : `Download ${product?.name} (Free) | RBTECHS`;
+  const pageDescription = pageSeo ? pageSeo.description : `Download ${product?.name} for ${product?.platforms.join(', ')}. Fast, secure, and private.`;
+  const pageKeywords = pageSeo ? pageSeo.keywords : `${product?.name}, download ${product?.name}, free download, RBTECHS`;
+  const pageImage = pageSeo?.image || (product?.iconUrl.startsWith('http') ? product.iconUrl : `https://rbtechs.online${product?.iconUrl}`);
+
   return (
     <div className="bg-white min-h-screen pb-24 font-sans">
       <Helmet>
-        <title>{`Download ${product.name} (Free) - ${product.category} | RBTECHS`}</title>
-        <meta name="title" content={`Download ${product.name} (Free) - ${product.category} | RBTECHS`} />
-        <meta name="description" content={`Download ${product.name} for ${product.platforms.join(', ')}. ${product.description}`} />
-        <meta name="keywords" content={`${product.name}, download ${product.name}, free download, ${product.platforms.join(', ')}, RBTECHS, ${product.category.toLowerCase()}`} />
+        <title>{pageTitle}</title>
+        <meta name="title" content={pageTitle} />
+        <meta name="description" content={pageDescription} />
+        <meta name="keywords" content={pageKeywords} />
         
         {/* Open Graph / Facebook */}
         <meta property="og:type" content="product" />
         <meta property="og:url" content={`https://rbtechs.online/products/${product.id}`} />
-        <meta property="og:title" content={`Download ${product.name} (Free) | RBTECHS`} />
-        <meta property="og:description" content={`Download ${product.name} for ${product.platforms.join(', ')}. ${product.description}`} />
-        <meta property="og:image" content={product.iconUrl.startsWith('http') ? product.iconUrl : `https://rbtechs.online${product.iconUrl}`} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={pageDescription} />
+        <meta property="og:image" content={pageImage} />
 
         {/* Twitter */}
         <meta property="twitter:card" content="summary_large_image" />
         <meta property="twitter:url" content={`https://rbtechs.online/products/${product.id}`} />
-        <meta property="twitter:title" content={`Download ${product.name} (Free) | RBTECHS`} />
-        <meta property="twitter:description" content={`Download ${product.name} for ${product.platforms.join(', ')}. ${product.description}`} />
+        <meta property="twitter:title" content={pageTitle} />
+        <meta property="twitter:description" content={pageDescription} />
+        <meta property="twitter:image" content={pageImage} />
 
         <link rel="canonical" href={`https://rbtechs.online/products/${product.id}`} />
 

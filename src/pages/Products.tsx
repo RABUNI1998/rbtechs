@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion, type Variants } from 'framer-motion';
 import { Star, Download } from 'lucide-react';
 import { productsData } from '../data/products';
+import { SEO_REGISTRY } from '../data/seoRegistry';
 import AdBanner from '../components/AdBanner';
 import { Helmet } from 'react-helmet-async';
 
@@ -19,6 +20,7 @@ const itemVariants: Variants = {
 };
 
 export default function Products() {
+  const pageSeo = SEO_REGISTRY['/products'];
   const productsJsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -43,7 +45,7 @@ export default function Products() {
         "@type": "CollectionPage",
         "name": "RBTECHS App Store",
         "url": "https://rbtechs.online/products",
-        "description": "Explore and download RBTECHS flagship desktop and mobile applications including RBShare, RB Player, and RB Audio Extractor."
+        "description": pageSeo.description
       }
     ]
   };
@@ -51,23 +53,24 @@ export default function Products() {
   return (
     <div className="flex flex-col items-center justify-center w-full min-h-screen bg-gray-50 pb-24">
       <Helmet>
-        <title>RBTECHS App Store | Download Free Apps & Software Utilities</title>
-        <meta name="title" content="RBTECHS App Store | Download Free Apps & Software Utilities" />
-        <meta name="description" content="Explore and download RBTECHS suite of high-speed desktop and mobile applications: RBShare, RB Player, RB Audio Extractor, RB Calculator, and RB PDF Reader." />
-        <meta name="keywords" content="RBTECHS apps, download apps, RBShare, RB Player, RB Audio Extractor, Windows utilities, Android software, app store" />
+        <title>{pageSeo.title}</title>
+        <meta name="title" content={pageSeo.title} />
+        <meta name="description" content={pageSeo.description} />
+        <meta name="keywords" content={pageSeo.keywords} />
         
         {/* Open Graph */}
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://rbtechs.online/products" />
-        <meta property="og:title" content="RBTECHS App Store | Download Free Apps & Software" />
-        <meta property="og:description" content="Discover our flagship desktop and mobile apps designed for speed, privacy, and productivity. Download RBShare, RB Player, and more." />
-        <meta property="og:image" content="https://rbtechs.online/icon.png" />
+        <meta property="og:title" content={pageSeo.title} />
+        <meta property="og:description" content={pageSeo.description} />
+        <meta property="og:image" content={pageSeo.image || "https://rbtechs.online/og-image.png"} />
 
         {/* Twitter */}
         <meta property="twitter:card" content="summary_large_image" />
         <meta property="twitter:url" content="https://rbtechs.online/products" />
-        <meta property="twitter:title" content="RBTECHS App Store | Download Free Apps & Software" />
-        <meta property="twitter:description" content="Discover our flagship desktop and mobile apps designed for speed, privacy, and productivity. Download RBShare, RB Player, and more." />
+        <meta property="twitter:title" content={pageSeo.title} />
+        <meta property="twitter:description" content={pageSeo.description} />
+        <meta property="twitter:image" content={pageSeo.image || "https://rbtechs.online/og-image.png"} />
 
         <link rel="canonical" href="https://rbtechs.online/products" />
 

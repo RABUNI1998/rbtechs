@@ -1,6 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { getProductById } from '../data/products';
+import { SEO_REGISTRY } from '../data/seoRegistry';
 import { ArrowLeft, LifeBuoy, Mail, MessageSquare } from 'lucide-react';
 
 export default function Support() {
@@ -19,16 +20,19 @@ export default function Support() {
   }
 
   const supportEmail = 'support@rbtechs.online';
+  const pageSeo = SEO_REGISTRY[`/support/${product.id}`];
+  const pageTitle = pageSeo ? pageSeo.title : `${product.name} Customer Support & Help Center | RBTECHS`;
+  const pageDescription = pageSeo ? pageSeo.description : `Get developer help, troubleshooting guides, and technical assistance for ${product.name}.`;
+  const pageKeywords = pageSeo ? pageSeo.keywords : `${product.name} support, ${product.name} help, RBTECHS`;
 
   return (
     <div className="bg-gray-50 min-h-screen font-sans">
       <Helmet>
-        <title>{`${product.name} Customer Support & Help Center | RBTECHS`}</title>
-        <meta
-          name="description"
-          content={`Get developer help, troubleshooting guides, and technical assistance for ${product.name}. Contact RBTECHS support team.`}
-        />
-        <meta name="keywords" content={`${product.name} support, ${product.name} help, ${product.name} troubleshooting, RBTECHS`} />
+        <title>{pageTitle}</title>
+        <meta name="title" content={pageTitle} />
+        <meta name="description" content={pageDescription} />
+        <meta name="keywords" content={pageKeywords} />
+        <link rel="canonical" href={`https://rbtechs.online/support/${product.id}`} />
       </Helmet>
       {/* Header */}
       <div className="relative w-full pt-32 pb-16 px-4" style={{ backgroundColor: 'var(--color-brand-primary)', color: 'var(--text-inverse)' }}>

@@ -2,9 +2,11 @@ import { Mail, MapPin, Phone, Send, Loader2, CheckCircle2, AlertCircle } from 'l
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
+import { SEO_REGISTRY } from '../data/seoRegistry';
 
 export default function Contact() {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const pageSeo = SEO_REGISTRY['/contact'];
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -66,7 +68,7 @@ export default function Contact() {
         "@type": "ContactPage",
         "name": "Contact RBTECHS",
         "url": "https://rbtechs.online/contact",
-        "description": "Get in touch with RBTECHS. Partner with our elite software engineering team to build custom web applications, mobile apps, and enterprise software."
+        "description": pageSeo.description
       }
     ]
   };
@@ -74,23 +76,24 @@ export default function Contact() {
   return (
     <div className="flex flex-col items-center justify-center w-full overflow-hidden bg-gray-50">
       <Helmet>
-        <title>Contact RBTECHS | Hire Software Engineers & Request Quotes</title>
-        <meta name="title" content="Contact RBTECHS | Hire Software Engineers & Request Quotes" />
-        <meta name="description" content="Get in touch with the RBTECHS engineering team. Request a consultation for custom web, mobile, or enterprise software development projects." />
-        <meta name="keywords" content="contact RBTECHS, hire developers, software consultation, app development quote, custom software" />
+        <title>{pageSeo.title}</title>
+        <meta name="title" content={pageSeo.title} />
+        <meta name="description" content={pageSeo.description} />
+        <meta name="keywords" content={pageSeo.keywords} />
         
         {/* Open Graph */}
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://rbtechs.online/contact" />
-        <meta property="og:title" content="Contact RBTECHS | Hire Software Engineers & Request Quotes" />
-        <meta property="og:description" content="Get in touch with the RBTECHS engineering team. Request a consultation for custom web, mobile, or enterprise software development projects." />
-        <meta property="og:image" content="https://rbtechs.online/og-image.png" />
+        <meta property="og:title" content={pageSeo.title} />
+        <meta property="og:description" content={pageSeo.description} />
+        <meta property="og:image" content={pageSeo.image || "https://rbtechs.online/og-image.png"} />
 
         {/* Twitter */}
         <meta property="twitter:card" content="summary_large_image" />
         <meta property="twitter:url" content="https://rbtechs.online/contact" />
-        <meta property="twitter:title" content="Contact RBTECHS | Hire Software Engineers & Request Quotes" />
-        <meta property="twitter:description" content="Get in touch with the RBTECHS engineering team. Request a consultation for custom web, mobile, or enterprise software development projects." />
+        <meta property="twitter:title" content={pageSeo.title} />
+        <meta property="twitter:description" content={pageSeo.description} />
+        <meta property="twitter:image" content={pageSeo.image || "https://rbtechs.online/og-image.png"} />
 
         <link rel="canonical" href="https://rbtechs.online/contact" />
 

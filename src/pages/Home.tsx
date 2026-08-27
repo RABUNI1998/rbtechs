@@ -4,6 +4,7 @@ import { motion, useInView, animate } from 'framer-motion';
 import { useRef, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { productsData } from '../data/products';
+import { SEO_REGISTRY } from '../data/seoRegistry';
 import heroImg from '../assets/hero.png';
 import clientDannieApps from '../assets/DannieApps.png';
 import clientNecel from '../assets/necel.png';
@@ -104,27 +105,29 @@ export default function Home() {
     ]
   };
 
+  const pageSeo = SEO_REGISTRY['/'];
+
   return (
     <div className="flex flex-col items-center justify-center w-full font-sans overflow-hidden">
       <Helmet>
-        <title>RBTECHS | Elite Software Engineering & App Studio</title>
-        <meta name="title" content="RBTECHS | Elite Software Engineering & App Studio" />
-        <meta name="description" content="RBTECHS (Rabuni Tech Solutions) is an elite software engineering agency specializing in custom mobile applications, enterprise web development, and developer-grade desktop utilities." />
-        <meta name="keywords" content="software development, web design, mobile apps, Flutter developer, Android apps, RBShare, RB Player, Rabuni Tech Solutions, RBTECHS" />
+        <title>{pageSeo.title}</title>
+        <meta name="title" content={pageSeo.title} />
+        <meta name="description" content={pageSeo.description} />
+        <meta name="keywords" content={pageSeo.keywords} />
         
         {/* Open Graph */}
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://rbtechs.online/" />
-        <meta property="og:title" content="RBTECHS | Elite Software Engineering & App Studio" />
-        <meta property="og:description" content="RBTECHS is an elite software studio building high-performance mobile apps, bespoke web platforms, and ultra-fast desktop utilities." />
-        <meta property="og:image" content="https://rbtechs.online/og-image.png" />
+        <meta property="og:title" content={pageSeo.title} />
+        <meta property="og:description" content={pageSeo.description} />
+        <meta property="og:image" content={pageSeo.image || "https://rbtechs.online/og-image.png"} />
 
         {/* Twitter */}
         <meta property="twitter:card" content="summary_large_image" />
         <meta property="twitter:url" content="https://rbtechs.online/" />
-        <meta property="twitter:title" content="RBTECHS | Elite Software Engineering & App Studio" />
-        <meta property="twitter:description" content="RBTECHS is an elite software studio building high-performance mobile apps, bespoke web platforms, and ultra-fast desktop utilities." />
-        <meta property="twitter:image" content="https://rbtechs.online/og-image.png" />
+        <meta property="twitter:title" content={pageSeo.title} />
+        <meta property="twitter:description" content={pageSeo.description} />
+        <meta property="twitter:image" content={pageSeo.image || "https://rbtechs.online/og-image.png"} />
 
         <link rel="canonical" href="https://rbtechs.online/" />
 

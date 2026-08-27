@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { getProductById } from '../data/products';
+import { SEO_REGISTRY } from '../data/seoRegistry';
 import { ArrowLeft, ShieldCheck, Globe } from 'lucide-react';
 
 export default function PrivacyPolicy() {
@@ -32,15 +33,20 @@ export default function PrivacyPolicy() {
     ? 'RB Player - Media Studio'
     : (product?.name || 'RBTECH Application');
 
+  const pathKey = `/privacy/${id || 'general'}`;
+  const pageSeo = SEO_REGISTRY[pathKey];
+  const pageTitle = pageSeo ? pageSeo.title : `${appName} Privacy Policy | RBTECHS`;
+  const pageDescription = pageSeo ? pageSeo.description : `Official Privacy Policy and Data Protection standards for ${appName}.`;
+  const pageKeywords = pageSeo ? pageSeo.keywords : `privacy policy, ${appName}, RBTECHS`;
+
   return (
     <div className="bg-gray-50 min-h-screen font-sans">
       <Helmet>
-        <title>{`${appName} Privacy Policy | RBTECHS`}</title>
-        <meta
-          name="description"
-          content={`Official Privacy Policy and Data Protection standards for ${appName} developed by ${developerName}. Learn how your security and privacy are safeguarded.`}
-        />
-        <meta name="keywords" content={`${appName} privacy policy, ${appName} data protection, RBTECHS security, ${developerName}`} />
+        <title>{pageTitle}</title>
+        <meta name="title" content={pageTitle} />
+        <meta name="description" content={pageDescription} />
+        <meta name="keywords" content={pageKeywords} />
+        <link rel="canonical" href={`https://rbtechs.online/privacy/${id}`} />
       </Helmet>
       {/* Header */}
       <div className="relative w-full pt-32 pb-16 px-4" style={{ backgroundColor: 'var(--color-brand-primary)', color: 'var(--text-inverse)' }}>

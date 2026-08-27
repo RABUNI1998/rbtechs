@@ -3,6 +3,7 @@ import { Code, Smartphone, Globe, Table, CheckCircle2, ArrowRight } from 'lucide
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import { SEO_REGISTRY } from '../data/seoRegistry';
 
 import imgSoftware from '../assets/service-software.png';
 import imgMobile from '../assets/sercice-mobile.png';
@@ -87,26 +88,29 @@ export default function Services() {
     ]
   };
 
+  const pageSeo = SEO_REGISTRY['/services'];
+
   return (
     <div className="flex flex-col w-full bg-gray-50 text-gray-900 min-h-screen selection:bg-brand-secondary selection:text-brand-primary">
       <Helmet>
-        <title>Bespoke Software Development & Mobile Engineering Services | RBTECHS</title>
-        <meta name="title" content="Bespoke Software Development & Mobile Engineering Services | RBTECHS" />
-        <meta name="description" content="Partner with RBTECHS to engineer scalable web platforms, high-performance Flutter and Android mobile apps, and automated enterprise data workflows." />
-        <meta name="keywords" content="custom software development, mobile app development, Flutter developers, web development, Excel VBA automation, software engineering" />
+        <title>{pageSeo.title}</title>
+        <meta name="title" content={pageSeo.title} />
+        <meta name="description" content={pageSeo.description} />
+        <meta name="keywords" content={pageSeo.keywords} />
         
         {/* Open Graph */}
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://rbtechs.online/services" />
-        <meta property="og:title" content="Bespoke Software Development & Mobile Engineering Services | RBTECHS" />
-        <meta property="og:description" content="Partner with RBTECHS to engineer scalable web platforms, high-performance Flutter and Android mobile apps, and automated enterprise data workflows." />
-        <meta property="og:image" content="https://rbtechs.online/og-image.png" />
+        <meta property="og:title" content={pageSeo.title} />
+        <meta property="og:description" content={pageSeo.description} />
+        <meta property="og:image" content={pageSeo.image || "https://rbtechs.online/og-image.png"} />
 
         {/* Twitter */}
         <meta property="twitter:card" content="summary_large_image" />
         <meta property="twitter:url" content="https://rbtechs.online/services" />
-        <meta property="twitter:title" content="Bespoke Software Development & Mobile Engineering Services | RBTECHS" />
-        <meta property="twitter:description" content="Partner with RBTECHS to engineer scalable web platforms, high-performance Flutter and Android mobile apps, and automated enterprise data workflows." />
+        <meta property="twitter:title" content={pageSeo.title} />
+        <meta property="twitter:description" content={pageSeo.description} />
+        <meta property="twitter:image" content={pageSeo.image || "https://rbtechs.online/og-image.png"} />
 
         <link rel="canonical" href="https://rbtechs.online/services" />
 
