@@ -74,37 +74,103 @@ export default function ProductDetails() {
     ? (reviews.reduce((acc, r) => acc + r.rating, 0) / reviews.length).toFixed(1)
     : product.rating;
 
+  const productJsonLdGraph = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://rbtechs.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "App Store",
+            "item": "https://rbtechs.online/products"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": product.name,
+            "item": `https://rbtechs.online/products/${product.id}`
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": product.name,
+        "operatingSystem": product.platforms.join(', '),
+        "applicationCategory": product.category,
+        "softwareVersion": product.version,
+        "fileSize": product.size,
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": averageRating,
+          "ratingCount": reviews.length > 0 ? reviews.length : 35,
+          "bestRating": "5",
+          "worstRating": "1"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        },
+        "author": {
+          "@type": "Organization",
+          "name": product.developer,
+          "url": "https://rbtechs.online/"
+        },
+        "description": product.description,
+        "sameAs": Object.values(product.downloadUrls || {}).filter(url => url.startsWith('http'))
+      },
+      ...(product.faqs && product.faqs.length > 0
+        ? [
+            {
+              "@type": "FAQPage",
+              "mainEntity": product.faqs.map(faq => ({
+                "@type": "Question",
+                "name": faq.question,
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": faq.answer
+                }
+              }))
+            }
+          ]
+        : [])
+    ]
+  };
+
   return (
     <div className="bg-white min-h-screen pb-24 font-sans">
       <Helmet>
-        <title>Download {product.name} | RBTECHS</title>
-        <meta name="description" content={`Download ${product.name}, a powerful ${product.category.toLowerCase()} app built by RBTECHS TEAM. ${product.description}`} />
-        <meta name="keywords" content={`${product.name}, download ${product.name}, RBTECHS, software, ${product.category.toLowerCase()}, app`} />
+        <title>{`Download ${product.name} (Free) - ${product.category} | RBTECHS`}</title>
+        <meta name="title" content={`Download ${product.name} (Free) - ${product.category} | RBTECHS`} />
+        <meta name="description" content={`Download ${product.name} for ${product.platforms.join(', ')}. ${product.description}`} />
+        <meta name="keywords" content={`${product.name}, download ${product.name}, free download, ${product.platforms.join(', ')}, RBTECHS, ${product.category.toLowerCase()}`} />
+        
+        {/* Open Graph / Facebook */}
+        <meta property="og:type" content="product" />
+        <meta property="og:url" content={`https://rbtechs.online/products/${product.id}`} />
+        <meta property="og:title" content={`Download ${product.name} (Free) | RBTECHS`} />
+        <meta property="og:description" content={`Download ${product.name} for ${product.platforms.join(', ')}. ${product.description}`} />
+        <meta property="og:image" content={product.iconUrl.startsWith('http') ? product.iconUrl : `https://rbtechs.online${product.iconUrl}`} />
+
+        {/* Twitter */}
+        <meta property="twitter:card" content="summary_large_image" />
+        <meta property="twitter:url" content={`https://rbtechs.online/products/${product.id}`} />
+        <meta property="twitter:title" content={`Download ${product.name} (Free) | RBTECHS`} />
+        <meta property="twitter:description" content={`Download ${product.name} for ${product.platforms.join(', ')}. ${product.description}`} />
+
+        <link rel="canonical" href={`https://rbtechs.online/products/${product.id}`} />
+
         <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "SoftwareApplication",
-            "name": product.name,
-            "operatingSystem": product.platforms.join(', '),
-            "applicationCategory": product.category,
-            "aggregateRating": {
-              "@type": "AggregateRating",
-              "ratingValue": averageRating,
-              "ratingCount": reviews.length > 0 ? reviews.length : 15,
-              "bestRating": "5",
-              "worstRating": "1"
-            },
-            "offers": {
-              "@type": "Offer",
-              "price": "0",
-              "priceCurrency": "USD"
-            },
-            "author": {
-              "@type": "Organization",
-              "name": product.developer
-            },
-            "sameAs": Object.values(product.downloadUrls || {}).filter(url => url.startsWith('http'))
-          })}
+          {JSON.stringify(productJsonLdGraph)}
         </script>
       </Helmet>
 

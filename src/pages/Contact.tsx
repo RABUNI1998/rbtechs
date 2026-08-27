@@ -42,11 +42,61 @@ export default function Contact() {
     }
   };
 
+  const contactJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://rbtechs.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Contact Us",
+            "item": "https://rbtechs.online/contact"
+          }
+        ]
+      },
+      {
+        "@type": "ContactPage",
+        "name": "Contact RBTECHS",
+        "url": "https://rbtechs.online/contact",
+        "description": "Get in touch with RBTECHS. Partner with our elite software engineering team to build custom web applications, mobile apps, and enterprise software."
+      }
+    ]
+  };
+
   return (
     <div className="flex flex-col items-center justify-center w-full overflow-hidden bg-gray-50">
       <Helmet>
-        <title>Contact Us | RBTECHS (Rabuni Tech Solutions)</title>
-        <meta name="description" content="Get in touch with RBTECHS. Partner with our elite software engineering team to build custom web applications, mobile apps, and enterprise software." />
+        <title>Contact RBTECHS | Hire Software Engineers & Request Quotes</title>
+        <meta name="title" content="Contact RBTECHS | Hire Software Engineers & Request Quotes" />
+        <meta name="description" content="Get in touch with the RBTECHS engineering team. Request a consultation for custom web, mobile, or enterprise software development projects." />
+        <meta name="keywords" content="contact RBTECHS, hire developers, software consultation, app development quote, custom software" />
+        
+        {/* Open Graph */}
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://rbtechs.online/contact" />
+        <meta property="og:title" content="Contact RBTECHS | Hire Software Engineers & Request Quotes" />
+        <meta property="og:description" content="Get in touch with the RBTECHS engineering team. Request a consultation for custom web, mobile, or enterprise software development projects." />
+        <meta property="og:image" content="https://rbtechs.online/og-image.png" />
+
+        {/* Twitter */}
+        <meta property="twitter:card" content="summary_large_image" />
+        <meta property="twitter:url" content="https://rbtechs.online/contact" />
+        <meta property="twitter:title" content="Contact RBTECHS | Hire Software Engineers & Request Quotes" />
+        <meta property="twitter:description" content="Get in touch with the RBTECHS engineering team. Request a consultation for custom web, mobile, or enterprise software development projects." />
+
+        <link rel="canonical" href="https://rbtechs.online/contact" />
+
+        <script type="application/ld+json">
+          {JSON.stringify(contactJsonLd)}
+        </script>
       </Helmet>
       {/* Page Header */}
       <section className="w-full relative pt-40 pb-48 px-4" style={{ backgroundColor: 'var(--color-brand-primary)', color: 'var(--text-inverse)' }}>

@@ -55,11 +55,64 @@ export default function Services() {
     }
   ];
 
+  const servicesJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://rbtechs.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Services",
+            "item": "https://rbtechs.online/services"
+          }
+        ]
+      },
+      {
+        "@type": "Service",
+        "name": "Custom Software & Mobile App Development",
+        "provider": {
+          "@type": "Organization",
+          "name": "RBTECHS"
+        },
+        "description": "Bespoke mobile applications, scalable web platforms, and advanced Excel automation engineered to perfection."
+      }
+    ]
+  };
+
   return (
     <div className="flex flex-col w-full bg-gray-50 text-gray-900 min-h-screen selection:bg-brand-secondary selection:text-brand-primary">
       <Helmet>
-        <title>Software Engineering Services | RBTECHS</title>
-        <meta name="description" content="Explore RBTECHS services: custom enterprise software development, mobile app engineering, modern web applications, and advanced Excel automation." />
+        <title>Bespoke Software Development & Mobile Engineering Services | RBTECHS</title>
+        <meta name="title" content="Bespoke Software Development & Mobile Engineering Services | RBTECHS" />
+        <meta name="description" content="Partner with RBTECHS to engineer scalable web platforms, high-performance Flutter and Android mobile apps, and automated enterprise data workflows." />
+        <meta name="keywords" content="custom software development, mobile app development, Flutter developers, web development, Excel VBA automation, software engineering" />
+        
+        {/* Open Graph */}
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://rbtechs.online/services" />
+        <meta property="og:title" content="Bespoke Software Development & Mobile Engineering Services | RBTECHS" />
+        <meta property="og:description" content="Partner with RBTECHS to engineer scalable web platforms, high-performance Flutter and Android mobile apps, and automated enterprise data workflows." />
+        <meta property="og:image" content="https://rbtechs.online/og-image.png" />
+
+        {/* Twitter */}
+        <meta property="twitter:card" content="summary_large_image" />
+        <meta property="twitter:url" content="https://rbtechs.online/services" />
+        <meta property="twitter:title" content="Bespoke Software Development & Mobile Engineering Services | RBTECHS" />
+        <meta property="twitter:description" content="Partner with RBTECHS to engineer scalable web platforms, high-performance Flutter and Android mobile apps, and automated enterprise data workflows." />
+
+        <link rel="canonical" href="https://rbtechs.online/services" />
+
+        <script type="application/ld+json">
+          {JSON.stringify(servicesJsonLd)}
+        </script>
       </Helmet>
       {/* Page Header */}
       <section className="w-full relative pt-40 pb-48 px-4" style={{ backgroundColor: 'var(--color-brand-primary)', color: 'var(--text-inverse)' }}>

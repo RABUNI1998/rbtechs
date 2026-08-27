@@ -62,11 +62,75 @@ export default function Home() {
     { id: 'phds', name: 'PHDS', url: null, logo: clientPhds },
   ];
 
+  const homeJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://rbtechs.online/#website",
+        "url": "https://rbtechs.online/",
+        "name": "RBTECHS",
+        "alternateName": "Rabuni Tech Solutions",
+        "publisher": {
+          "@id": "https://rbtechs.online/#organization"
+        },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://rbtechs.online/products?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://rbtechs.online/#organization",
+        "name": "RBTECHS (Rabuni Tech Solutions)",
+        "url": "https://rbtechs.online/",
+        "logo": "https://rbtechs.online/icon.png",
+        "image": "https://rbtechs.online/og-image.png",
+        "founder": {
+          "@type": "Person",
+          "name": "Joseph Marfo"
+        },
+        "description": "RBTECHS is an elite software engineering agency specializing in bespoke mobile apps, web development, and digital automation solutions.",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "support@rbtechs.online",
+          "contactType": "Customer Support"
+        },
+        "sameAs": [
+          "https://github.com/RB-TECHS"
+        ]
+      }
+    ]
+  };
+
   return (
     <div className="flex flex-col items-center justify-center w-full font-sans overflow-hidden">
       <Helmet>
-        <title>RBTECHS (Rabuni Tech Solutions) | Elite Software Engineering</title>
-        <meta name="description" content="RBTECHS is an elite software agency specializing in bespoke mobile apps, web development, and advanced Excel analytics. We engineer digital excellence." />
+        <title>RBTECHS | Elite Software Engineering & App Studio</title>
+        <meta name="title" content="RBTECHS | Elite Software Engineering & App Studio" />
+        <meta name="description" content="RBTECHS (Rabuni Tech Solutions) is an elite software engineering agency specializing in custom mobile applications, enterprise web development, and developer-grade desktop utilities." />
+        <meta name="keywords" content="software development, web design, mobile apps, Flutter developer, Android apps, RBShare, RB Player, Rabuni Tech Solutions, RBTECHS" />
+        
+        {/* Open Graph */}
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://rbtechs.online/" />
+        <meta property="og:title" content="RBTECHS | Elite Software Engineering & App Studio" />
+        <meta property="og:description" content="RBTECHS is an elite software studio building high-performance mobile apps, bespoke web platforms, and ultra-fast desktop utilities." />
+        <meta property="og:image" content="https://rbtechs.online/og-image.png" />
+
+        {/* Twitter */}
+        <meta property="twitter:card" content="summary_large_image" />
+        <meta property="twitter:url" content="https://rbtechs.online/" />
+        <meta property="twitter:title" content="RBTECHS | Elite Software Engineering & App Studio" />
+        <meta property="twitter:description" content="RBTECHS is an elite software studio building high-performance mobile apps, bespoke web platforms, and ultra-fast desktop utilities." />
+        <meta property="twitter:image" content="https://rbtechs.online/og-image.png" />
+
+        <link rel="canonical" href="https://rbtechs.online/" />
+
+        <script type="application/ld+json">
+          {JSON.stringify(homeJsonLd)}
+        </script>
       </Helmet>
       {/* Hero Section */}
       <section className="w-full relative pt-40 pb-56 px-4" style={{ backgroundColor: 'var(--color-brand-primary)', color: 'var(--text-inverse)' }}>

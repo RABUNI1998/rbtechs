@@ -1,4 +1,5 @@
 import { useParams, Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { getProductById } from '../data/products';
 import { ArrowLeft, LifeBuoy, Mail, MessageSquare } from 'lucide-react';
 
@@ -21,6 +22,14 @@ export default function Support() {
 
   return (
     <div className="bg-gray-50 min-h-screen font-sans">
+      <Helmet>
+        <title>{`${product.name} Customer Support & Help Center | RBTECHS`}</title>
+        <meta
+          name="description"
+          content={`Get developer help, troubleshooting guides, and technical assistance for ${product.name}. Contact RBTECHS support team.`}
+        />
+        <meta name="keywords" content={`${product.name} support, ${product.name} help, ${product.name} troubleshooting, RBTECHS`} />
+      </Helmet>
       {/* Header */}
       <div className="relative w-full pt-32 pb-16 px-4" style={{ backgroundColor: 'var(--color-brand-primary)', color: 'var(--text-inverse)' }}>
         <div className="max-w-4xl mx-auto">

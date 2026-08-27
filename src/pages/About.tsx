@@ -32,11 +32,61 @@ export default function About() {
     }
   ];
 
+  const aboutJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://rbtechs.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "About Us",
+            "item": "https://rbtechs.online/about"
+          }
+        ]
+      },
+      {
+        "@type": "AboutPage",
+        "name": "About RBTECHS",
+        "url": "https://rbtechs.online/about",
+        "description": "Learn about RBTECHS, an elite software engineering agency delivering high-performance web applications, mobile apps, and enterprise digital solutions."
+      }
+    ]
+  };
+
   return (
     <div className="flex flex-col items-center justify-center w-full overflow-hidden bg-gray-50">
       <Helmet>
-        <title>About Us | RBTECHS (Rabuni Tech Solutions)</title>
-        <meta name="description" content="Learn about RBTECHS, an elite software engineering agency delivering high-performance web applications, mobile apps, and enterprise digital solutions." />
+        <title>About RBTECHS | Elite Software Engineering & Digital Solutions</title>
+        <meta name="title" content="About RBTECHS | Elite Software Engineering & Digital Solutions" />
+        <meta name="description" content="Discover RBTECHS (Rabuni Tech Solutions) — engineering robust digital infrastructure, high-performance apps, and bespoke enterprise solutions." />
+        <meta name="keywords" content="about RBTECHS, Rabuni Tech Solutions, software engineering company, Joseph Marfo, enterprise software" />
+        
+        {/* Open Graph */}
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://rbtechs.online/about" />
+        <meta property="og:title" content="About RBTECHS | Elite Software Engineering & Digital Solutions" />
+        <meta property="og:description" content="Discover RBTECHS (Rabuni Tech Solutions) — engineering robust digital infrastructure, high-performance apps, and bespoke enterprise solutions." />
+        <meta property="og:image" content="https://rbtechs.online/og-image.png" />
+
+        {/* Twitter */}
+        <meta property="twitter:card" content="summary_large_image" />
+        <meta property="twitter:url" content="https://rbtechs.online/about" />
+        <meta property="twitter:title" content="About RBTECHS | Elite Software Engineering & Digital Solutions" />
+        <meta property="twitter:description" content="Discover RBTECHS (Rabuni Tech Solutions) — engineering robust digital infrastructure, high-performance apps, and bespoke enterprise solutions." />
+
+        <link rel="canonical" href="https://rbtechs.online/about" />
+
+        <script type="application/ld+json">
+          {JSON.stringify(aboutJsonLd)}
+        </script>
       </Helmet>
       
       {/* Hero Section */}

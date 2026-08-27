@@ -19,11 +19,61 @@ const itemVariants: Variants = {
 };
 
 export default function Products() {
+  const productsJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://rbtechs.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "App Store",
+            "item": "https://rbtechs.online/products"
+          }
+        ]
+      },
+      {
+        "@type": "CollectionPage",
+        "name": "RBTECHS App Store",
+        "url": "https://rbtechs.online/products",
+        "description": "Explore and download RBTECHS flagship desktop and mobile applications including RBShare, RB Player, and RB Audio Extractor."
+      }
+    ]
+  };
+
   return (
     <div className="flex flex-col items-center justify-center w-full min-h-screen bg-gray-50 pb-24">
       <Helmet>
-        <title>RBTECHS App Store | Premium Software & Applications</title>
-        <meta name="description" content="Discover our suite of beautifully crafted applications designed to supercharge your workflow. Download RB Player, RB Calculator, and more." />
+        <title>RBTECHS App Store | Download Free Apps & Software Utilities</title>
+        <meta name="title" content="RBTECHS App Store | Download Free Apps & Software Utilities" />
+        <meta name="description" content="Explore and download RBTECHS suite of high-speed desktop and mobile applications: RBShare, RB Player, RB Audio Extractor, RB Calculator, and RB PDF Reader." />
+        <meta name="keywords" content="RBTECHS apps, download apps, RBShare, RB Player, RB Audio Extractor, Windows utilities, Android software, app store" />
+        
+        {/* Open Graph */}
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://rbtechs.online/products" />
+        <meta property="og:title" content="RBTECHS App Store | Download Free Apps & Software" />
+        <meta property="og:description" content="Discover our flagship desktop and mobile apps designed for speed, privacy, and productivity. Download RBShare, RB Player, and more." />
+        <meta property="og:image" content="https://rbtechs.online/icon.png" />
+
+        {/* Twitter */}
+        <meta property="twitter:card" content="summary_large_image" />
+        <meta property="twitter:url" content="https://rbtechs.online/products" />
+        <meta property="twitter:title" content="RBTECHS App Store | Download Free Apps & Software" />
+        <meta property="twitter:description" content="Discover our flagship desktop and mobile apps designed for speed, privacy, and productivity. Download RBShare, RB Player, and more." />
+
+        <link rel="canonical" href="https://rbtechs.online/products" />
+
+        <script type="application/ld+json">
+          {JSON.stringify(productsJsonLd)}
+        </script>
       </Helmet>
 
       {/* Premium Hero Section */}
