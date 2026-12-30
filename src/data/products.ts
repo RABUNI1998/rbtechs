@@ -2,6 +2,7 @@ import rbDiskCleanerLogo from '../assets/rbdiskcleaner/logo.png';
 import rbDiskCleanerBanner from '../assets/rbdiskcleaner/banner.png';
 
 import rbShareLogo from '../assets/rbshare/logo.png';
+import rbShareBanner from '../assets/rbshare/banner.png';
 
 import rbPlayerLogo from '../assets/rbplayer/logo.png';
 import rbPlayerBanner from '../assets/rbplayer/windows/network screen.png';
@@ -64,6 +65,7 @@ export interface Product {
   videoTrailerUrl?: string;
   languages?: string[];
   faqs?: { question: string; answer: string }[];
+  checksums?: { label: string; filename: string; sha256: string; size: string }[];
   comingSoon?: boolean;
 }
 
@@ -99,6 +101,20 @@ export const productsData: Product[] = [
     privacyPolicyUrl: '/privacy/rb-disk-cleaner',
     supportUrl: '/support/rb-disk-cleaner',
     size: '2.90 MB (Setup) / 12.87 MB (Portable)',
+    checksums: [
+      {
+        label: 'Windows Setup Installer',
+        filename: 'DiskCleaner_2.1.0_x64-setup.exe',
+        sha256: '5E8B72FA1440E876A65E8190CB74A4CDC7F3487B844B123F0E873BB982C5A674',
+        size: '2.90 MB',
+      },
+      {
+        label: 'Windows Portable EXE',
+        filename: 'DiskCleaner-2.1.0-Portable.exe',
+        sha256: '9A683CC091A516E8274535BD1DC8FFD21EB9F1F0C4F1C1720144E4286966CF4F',
+        size: '12.87 MB',
+      },
+    ],
     developer: 'RBTECHS TEAM',
     ageRating: '4+',
     version: '2.1.0',
@@ -159,18 +175,18 @@ export const productsData: Product[] = [
     downloads: '15k+',
     featured: true,
     iconUrl: rbShareLogo,
-    bannerUrl: rbShareLogo,
+    bannerUrl: rbShareBanner,
     screenshots: [
-      rbShareLogo,
+      rbShareBanner,
     ],
     features: [
-      '🚀 Turbo 4-Worker Chunk Accelerator: Parallel HTTP Range streaming reaching speeds up to 100+ MB/s over local Wi-Fi.',
-      '🛡️ Military AES-256 Wire Encryption: Secure CBC mode with dynamic SHA-256 key derivation and random IV prefixing.',
-      '📋 Two-Way Live Clipboard Sync: Instantly bridge copied text, URLs, OTPs, and notes across PC and mobile in real time.',
-      '🌐 Zero-Install WebShare Portal: Web browser interface allowing iPhones, iPads, and MacBooks to upload and download files directly.',
-      '📂 Folder & App Vault: Transfer entire recursive directory structures and installed Android APKs with zero compression loss.',
-      '🖱️ Windows Explorer Context Menu: 1-click right-click "Send with RBShare" integrated into Windows Explorer.',
-      '🔒 100% Private Local LAN: Zero cloud transmission, zero tracking SDKs, zero telemetry, and zero ads.'
+      'Turbo 4-Worker Chunk Accelerator: Parallel HTTP Range streaming up to 100+ MB/s over local Wi-Fi.',
+      'AES-256 Wire Encryption: CBC mode with dynamic SHA-256 key derivation and random IV prefixing.',
+      'Two-Way Live Clipboard Sync: Bridge copied text, URLs, OTPs, and notes across PC and mobile in real time.',
+      'Zero-Install WebShare Portal: Browser interface allowing iPhones, iPads, and Macs to send and receive files directly.',
+      'Folder & App Vault: Transfer entire recursive folder structures and installed Android APKs with zero compression loss.',
+      'Windows Explorer Context Menu: Right-click "Send with RBShare" directly inside Windows Explorer.',
+      '100% Local LAN: Zero cloud transmission, zero tracking SDKs, zero telemetry, and zero ads.'
     ],
     privacyPolicyUrl: '/privacy/rb-share',
     supportUrl: '/support/rb-share',
@@ -289,7 +305,7 @@ export const productsData: Product[] = [
     name: 'RB Player',
     category: 'Media & Video',
     description: 'A powerful 4K universal media player, high-speed video downloader & native audio extractor.',
-    longDescription: 'RB Player is a powerful, modern 4K Universal Media Player & High-Speed Video Downloader for Windows & Android. Effortlessly stream online media, paste video links to download content offline, and enjoy your local music and video collection with hardware acceleration and dynamic 3D audio visualizers.\n\nWhether you are watching 4K movies, stream-caching online media, tuning frequencies with the 10-band DSP equalizer, or extracting high-bitrate audio from videos, RB Player is the ultimate media companion.\n\n⚠️ Personal Use Notice: RB Player is designed for personal media playback and caching of user-owned or permissioned content. Please respect copyright rules and the terms of service of video platforms.',
+    longDescription: 'RB Player is a fast 4K Universal Media Player & Video Downloader for Windows and Android. Stream online media links, save supported content offline, and play your local music and video library with hardware acceleration and a 10-band audio equalizer.\n\nPersonal Use Notice: RB Player is built for personal media playback and caching of user-owned or permissioned content. Please respect copyright rules and platform terms of service.',
     platforms: ['Windows (GitHub)', 'Uptodown', 'Android (GitHub)'],
     downloadUrls: {
       'Windows (GitHub)': 'https://github.com/RB-TECHS/rb-apps-releases/releases/latest',
@@ -314,14 +330,14 @@ export const productsData: Product[] = [
       rbPlayerAndroid6,
     ],
     features: [
-      '🎬 Universal Network Streamer: Paste any video or stream URL (MP4, HLS, Web Streams) to stream or play instantly.',
-      '⚡ High-Speed Video & Audio Downloader: Save HD/4K videos and high-bitrate MP3 audio directly to your device.',
-      '🎵 Native Audio Extractor: High-bitrate MP3/M4A audio extraction from local and streamed videos (Android & Windows).',
-      '🌊 Animated Audio Visualizer: Mesmerizing 60 FPS glowing neon audio spectrum that pulses to your music.',
-      '🎛️ 10-Band Audio Equalizer: Fine-tune bass, treble, and vocal clarity with custom audio presets.',
-      '🪟 Floating Mini Player: Transparent hover-fade video window to keep watching while working on Windows.',
-      '🚀 Instant 0-Second Library Indexing: Ultra-fast local media scanning supporting MP4, MKV, MP3, FLAC, WEBM, and WAV.',
-      '🧠 Smart & Clean: Auto-detects 4K/HD quality, includes 3 free trial downloads (Pro upgrade available), zero ads.',
+      'Universal Network Streamer: Paste compatible video or stream URLs (MP4, HLS, Web Streams) to play directly.',
+      'High-Speed Video & Audio Downloader: Save HD/4K videos and high-bitrate MP3 audio locally.',
+      'Native Audio Extractor: Extract MP3 or M4A audio from local and streamed videos on Windows and Android.',
+      '60 FPS Audio Visualizer: Real-time audio spectrum visualizer for local music playback.',
+      '10-Band Audio Equalizer: Fine-tune bass, treble, and vocal clarity with custom presets.',
+      'Floating Mini Player: Compact always-on-top video window while working on Windows.',
+      'Instant Local Library Indexing: Fast scanning for MP4, MKV, MP3, FLAC, WEBM, and WAV.',
+      'Clean & Ad-Free: Hardware-accelerated playback with zero ads.'
     ],
     privacyPolicyUrl: '/privacy/rb-player',
     supportUrl: '/support/rb-player',
@@ -331,7 +347,6 @@ export const productsData: Product[] = [
     version: '1.2.1',
     releaseDate: '2026-08-26',
     languages: ['English'],
-    videoTrailerUrl: 'https://www.w3schools.com/html/mov_bbb.mp4',
     systemRequirements: {
       'Windows': { os: 'Windows 10 version 1809 or higher', ram: '4 GB minimum', storage: '200 MB', architecture: 'x64, ARM64' },
       'Android': { os: 'Android 8.0 or higher', ram: '2 GB minimum', storage: '100 MB' }

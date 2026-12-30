@@ -1,66 +1,110 @@
 import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import brandLogo from '../assets/ICON.png';
+
+const NAV_LINKS = [
+  { name: 'Home', path: '/' },
+  { name: 'Apps', path: '/products' },
+  { name: 'Services', path: '/services' },
+  { name: 'About', path: '/about' },
+];
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const { pathname } = useLocation();
 
-  const navLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'About', path: '/about' },
-    { name: 'Services', path: '/services' },
-    { name: 'Store', path: '/products' },
-    { name: 'Resources', path: '/#resources' },
-  ];
+  const isActive = (path: string) => {
+    if (path === '/') return pathname === '/';
+    return pathname === path || pathname.startsWith(`${path}/`);
+  };
 
   return (
-    <nav className="absolute w-full z-50 text-white px-4 pt-6 pb-2" style={{ backgroundColor: 'transparent' }}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+      {/* Crisp 3px RBTECHS geometric signature stripe (Sea Blue · Gold · Red) */}
+      <div className="h-[3px] w-full rb-triad-bar" aria-hidden="true" />
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-16">
-          <div className="flex items-center">
-            <Link to="/" className="flex items-center space-x-3 group">
-              <div className="w-10 h-10 rounded-xl bg-white/10 p-1 backdrop-blur-md border border-white/20 shadow-lg flex items-center justify-center transition-transform group-hover:scale-105">
-                <img src={brandLogo} alt="RBTECHS Logo" className="w-full h-full object-contain" />
-              </div>
-              <span className="text-2xl font-black tracking-tight text-white group-hover:text-brand-secondary transition-colors">
-                RBTECHS
-              </span>
-            </Link>
-          </div>
-          <div className="hidden md:block">
-            <div className="ml-10 flex items-center space-x-8">
-              {navLinks.map((link) => (
-                <Link key={link.name} to={link.path} className="hover:text-brand-secondary text-sm font-medium transition-colors opacity-90 hover:opacity-100">
+          {/* Brand */}
+          <Link to="/" className="flex items-center gap-2.5 group">
+            <img
+              src={brandLogo}
+              alt="RBTECHS"
+              className="w-8 h-8 rounded-lg object-contain border border-slate-200/80 bg-white p-0.5"
+            />
+            <span className="text-lg font-extrabold tracking-tight text-slate-900">
+              RB<span className="text-[#0B5D7A]">TECHS</span>
+            </span>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center gap-1" aria-label="Primary">
+            {NAV_LINKS.map((link) => {
+              const active = isActive(link.path);
+              return (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    active
+                      ? 'text-[#0B5D7A] bg-[#EAF4F8]'
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
+                  }`}
+                >
                   {link.name}
                 </Link>
-              ))}
-              <Link to="/contact" className="ml-4 px-6 py-2 rounded-full font-bold text-brand-primary transition-transform hover:scale-105" style={{ backgroundColor: 'var(--color-brand-secondary)' }}>
-                Contact
-              </Link>
-            </div>
-          </div>
-          <div className="-mr-2 flex md:hidden">
-            <button onClick={() => setIsOpen(!isOpen)} className="inline-flex items-center justify-center p-2 rounded-md hover:bg-white/10 focus:outline-none">
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
-        </div>
-      </div>
-      {isOpen && (
-        <div className="md:hidden" style={{ backgroundColor: 'var(--color-brand-primary)' }}>
-          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 shadow-lg border-t border-white/10">
-            {navLinks.map((link) => (
-              <Link key={link.name} to={link.path} onClick={() => setIsOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium hover:text-brand-secondary">
-                {link.name}
-              </Link>
-            ))}
-            <Link to="/contact" onClick={() => setIsOpen(false)} className="block px-3 py-2 mt-4 rounded-md text-base font-bold text-brand-primary text-center" style={{ backgroundColor: 'var(--color-brand-secondary)' }}>
+              );
+            })}
+            <Link
+              to="/contact"
+              className="ml-3 px-4 py-2 rounded-lg text-sm font-semibold text-white bg-[#0B5D7A] hover:bg-[#07445A] transition-colors"
+            >
               Contact
             </Link>
-          </div>
+          </nav>
+
+          {/* Mobile Toggle */}
+          <button
+            type="button"
+            onClick={() => setIsOpen((v) => !v)}
+            className="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none"
+            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isOpen}
+          >
+            {isOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Drawer */}
+      {isOpen && (
+        <div className="md:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-1 shadow-sm">
+          {NAV_LINKS.map((link) => {
+            const active = isActive(link.path);
+            return (
+              <Link
+                key={link.path}
+                to={link.path}
+                onClick={() => setIsOpen(false)}
+                className={`block px-3.5 py-2.5 rounded-lg text-sm font-medium ${
+                  active
+                    ? 'text-[#0B5D7A] bg-[#EAF4F8]'
+                    : 'text-slate-700 hover:bg-slate-100'
+                }`}
+              >
+                {link.name}
+              </Link>
+            );
+          })}
+          <Link
+            to="/contact"
+            onClick={() => setIsOpen(false)}
+            className="block mt-2 px-4 py-2.5 rounded-lg text-sm font-semibold text-center text-white bg-[#0B5D7A] hover:bg-[#07445A]"
+          >
+            Contact
+          </Link>
         </div>
       )}
-    </nav>
+    </header>
   );
 }

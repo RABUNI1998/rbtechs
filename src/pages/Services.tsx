@@ -1,309 +1,282 @@
-import { useState, useEffect, useRef } from 'react';
-import { Code, Smartphone, Globe, Table, CheckCircle2, ArrowRight } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import { ArrowRight, Check, Code2, Globe, Smartphone, Table2 } from 'lucide-react';
 import { SEO_REGISTRY } from '../data/seoRegistry';
+import { buildWhatsAppUrl } from '../lib/whatsapp';
 
 import imgSoftware from '../assets/service-software.png';
 import imgMobile from '../assets/sercice-mobile.png';
 import imgWeb from '../assets/service-web.png';
 import imgExcel from '../assets/service-excel.png';
 
+const SERVICES = [
+  {
+    id: 'software',
+    topic: 'Business System',
+    icon: Code2,
+    title: 'Custom Business Software',
+    description:
+      'Reliable desktop and web systems tailored to your daily operations — built to run fast and stay easy for staff to use.',
+    features: [
+      'School Management Systems',
+      'Hospital & Clinic Management',
+      'Church Administration Software',
+      'POS & Inventory Control',
+    ],
+    image: imgSoftware,
+  },
+  {
+    id: 'mobile',
+    topic: 'Windows / Mobile App',
+    icon: Smartphone,
+    title: 'Windows & Mobile Apps',
+    description:
+      'Native Windows desktop tools and Android applications built for offline reliability and low hardware overhead.',
+    features: [
+      'Windows 10/11 Desktop Applications',
+      'Android Mobile Applications',
+      'Offline-First Data & File Utilities',
+      'Clean UI/UX & Release Packaging',
+    ],
+    image: imgMobile,
+  },
+  {
+    id: 'web',
+    topic: 'Website / Store',
+    icon: Globe,
+    title: 'Websites & Web Platforms',
+    description:
+      'Fast, mobile-friendly websites and online stores engineered for clean SEO, quick loading, and simple maintenance.',
+    features: [
+      'Business & Corporate Websites',
+      'E-Commerce & Online Catalogs',
+      'Church & NGO Portals',
+      'Custom Web Dashboards',
+    ],
+    image: imgWeb,
+  },
+  {
+    id: 'excel',
+    topic: 'Excel & VBA',
+    icon: Table2,
+    title: 'Excel & VBA Automation',
+    description:
+      'Turn repetitive spreadsheets into automated workbooks with clean dashboards, macros, and error-proof reporting.',
+    features: [
+      'Custom VBA Macros & Forms',
+      'Automated Financial & Sales Dashboards',
+      'Payroll, Stock & Billing Workbooks',
+      'Data Cleanup & Reporting Workflows',
+    ],
+    image: imgExcel,
+  },
+];
+
+const PROCESS_STEPS = [
+  {
+    num: '01',
+    title: 'Scope & Quote',
+    desc: 'We discuss your workflow, list exact deliverables, and agree on a clear timeline and budget.',
+  },
+  {
+    num: '02',
+    title: 'Build & Review',
+    desc: 'We build in short milestones and share working previews so you can test and give feedback early.',
+  },
+  {
+    num: '03',
+    title: 'Launch & Support',
+    desc: 'We handle deployment, staff handoff, and ongoing support as your organization grows.',
+  },
+];
+
 export default function Services() {
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  const services = [
-    {
-      id: 'software',
-      icon: <Code size={32} className="text-blue-500" />,
-      title: 'Custom Software Development',
-      description: 'We engineer robust, scalable, and secure enterprise software tailored to solve your most complex business bottlenecks.',
-      features: ['School Management Systems', 'Hospital & Church Software', 'POS & Inventory', 'Bespoke Enterprise Apps'],
-      image: imgSoftware,
-      bgColor: 'from-blue-500/20 to-blue-900/5',
-      accentColor: 'text-blue-500'
-    },
-    {
-      id: 'mobile',
-      icon: <Smartphone size={32} className="text-purple-500" />,
-      title: 'Mobile & Windows Apps',
-      description: 'High-performance cross-platform and native applications delivering exceptional, fluid user experiences.',
-      features: ['iOS & Android Native', 'Windows Desktop Pro', 'UI/UX Motion Design', 'App Store Optimization'],
-      image: imgMobile,
-      bgColor: 'from-purple-500/20 to-purple-900/5',
-      accentColor: 'text-purple-500'
-    },
-    {
-      id: 'web',
-      icon: <Globe size={32} className="text-teal-500" />,
-      title: 'Website Development',
-      description: 'From stunning corporate landing pages to complex e-commerce platforms, we build the blazing-fast web of tomorrow.',
-      features: ['E-Commerce Platforms', 'Church & NGO Websites', 'Corporate Portals', 'Responsive Web Apps'],
-      image: imgWeb,
-      bgColor: 'from-teal-500/20 to-teal-900/5',
-      accentColor: 'text-teal-500'
-    },
-    {
-      id: 'excel',
-      icon: <Table size={32} className="text-emerald-500" />,
-      title: 'Excel Solutions',
-      description: 'Automate your workflows and unlock the power of your data with our elite Excel analytics and macro services.',
-      features: ['Advanced VBA Macros', 'Dynamic Dashboards', 'Process Automation', 'Complex Data Modeling'],
-      image: imgExcel,
-      bgColor: 'from-emerald-500/20 to-emerald-900/5',
-      accentColor: 'text-emerald-500'
-    }
-  ];
-
-  const servicesJsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://rbtechs.online/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Services",
-            "item": "https://rbtechs.online/services"
-          }
-        ]
-      },
-      {
-        "@type": "Service",
-        "name": "Custom Software & Mobile App Development",
-        "provider": {
-          "@type": "Organization",
-          "name": "RBTECHS"
-        },
-        "description": "Bespoke mobile applications, scalable web platforms, and advanced Excel automation engineered to perfection."
-      }
-    ]
-  };
-
   const pageSeo = SEO_REGISTRY['/services'];
 
+  const servicesJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://rbtechs.online/' },
+          { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://rbtechs.online/services' },
+        ],
+      },
+      {
+        '@type': 'Service',
+        name: 'Custom Software & Mobile App Development',
+        provider: { '@type': 'Organization', name: 'RBTECHS' },
+        description: pageSeo.description,
+      },
+    ],
+  };
+
   return (
-    <div className="flex flex-col w-full bg-gray-50 text-gray-900 min-h-screen selection:bg-brand-secondary selection:text-brand-primary">
+    <div className="w-full bg-white text-slate-900">
       <Helmet>
         <title>{pageSeo.title}</title>
         <meta name="title" content={pageSeo.title} />
         <meta name="description" content={pageSeo.description} />
         <meta name="keywords" content={pageSeo.keywords} />
-        
-        {/* Open Graph */}
+
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://rbtechs.online/services" />
         <meta property="og:title" content={pageSeo.title} />
         <meta property="og:description" content={pageSeo.description} />
-        <meta property="og:image" content={pageSeo.image || "https://rbtechs.online/og-image.png"} />
+        <meta property="og:image" content={pageSeo.image || 'https://rbtechs.online/og-image.png'} />
 
-        {/* Twitter */}
         <meta property="twitter:card" content="summary_large_image" />
         <meta property="twitter:url" content="https://rbtechs.online/services" />
         <meta property="twitter:title" content={pageSeo.title} />
         <meta property="twitter:description" content={pageSeo.description} />
-        <meta property="twitter:image" content={pageSeo.image || "https://rbtechs.online/og-image.png"} />
+        <meta property="twitter:image" content={pageSeo.image || 'https://rbtechs.online/og-image.png'} />
 
         <link rel="canonical" href="https://rbtechs.online/services" />
-
-        <script type="application/ld+json">
-          {JSON.stringify(servicesJsonLd)}
-        </script>
+        <script type="application/ld+json">{JSON.stringify(servicesJsonLd)}</script>
       </Helmet>
-      {/* Page Header */}
-      <section className="w-full relative pt-40 pb-48 px-4" style={{ backgroundColor: 'var(--color-brand-primary)', color: 'var(--text-inverse)' }}>
-        <div className="max-w-7xl mx-auto text-center relative z-10">
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }} 
-            animate={{ opacity: 1, y: 0 }} 
-            transition={{ duration: 0.8 }}
-          >
-            <div className="inline-block mb-6 px-4 py-1.5 rounded-full border border-white/20 bg-white/5 backdrop-blur-md text-sm font-bold tracking-widest uppercase" style={{ color: 'var(--color-brand-secondary)' }}>
-              What We Do
-            </div>
-            <h1 className="text-5xl md:text-7xl font-extrabold mb-8 tracking-tight">Our Services.</h1>
-            <p className="text-xl md:text-2xl opacity-80 max-w-3xl mx-auto font-light leading-relaxed">
-              Comprehensive digital solutions crafted with extreme precision and engineering excellence to accelerate your growth.
-            </p>
-          </motion.div>
-        </div>
-        
-        {/* Custom SVG Curve Divider */}
-        <div className="hero-curve-divider pointer-events-none">
-          <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-              <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" fill="rgba(255,255,255,0.05)"></path>
-              <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05c50.7,38.41,114.73,50.7,178.6,48.78,138.8-4.18,272.2-46.13,410.6-53.79C774.5,58.59,887.6,108.31,1028,103.87c74.4-2.38,138.7-22.75,172-35.34V0Z" fill="#f9fafb"></path>
-          </svg>
-        </div>
-      </section>
 
-      {/* Sticky Scroll Section */}
-      <section className="relative w-full px-4 md:px-8 pb-32 -mt-20 z-20">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row relative items-start">
-          
-          {/* Left Text Column */}
-          <div className="w-full md:w-1/2 relative z-10">
-            {services.map((service, index) => (
-              <ServiceTextItem 
-                key={service.id} 
-                service={service} 
-                index={index} 
-                setActiveIndex={setActiveIndex} 
-              />
-            ))}
+      {/* Clean Header */}
+      <section className="w-full bg-[#F2F8FB] border-b border-slate-200/80 geo-grid-bg">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+          <div className="inline-flex items-center gap-2 mb-2">
+            <span className="inline-flex items-center gap-1" aria-hidden="true">
+              <span className="w-6 h-1.5 rounded-xs bg-[#0B5D7A]" />
+              <span className="w-3 h-1.5 rounded-xs bg-[#FFD21F]" />
+              <span className="w-2 h-1.5 rounded-xs bg-[#FF3B3F]" />
+            </span>
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#0B5D7A]">
+              Custom Development
+            </span>
           </div>
-
-          {/* Right Image Column (Sticky) */}
-          <div className="hidden md:flex w-1/2 h-screen sticky top-0 flex-col items-center justify-center p-8 z-0">
-             <div className="relative w-full aspect-square max-w-lg rounded-3xl overflow-hidden shadow-2xl border border-white/50 bg-white/80 backdrop-blur-xl flex items-center justify-center p-8">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeIndex}
-                    initial={{ opacity: 0, scale: 0.9, filter: 'blur(10px)' }}
-                    animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-                    exit={{ opacity: 0, scale: 1.1, filter: 'blur(10px)' }}
-                    transition={{ duration: 0.5, ease: "easeInOut" }}
-                    className={`absolute inset-0 bg-gradient-to-br ${services[activeIndex].bgColor} opacity-60`}
-                  />
-                  <motion.img
-                    key={`img-${activeIndex}`}
-                    src={services[activeIndex].image}
-                    alt={services[activeIndex].title}
-                    initial={{ opacity: 0, y: 50 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -50 }}
-                    transition={{ duration: 0.6, ease: "easeOut" }}
-                    className="relative z-10 w-full h-full object-contain drop-shadow-2xl"
-                  />
-                </AnimatePresence>
-             </div>
-          </div>
-
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            Services Built Around Your Workflow
+          </h1>
+          <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl leading-relaxed">
+            Alongside our free public apps, we build custom websites, business management software, mobile/desktop apps, and Excel automation for organizations in Ghana and worldwide.
+          </p>
         </div>
       </section>
 
-      {/* Massive CTA Section */}
-      <section className="w-full py-32 px-4 md:px-8 relative bg-brand-primary text-white border-t border-brand-light">
-        {/* Background glow */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-light/30 rounded-full blur-[120px]" />
-        </div>
-
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          <motion.div 
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
-            <h2 className="text-5xl md:text-7xl font-extrabold text-white mb-8 tracking-tight leading-tight">
-              Ready to build <br/><span className="text-brand-secondary">something amazing?</span>
-            </h2>
-            <p className="text-xl text-white/80 mb-12 max-w-2xl mx-auto font-light leading-relaxed">
-              Stop settling for template solutions. Let our elite engineering team architect the perfect software for your exact needs.
-            </p>
-            <div className="flex flex-col sm:flex-row justify-center items-center gap-6">
-              <Link 
-                to="/contact" 
-                className="px-10 py-5 rounded-full font-extrabold text-lg flex items-center gap-3 transition-all hover:scale-105 shadow-[0_0_30px_rgba(255,159,28,0.2)] hover:shadow-[0_0_50px_rgba(255,159,28,0.4)] bg-brand-secondary text-brand-primary"
+      {/* Scannable 2x2 Services Grid */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {SERVICES.map((service, idx) => {
+            const Icon = service.icon;
+            const topBars = ['bg-[#0B5D7A]', 'bg-[#FFD21F]', 'bg-[#FF3B3F]', 'bg-[#0B5D7A]'];
+            return (
+              <div
+                key={service.id}
+                className="geo-card relative bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col"
               >
-                Let's Talk <ArrowRight size={20} />
-              </Link>
-              <Link 
-                to="/products" 
-                className="px-10 py-5 rounded-full font-bold text-lg text-white border border-white/20 hover:bg-white/10 transition-colors flex items-center gap-2"
-              >
-                View Our Apps
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-    </div>
-  );
-}
+                <span aria-hidden="true" className={`absolute top-0 left-0 right-0 h-1 z-10 ${topBars[idx % topBars.length]}`} />
+                <div className="h-48 bg-[#F7FAFC] border-b border-slate-200/80 p-6 flex items-center justify-center">
+                  <img
+                    src={service.image}
+                    alt={service.title}
+                    className="max-h-full max-w-full object-contain"
+                  />
+                </div>
 
-// Child component for the scrolling text blocks
-function ServiceTextItem({ service, index, setActiveIndex }: { service: any, index: number, setActiveIndex: (val: number) => void }) {
-  const ref = useRef<HTMLDivElement>(null);
+                <div className="p-6 flex flex-col flex-1">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-9 h-9 rounded-lg bg-[#EAF4F8] text-[#0B5D7A] flex items-center justify-center shrink-0">
+                      <Icon size={18} />
+                    </div>
+                    <h2 className="text-xl font-bold text-slate-900">{service.title}</h2>
+                  </div>
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        // When this item is intersecting roughly at the center of the viewport
-        if (entry.isIntersecting) {
-          setActiveIndex(index);
-        }
-      },
-      {
-        root: null,
-        rootMargin: "-40% 0px -40% 0px", // Trigger when element is near center
-        threshold: 0
-      }
-    );
+                  <p className="text-sm text-slate-600 leading-relaxed mb-5">
+                    {service.description}
+                  </p>
 
-    if (ref.current) {
-      observer.observe(ref.current);
-    }
+                  <ul className="space-y-2 mb-6 flex-1">
+                    {service.features.map((feat) => (
+                      <li key={feat} className="flex items-center gap-2.5 text-sm text-slate-700">
+                        <Check size={15} className="text-[#0B5D7A] shrink-0" strokeWidth={2.5} />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
 
-    return () => {
-      if (ref.current) {
-        observer.unobserve(ref.current);
-      }
-    };
-  }, [index, setActiveIndex]);
-
-  return (
-    <div ref={ref} className="min-h-[80vh] flex flex-col justify-center py-20 pr-0 md:pr-12">
-      
-      <motion.div 
-        initial={{ opacity: 0, x: -30 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.6 }}
-      >
-        <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-8 bg-white border border-gray-100 shadow-lg">
-          {service.icon}
-        </div>
-        
-        <h2 className="text-4xl md:text-5xl font-extrabold mb-6 text-gray-900 leading-tight">
-          {service.title}
-        </h2>
-        
-        <p className="text-xl text-gray-600 mb-10 leading-relaxed font-light">
-          {service.description}
-        </p>
-        
-        <ul className="space-y-5 mb-12">
-          {service.features.map((feature: string, idx: number) => (
-            <li key={idx} className="flex items-center gap-4 group">
-              <div className="bg-gray-100 p-1.5 rounded-full group-hover:scale-110 group-hover:bg-gray-200 transition-all border border-gray-200">
-                 <CheckCircle2 size={20} className={service.accentColor} />
+                  <Link
+                    to={`/contact?topic=${encodeURIComponent(service.topic)}`}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B5D7A] hover:text-[#07445A]"
+                  >
+                    <span>Request a quote</span>
+                    <ArrowRight size={15} />
+                  </Link>
+                </div>
               </div>
-              <span className="font-semibold text-lg text-gray-700 group-hover:text-gray-900 transition-colors">{feature}</span>
-            </li>
-          ))}
-        </ul>
-
-        {/* Mobile-only Image (hidden on desktop where sticky image is used) */}
-        <div className="md:hidden w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl relative bg-white border border-gray-100 p-6 flex items-center justify-center">
-            <div className={`absolute inset-0 bg-gradient-to-br ${service.bgColor} opacity-60`} />
-            <img 
-              src={service.image} 
-              alt={service.title} 
-              className="relative z-10 w-full h-full object-contain drop-shadow-xl"
-            />
+            );
+          })}
         </div>
-      </motion.div>
+      </section>
 
+      {/* Simple 3-Step Process */}
+      <section className="w-full bg-[#F7FAFC] border-y border-slate-200/80">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+          <div className="mb-8">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#0B5D7A] mb-1">
+              How We Work
+            </p>
+            <h2 className="text-2xl font-extrabold text-slate-900">Straightforward Delivery</h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {PROCESS_STEPS.map((step, idx) => {
+              const stepStyles = [
+                { bar: 'bg-[#0B5D7A]', pill: 'bg-[#EAF4F8] text-[#0B5D7A]' },
+                { bar: 'bg-[#FFD21F]', pill: 'bg-[#FFF8CC] text-[#9A6700]' },
+                { bar: 'bg-[#FF3B3F]', pill: 'bg-[#FFE8E9] text-[#E62E32]' },
+              ];
+              const s = stepStyles[idx % stepStyles.length];
+              return (
+                <div key={step.num} className="relative overflow-hidden bg-white rounded-xl border border-slate-200 p-6">
+                  <span aria-hidden="true" className={`absolute top-0 left-0 right-0 h-1 ${s.bar}`} />
+                  <span className={`font-mono text-xs font-bold px-2.5 py-1 rounded ${s.pill}`}>
+                    {step.num}
+                  </span>
+                  <h3 className="text-base font-bold text-slate-900 mt-4 mb-2">{step.title}</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">{step.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+        <div className="relative overflow-hidden rounded-2xl bg-[#0B5D7A] text-white border border-[#07445A]">
+          <div className="h-[4px] w-full rb-triad-bar" aria-hidden="true" />
+          <div className="p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div>
+              <h2 className="text-2xl font-extrabold">Have a project in mind?</h2>
+              <p className="text-sm text-sky-100/85 mt-1.5 max-w-xl">
+                Send a short note about what you need and we will reply with a practical plan and estimate.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#FF3B3F] hover:bg-[#E62E32] text-white text-sm font-bold transition-colors shadow-md"
+              >
+                <span>Start a Project</span>
+                <ArrowRight size={15} />
+              </Link>
+              <a
+                href={buildWhatsAppUrl('Hi RBTECHS! I viewed your Services page and would like a project quote.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#25D366] hover:bg-[#1EBE5D] text-white text-sm font-bold transition-colors shadow-md"
+              >
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

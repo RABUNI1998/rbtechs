@@ -42,7 +42,7 @@ export default function PrivacyPolicy() {
   const pageKeywords = pageSeo ? pageSeo.keywords : `privacy policy, ${appName}, RBTECHS`;
 
   return (
-    <div className="bg-gray-50 min-h-screen font-sans">
+    <div className="bg-white min-h-screen font-sans text-slate-900">
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="title" content={pageTitle} />
@@ -51,31 +51,33 @@ export default function PrivacyPolicy() {
         <link rel="canonical" href={`https://rbtechs.online/privacy/${id}`} />
       </Helmet>
       {/* Header */}
-      <div className="relative w-full pt-32 pb-16 px-4" style={{ backgroundColor: 'var(--color-brand-primary)', color: 'var(--text-inverse)' }}>
+      <div className="w-full bg-[#F2F8FB] border-b border-slate-200/80 py-10 px-4 geo-grid-bg">
         <div className="max-w-4xl mx-auto">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-            <Link to={product ? `/products/${product.id}` : '/products'} className="inline-flex items-center gap-2 font-semibold hover:opacity-80 transition-opacity text-white/80">
-              <ArrowLeft size={18} /> Back to {product ? appName : 'Products'}
+            <Link to={product ? `/products/${product.id}` : '/products'} className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-[#0B5D7A] transition-colors">
+              <ArrowLeft size={16} /> Back to {product ? appName : 'Apps'}
             </Link>
 
-            {(id === 'rb-player' || id === 'rb-audio-extractor' || id === 'rb-share') && (
-              <div className="inline-flex items-center bg-white/10 p-1 rounded-xl border border-white/20 backdrop-blur-md">
+            {supportsCnToggle && (
+              <div className="inline-flex items-center bg-white p-1 rounded-lg border border-slate-200">
                 <button
+                  type="button"
                   onClick={() => setLanguage('cn')}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                     language === 'cn'
-                      ? 'bg-blue-600 text-white shadow-sm'
-                      : 'text-white/70 hover:text-white'
+                      ? 'bg-[#0B5D7A] text-white'
+                      : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  <Globe size={14} /> 简体中文 (Chinese)
+                  <Globe size={14} /> 简体中文
                 </button>
                 <button
+                  type="button"
                   onClick={() => setLanguage('en')}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                     language === 'en'
-                      ? 'bg-blue-600 text-white shadow-sm'
-                      : 'text-white/70 hover:text-white'
+                      ? 'bg-[#0B5D7A] text-white'
+                      : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
                   <Globe size={14} /> English
@@ -84,22 +86,22 @@ export default function PrivacyPolicy() {
             )}
           </div>
 
-          <div className="flex items-center gap-4 mb-4">
-            <div className="w-12 h-12 rounded-full bg-white/10 text-blue-400 flex items-center justify-center border border-white/20">
-              <ShieldCheck size={28} />
+          <div className="flex items-center gap-3.5 mb-2">
+            <div className="w-11 h-11 rounded-xl bg-[#EAF4F8] text-[#0B5D7A] border border-[#C7E1EC] flex items-center justify-center shrink-0">
+              <ShieldCheck size={22} />
             </div>
             <div>
-              <h1 className="text-3xl md:text-4xl font-extrabold text-white">
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
                 {effectiveLanguage === 'cn' ? '隐私政策 (Privacy Policy)' : 'Privacy Policy'}
               </h1>
-              <p className="text-sm font-medium text-white/70 mt-1">
+              <p className="text-xs sm:text-sm font-medium text-slate-600 mt-0.5">
                 {effectiveLanguage === 'cn'
                   ? `应用名称: ${appName} | 开发者: ${developerName}`
-                  : `App Name: ${appName} | Developer: ${developerName}`}
+                  : `App: ${appName} · Developer: ${developerName}`}
               </p>
             </div>
           </div>
-          <p className="text-sm text-gray-400">
+          <p className="text-xs text-slate-500 mt-2">
             {id === 'rb-disk-cleaner'
               ? 'Effective Date: December 30, 2026'
               : 'Effective Date / 生效日期: August 2026'}
@@ -108,8 +110,9 @@ export default function PrivacyPolicy() {
       </div>
 
       {/* Content */}
-      <div className="max-w-4xl mx-auto px-4 py-12">
-        <div className="bg-white rounded-[2rem] p-8 md:p-12 shadow-sm border border-gray-100 prose prose-lg max-w-none text-gray-700">
+      <div className="max-w-4xl mx-auto px-4 py-10">
+        <div className="relative overflow-hidden bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 max-w-none text-slate-700">
+          <span aria-hidden="true" className="absolute top-0 left-0 right-0 h-[4px] rb-triad-bar" />
           
           {id === 'rb-disk-cleaner' ? (
             <>

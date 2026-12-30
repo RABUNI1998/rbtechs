@@ -1,20 +1,31 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 
 @theme {
-  --color-brand-primary: #1e3b32;
-  --color-brand-secondary: #ff9f1c;
-  --color-brand-light: #284c40;
-  
-  --font-sans: 'Poppins', system-ui, sans-serif;
+  --color-brand-primary: #0B5D7A;
+  --color-brand-dark: #07445A;
+  --color-brand-accent: #147B9E;
+  --color-brand-secondary: #FFD21F;
+  --color-brand-red: #FF3B3F;
+  --color-brand-tint: #EAF4F8;
+  --color-brand-border: #C7E1EC;
+
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 :root {
-  --background-color: #f8fafc;
-  --text-color: #1e293b;
-  --text-inverse: #ffffff;
-  --card-bg: #ffffff;
-  --border-color: #e2e8f0;
+  --background-color: #FFFFFF;
+  --surface-subtle: #F7FAFC;
+  --text-color: #0F172A;
+  --text-muted: #475569;
+  --text-inverse: #FFFFFF;
+  --card-bg: #FFFFFF;
+  --border-color: #E2E8F0;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -27,68 +38,88 @@ body {
   padding: 0;
 }
 
-/* Custom styled bracket corners for cards */
-.bracket-card {
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Crisp architectural blueprint grid */
+.geo-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(11, 93, 122, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 93, 122, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Bold architectural dot matrix */
+.geo-dots-bg {
+  background-image: radial-gradient(rgba(11, 93, 122, 0.38) 1.6px, transparent 1.6px);
+  background-size: 11px 11px;
+}
+
+/* Crisp 3-color RBTECHS geometric signature stripe (Sea Blue · Bright Yellow · Bright Red) */
+.rb-triad-bar {
+  background: linear-gradient(
+    90deg,
+    #0B5D7A 0%,
+    #0B5D7A 68%,
+    #FFD21F 68%,
+    #FFD21F 85%,
+    #FF3B3F 85%,
+    #FF3B3F 100%
+  );
+}
+
+/* Subtle diagonal hatching for studio accents */
+.geo-hatch-bg {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(11, 93, 122, 0.06),
+    rgba(11, 93, 122, 0.06) 2px,
+    transparent 2px,
+    transparent 10px
+  );
+}
+
+/* Geometric lift card */
+.geo-card {
   position: relative;
-  background-color: var(--card-bg);
-  border-radius: 1.5rem;
-  padding: 2.5rem 2rem;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.03);
-  border: 1px solid var(--border-color);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-.bracket-card::before, .bracket-card::after {
-  content: '';
-  position: absolute;
-  width: 40px;
-  height: 40px;
-  border: 2px solid var(--text-color);
-  opacity: 0.15;
-  transition: all 0.3s ease;
+.geo-card:hover {
+  transform: translateY(-3px);
 }
 
-.bracket-card:hover::before, .bracket-card:hover::after {
-  opacity: 1;
-  border-color: var(--color-brand-primary);
-  width: 50px;
-  height: 50px;
+/* Subtle horizontal scrollbar for screenshot strips */
+.clean-scrollbar::-webkit-scrollbar {
+  height: 6px;
 }
 
-.bracket-card::before {
-  top: 1.5rem;
-  right: 1.5rem;
-  border-bottom: none;
-  border-left: none;
-  border-top-right-radius: 0.5rem;
+.clean-scrollbar::-webkit-scrollbar-track {
+  background: #F1F5F9;
+  border-radius: 9999px;
 }
 
-.bracket-card::after {
-  bottom: 1.5rem;
-  left: 1.5rem;
-  border-top: none;
-  border-right: none;
-  border-bottom-left-radius: 0.5rem;
+.clean-scrollbar::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
 }
 
-/* Rounded bottom curve divider */
-.hero-curve-divider {
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  width: 100%;
-  overflow: hidden;
-  line-height: 0;
-  transform: rotate(180deg);
-  z-index: 5;
+.clean-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
 }
 
-.hero-curve-divider svg {
-  position: relative;
-  display: block;
-  width: calc(100% + 1.3px);
-  height: 120px;
+@keyframes carousel-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
-.hero-curve-divider .shape-fill {
-  fill: var(--background-color);
+.animate-carousel-progress {
+  transform-origin: left center;
+  animation: carousel-progress 5.5s linear forwards;
 }

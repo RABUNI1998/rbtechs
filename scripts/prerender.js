@@ -16,7 +16,7 @@ if (!fs.existsSync(distDir)) {
 // 1. Ensure permanent public asset directories exist for all apps (Logos & Images)
 const appsToSync = [
   { id: 'rb-disk-cleaner', src: 'src/assets/rbdiskcleaner/logo.png', banner: 'src/assets/rbdiskcleaner/banner.png' },
-  { id: 'rb-share', src: 'src/assets/rbshare/logo.png' },
+  { id: 'rb-share', src: 'src/assets/rbshare/logo.png', banner: 'src/assets/rbshare/banner.png' },
   { id: 'rb-player', src: 'src/assets/rbplayer/logo.png', banner: 'src/assets/rbplayer/windows/network screen.png' },
   { id: 'rb-audio-extractor', src: 'src/assets/rbaudioextractor/logo.png', banner: 'src/assets/rbaudioextractor/banner.png' },
   { id: 'rb-calculator', src: 'src/assets/rbcalculator/logo.png' },
@@ -52,10 +52,10 @@ const routesSeo = [
   // --- HOMEPAGE ---
   {
     path: '/',
-    title: 'RBTECHS | Elite Software & App Development Studio',
-    h1: 'Elite Software Engineering & App Development',
-    description: 'RBTECHS engineers high-performance mobile apps, custom web platforms, and fast desktop utilities tailored for modern business and power users.',
-    keywords: 'software development, web design, mobile apps, Flutter developer, Android apps, RBShare, RB Player, Rabuni Tech Solutions, RBTECHS',
+    title: 'RBTECHS | Desktop Software, Websites & Business Systems',
+    h1: 'Desktop Software, Websites & Custom Business Systems',
+    description: 'RBTECHS (Rabuni Tech Solutions) builds websites, e-commerce stores, offline Windows & Android apps, and custom business systems for clients worldwide.',
+    keywords: 'software development studio, website development, e-commerce websites, custom business software, Windows apps, RB DiskCleaner, RBShare, RB Player, Rabuni Tech Solutions, RBTECHS',
     image: 'https://rbtechs.online/og-image.png',
     schema: {
       "@context": "https://schema.org",
@@ -86,7 +86,7 @@ const routesSeo = [
             "@type": "Person",
             "name": "Joseph Marfo"
           },
-          "description": "RBTECHS is an elite software engineering agency specializing in bespoke mobile apps, web development, and digital automation solutions.",
+          "description": "RBTECHS (Rabuni Tech Solutions) is a software development studio building practical websites, e-commerce stores, desktop & mobile apps, and custom business systems worldwide.",
           "contactPoint": {
             "@type": "ContactPoint",
             "email": "support@rbtechs.online",
@@ -206,7 +206,7 @@ const routesSeo = [
     h1: 'RBShare - Fast Wi-Fi File Sharing',
     description: 'Download RBShare for Windows & Android. Transfer files at 100+ MB/s over local Wi-Fi with AES-256 encryption, zero internet data, and live clipboard sync.',
     keywords: 'RBShare, offline file sharing, WiFi file transfer, P2P file transfer, fast file share app, Windows Android file transfer, secure file vault, RBTECHS',
-    image: 'https://rbtechs.online/apps/rb-share/logo.png',
+    image: 'https://rbtechs.online/apps/rb-share/banner.png',
     schema: {
       "@context": "https://schema.org",
       "@graph": [
@@ -228,6 +228,7 @@ const routesSeo = [
           "fileSize": "11.07 MB",
           "image": "https://rbtechs.online/apps/rb-share/logo.png",
           "screenshot": [
+            "https://rbtechs.online/apps/rb-share/banner.png",
             "https://rbtechs.online/apps/rb-share/logo.png"
           ],
           "aggregateRating": {
@@ -472,10 +473,10 @@ const routesSeo = [
   },
   {
     path: '/about',
-    title: 'About RBTECHS | Software Engineering & App Studio',
-    h1: 'About RBTECHS - Elite Software Engineering',
-    description: 'Discover RBTECHS (Rabuni Tech Solutions) — engineering robust digital infrastructure, high-performance apps, and bespoke enterprise solutions.',
-    keywords: 'about RBTECHS, Rabuni Tech Solutions, software engineering company, Joseph Marfo, enterprise software',
+    title: 'About RBTECHS | Software & Website Development Studio',
+    h1: 'Desktop Software, Websites & Custom Business Systems',
+    description: 'RBTECHS (Rabuni Tech Solutions) is a software development studio building practical websites, desktop & mobile apps, and business systems worldwide.',
+    keywords: 'about RBTECHS, Rabuni Tech Solutions, software development studio, website development, custom business systems, Joseph Marfo',
     image: 'https://rbtechs.online/og-image.png',
   },
   {
@@ -484,6 +485,14 @@ const routesSeo = [
     h1: 'Contact RBTECHS - Let us Talk',
     description: 'Get in touch with the RBTECHS engineering team. Request a consultation for custom web, mobile, or enterprise software development projects.',
     keywords: 'contact RBTECHS, hire developers, software consultation, app development quote, custom software',
+    image: 'https://rbtechs.online/og-image.png',
+  },
+  {
+    path: '/review',
+    title: 'Leave a Review | RBTECHS Client & Software Reviews',
+    h1: 'Share Your Experience with RBTECHS',
+    description: 'Leave a quick review for RBTECHS custom websites, e-commerce stores, business systems, or free Windows and Android apps.',
+    keywords: 'RBTECHS reviews, client testimonials, RB DiskCleaner review, RBShare review, RBTECHS software',
     image: 'https://rbtechs.online/og-image.png',
   },
 

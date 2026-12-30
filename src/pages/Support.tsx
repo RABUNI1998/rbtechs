@@ -2,6 +2,7 @@ import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { getProductById } from '../data/products';
 import { SEO_REGISTRY } from '../data/seoRegistry';
+import { buildWhatsAppUrl } from '../lib/whatsapp';
 import { ArrowLeft, LifeBuoy, Mail, MessageSquare } from 'lucide-react';
 
 export default function Support() {
@@ -26,7 +27,7 @@ export default function Support() {
   const pageKeywords = pageSeo ? pageSeo.keywords : `${product.name} support, ${product.name} help, RBTECHS`;
 
   return (
-    <div className="bg-gray-50 min-h-screen font-sans">
+    <div className="bg-white min-h-screen font-sans text-slate-900">
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="title" content={pageTitle} />
@@ -35,54 +36,77 @@ export default function Support() {
         <link rel="canonical" href={`https://rbtechs.online/support/${product.id}`} />
       </Helmet>
       {/* Header */}
-      <div className="relative w-full pt-32 pb-16 px-4" style={{ backgroundColor: 'var(--color-brand-primary)', color: 'var(--text-inverse)' }}>
+      <div className="w-full bg-[#F2F8FB] border-b border-slate-200/80 py-10 px-4 geo-grid-bg">
         <div className="max-w-4xl mx-auto">
-          <Link to={`/products/${product.id}`} className="inline-flex items-center gap-2 font-semibold hover:opacity-80 transition-opacity text-white/80 mb-8">
-            <ArrowLeft size={18} /> Back to {product.name}
+          <Link to={`/products/${product.id}`} className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-[#0B5D7A] transition-colors mb-6">
+            <ArrowLeft size={16} /> Back to {product.name}
           </Link>
-          <div className="flex items-center gap-4 mb-4">
-            <div className="w-12 h-12 rounded-full bg-white/10 text-purple-400 flex items-center justify-center border border-white/20">
-              <LifeBuoy size={28} />
+          <div className="flex items-center gap-3.5">
+            <div className="w-11 h-11 rounded-xl bg-[#EAF4F8] text-[#0B5D7A] border border-[#C7E1EC] flex items-center justify-center shrink-0">
+              <LifeBuoy size={22} />
             </div>
-            <h1 className="text-4xl font-extrabold text-white">Developer Support</h1>
+            <div>
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                {product.name} Support
+              </h1>
+              <p className="text-sm text-slate-600 mt-0.5">
+                Troubleshooting, checksum verification, and direct developer help.
+              </p>
+            </div>
           </div>
-          <p className="text-xl text-white/70">How can we help you with {product.name}?</p>
         </div>
       </div>
 
       {/* Content */}
-      <div className="max-w-4xl mx-auto px-4 py-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div className="max-w-4xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-3 gap-6">
         
         {/* Contact Cards */}
-        <div className="md:col-span-1 space-y-6">
+        <div className="md:col-span-1 space-y-4">
           <a 
             href={`mailto:${supportEmail}?subject=${encodeURIComponent(product.name + ' Support Request')}`}
-            className="block bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md transition-shadow group"
+            className="relative overflow-hidden block bg-white rounded-xl p-5 border border-slate-200 hover:border-[#0B5D7A]/50 transition-colors group"
           >
-            <div className="w-10 h-10 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-              <Mail size={20} />
+            <span aria-hidden="true" className="absolute left-0 top-0 bottom-0 w-1 bg-[#0B5D7A]" />
+            <div className="w-9 h-9 rounded-lg bg-[#EAF4F8] border border-[#B6DCE9] text-[#0B5D7A] flex items-center justify-center mb-3">
+              <Mail size={18} />
             </div>
-            <h3 className="font-bold text-gray-900 mb-1">Email Us</h3>
-            <p className="text-sm text-gray-500 mb-4">Expect a reply within 24-48 hours.</p>
-            <p className="text-sm font-medium text-blue-600 break-all">{supportEmail}</p>
+            <h3 className="text-sm font-bold text-slate-900 mb-1">Email Support</h3>
+            <p className="text-xs text-slate-600 mb-3">Replies typically within 24–48 hours.</p>
+            <p className="text-xs font-semibold text-[#0B5D7A] break-all">{supportEmail}</p>
           </a>
 
-          <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
-             <div className="w-10 h-10 rounded-full bg-green-50 text-green-600 flex items-center justify-center mb-4">
-              <MessageSquare size={20} />
+          <div className="relative overflow-hidden bg-white rounded-xl p-5 border border-slate-200">
+            <span aria-hidden="true" className="absolute left-0 top-0 bottom-0 w-1 bg-[#FF3B3F]" />
+            <div className="w-9 h-9 rounded-lg bg-[#FFE8E9] border border-[#FFB3B5] text-[#E62E32] flex items-center justify-center mb-3">
+              <MessageSquare size={18} />
             </div>
-            <h3 className="font-bold text-gray-900 mb-1">Bug Reports</h3>
-            <p className="text-sm text-gray-500 mb-4">Found an issue? Let us know so we can fix it in the next update.</p>
-            <a href={`mailto:${supportEmail}?subject=${encodeURIComponent(product.name + ' Bug Report')}`} className="text-sm font-bold text-green-600 hover:underline">
+            <h3 className="text-sm font-bold text-slate-900 mb-1">Bug Reports</h3>
+            <p className="text-xs text-slate-600 mb-3">Found an issue? Send details so we can fix it in the next release.</p>
+            <a href={`mailto:${supportEmail}?subject=${encodeURIComponent(product.name + ' Bug Report')}`} className="text-xs font-semibold text-[#E62E32] hover:underline">
               Report a bug &rarr;
             </a>
           </div>
+
+          <a
+            href={buildWhatsAppUrl(`Hi RBTECHS! I need quick help with ${product.name}.`)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="relative overflow-hidden block bg-white rounded-xl p-5 border border-slate-200 hover:border-[#25D366] transition-colors"
+          >
+            <span aria-hidden="true" className="absolute left-0 top-0 bottom-0 w-1 bg-[#25D366]" />
+            <h3 className="text-sm font-bold text-slate-900 mb-1">WhatsApp Help</h3>
+            <p className="text-xs text-slate-600 mb-3">Need quick installation help?</p>
+            <span className="inline-flex items-center px-3 py-1.5 rounded-lg bg-[#25D366] text-white text-xs font-bold">
+              Chat on WhatsApp &rarr;
+            </span>
+          </a>
         </div>
 
         {/* FAQs */}
         <div className="md:col-span-2">
-          <div className="bg-white rounded-[2rem] p-8 md:p-10 shadow-sm border border-gray-100">
-            <h2 className="text-2xl font-bold text-gray-900 mb-8">Frequently Asked Questions</h2>
+          <div className="relative overflow-hidden bg-white rounded-2xl p-6 sm:p-8 border border-slate-200">
+            <span aria-hidden="true" className="absolute top-0 left-0 right-0 h-[4px] rb-triad-bar" />
+            <h2 className="text-xl font-bold text-slate-900 mb-6 pt-1">Frequently Asked Questions</h2>
             
             {id === 'rb-disk-cleaner' ? (
               <div className="space-y-8">

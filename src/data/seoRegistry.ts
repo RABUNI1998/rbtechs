@@ -10,10 +10,10 @@ export interface PageSeoMetadata {
 export const SEO_REGISTRY: Record<string, PageSeoMetadata> = {
   '/': {
     path: '/',
-    title: 'RBTECHS | Elite Software & App Development Studio',
-    h1: 'Elite Software Engineering & App Development',
-    description: 'RBTECHS engineers high-performance mobile apps, custom web platforms, and fast desktop utilities tailored for modern business and power users.',
-    keywords: 'software development, web design, mobile apps, Flutter developer, Android apps, RBShare, RB Player, Rabuni Tech Solutions, RBTECHS',
+    title: 'RBTECHS | Desktop Software, Websites & Business Systems',
+    h1: 'Desktop Software, Websites & Custom Business Systems',
+    description: 'RBTECHS (Rabuni Tech Solutions) builds websites, e-commerce stores, offline Windows & Android apps, and custom business systems for clients worldwide.',
+    keywords: 'software development studio, website development, e-commerce websites, custom business software, Windows apps, RB DiskCleaner, RBShare, RB Player, Rabuni Tech Solutions, RBTECHS',
     image: 'https://rbtechs.online/og-image.png'
   },
   '/products': {
@@ -38,7 +38,7 @@ export const SEO_REGISTRY: Record<string, PageSeoMetadata> = {
     h1: 'RBShare - Fast Wi-Fi File Sharing',
     description: 'Download RBShare for Windows & Android. Transfer files at 100+ MB/s over local Wi-Fi with AES-256 encryption, zero internet data, and live clipboard sync.',
     keywords: 'RBShare, offline file sharing, WiFi file transfer, P2P file transfer, fast file share app, Windows Android file transfer, secure file vault, RBTECHS',
-    image: 'https://rbtechs.online/apps/rb-share/logo.png'
+    image: 'https://rbtechs.online/apps/rb-share/banner.png'
   },
   '/products/rb-player': {
     path: '/products/rb-player',
@@ -82,10 +82,10 @@ export const SEO_REGISTRY: Record<string, PageSeoMetadata> = {
   },
   '/about': {
     path: '/about',
-    title: 'About RBTECHS | Software Engineering & App Studio',
-    h1: 'About RBTECHS - Elite Software Engineering',
-    description: 'Discover RBTECHS (Rabuni Tech Solutions) — engineering robust digital infrastructure, high-performance apps, and bespoke enterprise solutions.',
-    keywords: 'about RBTECHS, Rabuni Tech Solutions, software engineering company, Joseph Marfo, enterprise software',
+    title: 'About RBTECHS | Software & Website Development Studio',
+    h1: 'Desktop Software, Websites & Custom Business Systems',
+    description: 'RBTECHS (Rabuni Tech Solutions) is a software development studio building practical websites, desktop & mobile apps, and business systems worldwide.',
+    keywords: 'about RBTECHS, Rabuni Tech Solutions, software development studio, website development, custom business systems, Joseph Marfo',
     image: 'https://rbtechs.online/og-image.png'
   },
   '/contact': {
@@ -94,6 +94,14 @@ export const SEO_REGISTRY: Record<string, PageSeoMetadata> = {
     h1: 'Contact RBTECHS - Let us Talk',
     description: 'Get in touch with the RBTECHS engineering team. Request a consultation for custom web, mobile, or enterprise software development projects.',
     keywords: 'contact RBTECHS, hire developers, software consultation, app development quote, custom software',
+    image: 'https://rbtechs.online/og-image.png'
+  },
+  '/review': {
+    path: '/review',
+    title: 'Leave a Review | RBTECHS Client & Software Reviews',
+    h1: 'Share Your Experience with RBTECHS',
+    description: 'Leave a quick review for RBTECHS custom websites, e-commerce stores, business systems, or free Windows and Android apps.',
+    keywords: 'RBTECHS reviews, client testimonials, RB DiskCleaner review, RBShare review, RBTECHS software',
     image: 'https://rbtechs.online/og-image.png'
   },
   // Privacy Policies

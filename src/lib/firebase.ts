@@ -90,3 +90,44 @@ export async function getProductReviews(productId: string): Promise<Review[]> {
     return [];
   }
 }
+
+export interface ClientTestimonial {
+  id?: string;
+  name: string;
+  business?: string;
+  project: string;
+  rating: number;
+  text: string;
+  date?: Date | any;
+}
+
+export async function addClientTestimonial(testimonial: Omit<ClientTestimonial, 'id' | 'date'>) {
+  const docRef = await addDoc(collection(db, "testimonials"), {
+    ...testimonial,
+    date: serverTimestamp()
+  });
+  return docRef.id;
+}
+
+export async function getClientTestimonials(): Promise<ClientTestimonial[]> {
+  try {
+    const ref = collection(db, "testimonials");
+    const q = query(ref, orderBy("date", "desc"));
+    const snapshot = await getDocs(q);
+    return snapshot.docs.map((d) => {
+      const data = d.data();
+      return {
+        id: d.id,
+        name: data.name || 'Client',
+        business: data.business || '',
+        project: data.project || 'RBTECHS Project',
+        rating: Number(data.rating) || 5,
+        text: data.text || '',
+        date: data.date?.toDate ? data.date.toDate() : new Date(),
+      };
+    });
+  } catch (error) {
+    console.error("Error fetching client testimonials:", error);
+    return [];
+  }
+}
