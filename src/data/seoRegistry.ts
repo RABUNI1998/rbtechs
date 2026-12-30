@@ -20,9 +20,17 @@ export const SEO_REGISTRY: Record<string, PageSeoMetadata> = {
     path: '/products',
     title: 'RBTECHS App Store | Download Free Software & Apps',
     h1: 'RBTECHS App Store',
-    description: 'Download flagship desktop and mobile applications by RBTECHS including RBShare, RB Player, and RB Audio Extractor. Free, fast, and secure.',
-    keywords: 'RBTECHS apps, download apps, RBShare, RB Player, RB Audio Extractor, Windows utilities, Android software, app store',
+    description: 'Download flagship desktop and mobile applications by RBTECHS including RB DiskCleaner, RBShare, RB Player, and RB Audio Extractor. Free, fast, and secure.',
+    keywords: 'RBTECHS apps, download apps, RB DiskCleaner, RBShare, RB Player, RB Audio Extractor, Windows utilities, Android software, app store',
     image: 'https://rbtechs.online/og-image.png'
+  },
+  '/products/rb-disk-cleaner': {
+    path: '/products/rb-disk-cleaner',
+    title: 'Download RB DiskCleaner (Free) - Windows Cleaner | RBTECHS',
+    h1: 'RB DiskCleaner - Safe Windows Storage Cleaner & Analyzer',
+    description: 'Download RB DiskCleaner for Windows 10/11. 100% offline storage analyzer, exact & similar photo finder, NTFS folder shrinker, phone backup & 7-day undo vault.',
+    keywords: 'RB DiskCleaner, Windows disk cleaner, duplicate photo finder, similar photo finder, storage analyzer, treemap, NTFS compression, CompactOS, free disk space, RBTECHS',
+    image: 'https://rbtechs.online/apps/rb-disk-cleaner/banner.png'
   },
   '/products/rb-share': {
     path: '/products/rb-share',
@@ -89,6 +97,14 @@ export const SEO_REGISTRY: Record<string, PageSeoMetadata> = {
     image: 'https://rbtechs.online/og-image.png'
   },
   // Privacy Policies
+  '/privacy/rb-disk-cleaner': {
+    path: '/privacy/rb-disk-cleaner',
+    title: 'RB DiskCleaner Privacy Policy & Offline Security | RBTECHS',
+    h1: 'RB DiskCleaner Privacy Policy',
+    description: 'Official Privacy Policy for RB DiskCleaner. 100% offline Windows storage analysis and cleaning with zero telemetry, zero ads, and zero cloud uploads.',
+    keywords: 'RB DiskCleaner privacy policy, offline disk cleaner privacy, RBTECHS privacy',
+    image: 'https://rbtechs.online/apps/rb-disk-cleaner/logo.png'
+  },
   '/privacy/rb-share': {
     path: '/privacy/rb-share',
     title: 'RBShare Privacy Policy & Data Security | RBTECHS',
@@ -146,6 +162,14 @@ export const SEO_REGISTRY: Record<string, PageSeoMetadata> = {
     image: 'https://rbtechs.online/og-image.png'
   },
   // Support
+  '/support/rb-disk-cleaner': {
+    path: '/support/rb-disk-cleaner',
+    title: 'RB DiskCleaner Support, SHA-256 & Help Center | RBTECHS',
+    h1: 'RB DiskCleaner Customer Support',
+    description: 'Get developer help, SHA-256 verification checksums, SmartScreen guide, and troubleshooting for RB DiskCleaner on Windows 10 and Windows 11.',
+    keywords: 'RB DiskCleaner support, DiskCleaner help, SHA-256 checksum, Windows SmartScreen, CompactOS, RBTECHS',
+    image: 'https://rbtechs.online/apps/rb-disk-cleaner/logo.png'
+  },
   '/support/rb-share': {
     path: '/support/rb-share',
     title: 'RBShare Support & Troubleshooting Center | RBTECHS',

@@ -84,7 +84,45 @@ export default function Support() {
           <div className="bg-white rounded-[2rem] p-8 md:p-10 shadow-sm border border-gray-100">
             <h2 className="text-2xl font-bold text-gray-900 mb-8">Frequently Asked Questions</h2>
             
-            {id === 'rb-share' ? (
+            {id === 'rb-disk-cleaner' ? (
+              <div className="space-y-8">
+                <div>
+                  <h3 className="text-lg font-bold text-gray-900 mb-2">Windows SmartScreen showed "Windows protected your PC". Is it safe?</h3>
+                  <p className="text-gray-600 leading-relaxed mb-3">
+                    Yes. New independent Windows utilities without a paid EV code-signing certificate can trigger Microsoft SmartScreen until download reputation builds up. Click <strong>More info</strong> &rarr; <strong>Run anyway</strong> to launch safely.
+                  </p>
+                  <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 text-xs font-mono text-gray-700 space-y-1.5 overflow-x-auto">
+                    <div className="font-sans font-bold text-gray-900 text-xs uppercase tracking-wider mb-1">Official v2.1.0 SHA-256 Checksums</div>
+                    <div><strong>Setup (2.90 MB):</strong> 5E8B72FA1440E876A65E8190CB74A4CDC7F3487B844B123F0E873BB982C5A674</div>
+                    <div><strong>Portable (12.87 MB):</strong> 9A683CC091A516E8274535BD1DC8FFD21EB9F1F0C4F1C1720144E4286966CF4F</div>
+                  </div>
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold text-gray-900 mb-2">How does the 7-Day Recovery Vault work?</h3>
+                  <p className="text-gray-600 leading-relaxed">
+                    Instead of permanently erasing reviewable items, RB DiskCleaner moves them into a local quarantine folder inside <code className="bg-gray-100 px-2 py-0.5 rounded text-sm text-blue-600">%LOCALAPPDATA%\DiskCleaner</code> for 7 days. Open the <strong>Recovery</strong> tab anytime to restore files back to their original location in 1 click.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold text-gray-900 mb-2">What does Windows CompactOS and NTFS Folder Shrinking do?</h3>
+                  <p className="text-gray-600 leading-relaxed">
+                    Both use Microsoft&apos;s built-in NTFS LZX transparent compression (<code className="bg-gray-100 px-2 py-0.5 rounded text-sm text-blue-600">compact.exe</code>). Your apps, games, and Windows system files keep working identically while using 20–40% less disk space (2–4 GB saved on C: with CompactOS). Both are 100% reversible inside Power Tools.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold text-gray-900 mb-2">Should I download the Setup Installer or the Portable EXE?</h3>
+                  <p className="text-gray-600 leading-relaxed">
+                    Choose <strong>Windows Setup (2.89 MB)</strong> for normal installation with Start Menu shortcuts and clean Add/Remove Programs uninstall. Choose <strong>Windows Portable (12.87 MB)</strong> to run directly from a USB stick or folder without installing anything.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold text-gray-900 mb-2">How do I share diagnostics when reporting a bug?</h3>
+                  <p className="text-gray-600 leading-relaxed">
+                    Inside RB DiskCleaner, open <strong>Guide &amp; Info &rarr; This PC</strong> and click <strong>Copy System Report</strong>, then paste it into an email to <a href={`mailto:${supportEmail}`} className="text-blue-600 font-semibold hover:underline">{supportEmail}</a>.
+                  </p>
+                </div>
+              </div>
+            ) : id === 'rb-share' ? (
               <div className="space-y-8">
                 <div>
                   <h3 className="text-lg font-bold text-gray-900 mb-2">Do I need an active internet connection to share files?</h3>

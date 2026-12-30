@@ -15,6 +15,7 @@ if (!fs.existsSync(distDir)) {
 
 // 1. Ensure permanent public asset directories exist for all apps (Logos & Images)
 const appsToSync = [
+  { id: 'rb-disk-cleaner', src: 'src/assets/rbdiskcleaner/logo.png', banner: 'src/assets/rbdiskcleaner/banner.png' },
   { id: 'rb-share', src: 'src/assets/rbshare/logo.png' },
   { id: 'rb-player', src: 'src/assets/rbplayer/logo.png', banner: 'src/assets/rbplayer/windows/network screen.png' },
   { id: 'rb-audio-extractor', src: 'src/assets/rbaudioextractor/logo.png', banner: 'src/assets/rbaudioextractor/banner.png' },
@@ -102,8 +103,8 @@ const routesSeo = [
     path: '/products',
     title: 'RBTECHS App Store | Download Free Software & Apps',
     h1: 'RBTECHS App Store',
-    description: 'Download flagship desktop and mobile applications by RBTECHS including RBShare, RB Player, and RB Audio Extractor. Free, fast, and secure.',
-    keywords: 'RBTECHS apps, download apps, RBShare, RB Player, RB Audio Extractor, Windows utilities, Android software, app store',
+    description: 'Download flagship desktop and mobile applications by RBTECHS including RB DiskCleaner, RBShare, RB Player, and RB Audio Extractor. Free, fast, and secure.',
+    keywords: 'RBTECHS apps, download apps, RB DiskCleaner, RBShare, RB Player, RB Audio Extractor, Windows utilities, Android software, app store',
     image: 'https://rbtechs.online/og-image.png',
     schema: {
       "@context": "https://schema.org",
@@ -119,13 +120,86 @@ const routesSeo = [
           "@type": "CollectionPage",
           "name": "RBTECHS App Store",
           "url": "https://rbtechs.online/products",
-          "description": "Download flagship desktop and mobile applications by RBTECHS including RBShare, RB Player, and RB Audio Extractor."
+          "description": "Download flagship desktop and mobile applications by RBTECHS including RB DiskCleaner, RBShare, RB Player, and RB Audio Extractor."
         }
       ]
     }
   },
 
   // --- PRODUCTS ---
+  {
+    path: '/products/rb-disk-cleaner',
+    title: 'Download RB DiskCleaner (Free) - Windows Cleaner | RBTECHS',
+    h1: 'RB DiskCleaner - Safe Windows Storage Cleaner & Analyzer',
+    description: 'Download RB DiskCleaner for Windows 10/11. 100% offline storage analyzer, exact & similar photo finder, NTFS folder shrinker, phone backup & 7-day undo vault.',
+    keywords: 'RB DiskCleaner, Windows disk cleaner, duplicate photo finder, similar photo finder, storage analyzer, treemap, NTFS compression, CompactOS, free disk space, RBTECHS',
+    image: 'https://rbtechs.online/apps/rb-disk-cleaner/banner.png',
+    schema: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://rbtechs.online/" },
+            { "@type": "ListItem", "position": 2, "name": "App Store", "item": "https://rbtechs.online/products" },
+            { "@type": "ListItem", "position": 3, "name": "RB DiskCleaner", "item": "https://rbtechs.online/products/rb-disk-cleaner" }
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "RB DiskCleaner",
+          "operatingSystem": "Windows 10 (64-bit), Windows 11 (64-bit)",
+          "applicationCategory": "UtilitiesApplication",
+          "applicationSubCategory": "Disk Cleaner, Storage Analyzer & Duplicate Photo Finder",
+          "softwareVersion": "2.1.0",
+          "fileSize": "2.90 MB",
+          "image": "https://rbtechs.online/apps/rb-disk-cleaner/logo.png",
+          "screenshot": [
+            "https://rbtechs.online/apps/rb-disk-cleaner/banner.png",
+            "https://rbtechs.online/apps/rb-disk-cleaner/logo.png"
+          ],
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock"
+          },
+          "author": { "@type": "Organization", "name": "RBTECHS TEAM", "url": "https://rbtechs.online/" },
+          "description": "100% offline Windows 10/11 storage analyzer, exact and similar photo finder, NTFS folder shrinker, phone media offloader, S.M.A.R.T. health monitor & safe cleaner with 7-day undo vault.",
+          "downloadUrl": "https://github.com/RB-TECHS/rb-apps-releases/releases/latest/download/DiskCleaner_2.1.0_x64-setup.exe"
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Will RB DiskCleaner delete my personal files, photos, or browser passwords?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Smart Scan only targets safe temporary caches, logs, and crash dumps. It never touches personal documents, photos, browser logins, passwords, or bookmarks, and review items go to a 7-Day Recovery Vault with 1-Click Undo."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does RB DiskCleaner work 100% offline?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Every scan, perceptual photo hash, S.M.A.R.T. check, and cleanup runs locally on your Windows PC with zero telemetry, zero ads, and zero cloud uploads."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What does Windows CompactOS do and is it reversible?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "CompactOS is an official Microsoft Windows 10/11 feature that transparently compresses core OS system files to save 2–4 GB on your C: drive. It is 100% reversible in one click inside Power Tools."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
   {
     path: '/products/rb-share',
     title: 'Download RBShare (Free) - Fast Wi-Fi File Share | RBTECHS',
@@ -415,6 +489,14 @@ const routesSeo = [
 
   // --- PRIVACY POLICIES ---
   {
+    path: '/privacy/rb-disk-cleaner',
+    title: 'RB DiskCleaner Privacy Policy & Offline Security | RBTECHS',
+    h1: 'RB DiskCleaner Privacy Policy',
+    description: 'Official Privacy Policy for RB DiskCleaner. 100% offline Windows storage analysis and cleaning with zero telemetry, zero ads, and zero cloud uploads.',
+    keywords: 'RB DiskCleaner privacy policy, offline disk cleaner privacy, RBTECHS privacy',
+    image: 'https://rbtechs.online/apps/rb-disk-cleaner/logo.png',
+  },
+  {
     path: '/privacy/rb-share',
     title: 'RBShare Privacy Policy & Data Security | RBTECHS',
     h1: 'RBShare Privacy Policy',
@@ -472,6 +554,14 @@ const routesSeo = [
   },
 
   // --- DEVELOPER SUPPORT ---
+  {
+    path: '/support/rb-disk-cleaner',
+    title: 'RB DiskCleaner Support, SHA-256 & Help Center | RBTECHS',
+    h1: 'RB DiskCleaner Customer Support',
+    description: 'Get developer help, SHA-256 verification checksums, SmartScreen guide, and troubleshooting for RB DiskCleaner on Windows 10 and Windows 11.',
+    keywords: 'RB DiskCleaner support, DiskCleaner help, SHA-256 checksum, Windows SmartScreen, CompactOS, RBTECHS',
+    image: 'https://rbtechs.online/apps/rb-disk-cleaner/logo.png',
+  },
   {
     path: '/support/rb-share',
     title: 'RBShare Support & Troubleshooting Center | RBTECHS',

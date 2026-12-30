@@ -16,6 +16,12 @@
 
   <!-- Product Pages -->
   <url>
+    <loc>https://rbtechs.online/products/rb-disk-cleaner</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://rbtechs.online/products/rb-share</loc>
     <lastmod>2026-08-27</lastmod>
     <changefreq>weekly</changefreq>
@@ -68,6 +74,12 @@
 
   <!-- Privacy Statements -->
   <url>
+    <loc>https://rbtechs.online/privacy/rb-disk-cleaner</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://rbtechs.online/privacy/rb-share</loc>
     <lastmod>2026-08-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -111,6 +123,12 @@
   </url>
 
   <!-- Support & Help Centers -->
+  <url>
+    <loc>https://rbtechs.online/support/rb-disk-cleaner</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
   <url>
     <loc>https://rbtechs.online/support/rb-share</loc>
     <lastmod>2026-08-27</lastmod>

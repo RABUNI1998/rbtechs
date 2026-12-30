@@ -1,3 +1,6 @@
+import rbDiskCleanerLogo from '../assets/rbdiskcleaner/logo.png';
+import rbDiskCleanerBanner from '../assets/rbdiskcleaner/banner.png';
+
 import rbShareLogo from '../assets/rbshare/logo.png';
 
 import rbPlayerLogo from '../assets/rbplayer/logo.png';
@@ -65,6 +68,82 @@ export interface Product {
 }
 
 export const productsData: Product[] = [
+  {
+    id: 'rb-disk-cleaner',
+    name: 'RB DiskCleaner',
+    category: 'System Utilities',
+    description: '100% offline Windows 10/11 storage analyzer, exact & similar photo finder, NTFS folder shrinker, phone media offloader & safe cleaner.',
+    longDescription: 'RB DiskCleaner (v2.1.0) is a fast, lightweight, 100% offline Windows 10 & Windows 11 storage analyzer, photo deduplicator, and safe system cleaner engineered natively in Rust + Tauri v2.\n\nUnlike bloated cleaners that run background services or collect telemetry, RB DiskCleaner launches instantly in a 2.90 MB installer (or 12.87 MB zero-install portable EXE) with zero ads, zero accounts, and zero background daemons.\n\nReclaim gigabytes safely using Smart Cache Scan with a 7-Day Recovery Vault (1-Click Undo), Visual Disk Map + "What Grew?" drive snapshots, Exact SHA-256 & Offline Similar/Burst-Shot Photo Finder with live thumbnails, transparent NTFS LZX folder shrinking & Windows CompactOS, Smart Downloads Organizer, S.M.A.R.T. drive health monitoring, Privacy Trace Sweeper, Secure 3-Pass File Shredder, and Zero-Setup Android/iPhone media backup.\n\nNever touches personal documents, photos, browser logins, passwords, bookmarks, or source code.',
+    platforms: ['Windows Setup (GitHub)', 'Windows Portable'],
+    downloadUrls: {
+      'Windows Setup (GitHub)': 'https://github.com/RB-TECHS/rb-apps-releases/releases/latest',
+      'Windows Portable': 'https://github.com/RB-TECHS/rb-apps-releases/releases/latest',
+    },
+    rating: 5.0,
+    downloads: 'New',
+    featured: true,
+    iconUrl: rbDiskCleanerLogo,
+    bannerUrl: rbDiskCleanerBanner,
+    screenshots: [
+      rbDiskCleanerBanner,
+    ],
+    features: [
+      'Smart Scan & 7-Day Recovery Vault: Safely clears Windows temp, browser caches, dev caches, and leftovers with a Folder-Style Category Grid and 1-Click Undo.',
+      'Exact & Similar Photo Finder: SHA-256 exact deduplication plus offline perceptual (dHash) Similar & Burst-Shot Photo detection with live image thumbnails and Keep Highest Quality.',
+      'Visual Disk Map & "What Grew?" Diff: Interactive treemap with Explorer breadcrumbs, protected Windows folder locks, in-app file previewer, and folder-growth snapshots.',
+      'Shrink Without Deleting (NTFS LZX & CompactOS): Transparently compress heavy game/project folders or Windows OS files (saving 2–4 GB on C:) with 100% reversibility.',
+      'Smart Downloads Organizer: Dry-run preview sorts cluttered Downloads into clean folders by file type with built-in 1-Click Undo.',
+      'S.M.A.R.T. Drive Health & Privacy Tools: Real-time SSD/HDD health, temperature & wear tracking, Windows Privacy Trace Sweeper, and Secure 3-Pass File Shredder.',
+      'Zero-Setup Phone & USB Offloader: Visual media grid for Android (MTP) and iPhone (PTP) backups plus USB/SD drive inspection — 100% offline with zero telemetry.'
+    ],
+    privacyPolicyUrl: '/privacy/rb-disk-cleaner',
+    supportUrl: '/support/rb-disk-cleaner',
+    size: '2.90 MB (Setup) / 12.87 MB (Portable)',
+    developer: 'RBTECHS TEAM',
+    ageRating: '4+',
+    version: '2.1.0',
+    releaseDate: '2026-12-30',
+    languages: ['English'],
+    systemRequirements: {
+      'Windows': { os: 'Windows 10 (v1809+) / Windows 11 (64-bit)', ram: '2 GB minimum (4 GB recommended)', storage: '15 MB', architecture: 'x64 (Built-in Edge WebView2)' }
+    },
+    changelog: [
+      {
+        version: '2.1.0',
+        date: '2026-12-30',
+        changes: [
+          'Offline Similar & Burst-Shot Photo Finder with live thumbnails and Keep Highest Quality',
+          '"What Grew?" storage growth snapshots & proportional folder diff inside Disk Map',
+          'Power Tools: Transparent NTFS LZX Folder Shrinker, official Windows CompactOS toggle, Smart Downloads Organizer (with 1-Click Undo), Privacy Trace Sweeper, and Secure 3-Pass File Shredder',
+          'Physical SSD/HDD S.M.A.R.T. Health & Temperature monitor in Home and This PC diagnostics',
+          'In-App File & Image Previewer across Smart Scan, Disk Map, and Duplicate Finder',
+          'Zero-Setup Android/iPhone Visual Media Grid and full-page Guide & Hardware Info screen'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: 'Will RB DiskCleaner delete my personal files, photos, or browser passwords?',
+        answer: 'No. Smart Scan only targets safe temporary caches, logs, and crash dumps. It never touches your Documents, Desktop, Pictures, browser passwords, saved logins, bookmarks, or source code. Review items are moved to a 7-Day Recovery Vault so you can restore anything in 1 click.'
+      },
+      {
+        question: 'Does RB DiskCleaner work offline or send data to the cloud?',
+        answer: 'RB DiskCleaner is 100% offline. Every scan, perceptual photo hash, S.M.A.R.T. check, and cleanup runs locally on your PC with zero telemetry, zero ads, and zero cloud uploads.'
+      },
+      {
+        question: 'What is the difference between the Windows Setup Installer and Portable EXE?',
+        answer: 'The 2.90 MB Windows Setup Installer adds Start Menu & Desktop shortcuts plus clean Add/Remove Programs uninstallation. The 12.87 MB Portable EXE runs straight from any folder or USB drive with zero installation.'
+      },
+      {
+        question: 'Why does Windows SmartScreen show a blue popup on first launch?',
+        answer: 'New independent releases without a paid EV code-signing certificate can trigger Windows SmartScreen until enough users download them. Click "More info" -> "Run anyway", and you can verify our published SHA-256 checksums on the Support page.'
+      },
+      {
+        question: 'What does Windows CompactOS do and is it safe?',
+        answer: 'CompactOS is an official Microsoft Windows 10/11 feature that transparently compresses core OS system files using NTFS LZX compression, typically saving 2–4 GB on your C: drive. Windows reads files automatically with zero visible difference, and you can decompress back to standard anytime in 1 click.'
+      }
+    ]
+  },
   {
     id: 'rb-share',
     name: 'RBShare',

@@ -8,7 +8,9 @@ import { ArrowLeft, ShieldCheck, Globe } from 'lucide-react';
 export default function PrivacyPolicy() {
   const { id } = useParams<{ id: string }>();
   const product = getProductById(id || '');
-  const [language, setLanguage] = useState<'en' | 'cn'>('cn'); // Default to CN for Huawei AppGallery compliance
+  const supportsCnToggle = id === 'rb-player' || id === 'rb-audio-extractor' || id === 'rb-share';
+  const [language, setLanguage] = useState<'en' | 'cn'>('cn'); // Default to CN for Huawei AppGallery apps
+  const effectiveLanguage = supportsCnToggle ? language : 'en';
 
   const isSecurityPolicy = id === 'security-policy' || id === 'security';
   const isGeneralPrivacy = id === 'privacy-policy' || id === 'general';
@@ -88,16 +90,20 @@ export default function PrivacyPolicy() {
             </div>
             <div>
               <h1 className="text-3xl md:text-4xl font-extrabold text-white">
-                {language === 'cn' ? '隐私政策 (Privacy Policy)' : 'Privacy Policy'}
+                {effectiveLanguage === 'cn' ? '隐私政策 (Privacy Policy)' : 'Privacy Policy'}
               </h1>
               <p className="text-sm font-medium text-white/70 mt-1">
-                {language === 'cn'
+                {effectiveLanguage === 'cn'
                   ? `应用名称: ${appName} | 开发者: ${developerName}`
                   : `App Name: ${appName} | Developer: ${developerName}`}
               </p>
             </div>
           </div>
-          <p className="text-sm text-gray-400">Effective Date / 生效日期: August 2026</p>
+          <p className="text-sm text-gray-400">
+            {id === 'rb-disk-cleaner'
+              ? 'Effective Date: December 30, 2026'
+              : 'Effective Date / 生效日期: August 2026'}
+          </p>
         </div>
       </div>
 
@@ -105,7 +111,53 @@ export default function PrivacyPolicy() {
       <div className="max-w-4xl mx-auto px-4 py-12">
         <div className="bg-white rounded-[2rem] p-8 md:p-12 shadow-sm border border-gray-100 prose prose-lg max-w-none text-gray-700">
           
-          {id === 'rb-share' ? (
+          {id === 'rb-disk-cleaner' ? (
+            <>
+              <div className="bg-blue-50/70 rounded-2xl p-6 md:p-8 my-6 border border-blue-100">
+                <h2 className="text-xl font-bold text-blue-900 mt-0 mb-3 flex items-center gap-2">
+                  <ShieldCheck className="text-blue-600" size={24} />
+                  PRIVACY POLICY FOR RB DISKCLEANER
+                </h2>
+                <p className="text-gray-800 text-sm leading-relaxed mb-0">
+                  RBTECHS ("we", "our", or "us") built <strong>{appName}</strong> as a 100% offline Windows storage utility. Your files, scan results, photo hashes, and drive diagnostics never leave your computer.
+                </p>
+              </div>
+
+              <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">1. ZERO TELEMETRY &amp; ZERO CLOUD UPLOADS</h2>
+              <p className="text-sm text-gray-700">
+                <strong>{appName}</strong> runs completely offline on Windows 10 and Windows 11. We do not collect, transmit, store, or sell personal information, file listings, folder names, hardware serial numbers, crash telemetry, or usage analytics. There are zero advertising SDKs, zero tracking pixels, and zero background updater services.
+              </p>
+
+              <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">2. LOCAL-ONLY DATA STORAGE</h2>
+              <p className="text-sm text-gray-700">
+                All operational files created by <strong>{appName}</strong> stay exclusively inside your local Windows user profile under <code className="bg-gray-100 px-1.5 py-0.5 rounded text-blue-700">%LOCALAPPDATA%\DiskCleaner\</code>:
+              </p>
+              <ul className="text-sm text-gray-700 space-y-1.5">
+                <li><strong>7-Day Recovery Vault:</strong> Review items moved during cleanup so you can restore them in 1 click.</li>
+                <li><strong>Storage Growth Snapshots:</strong> Local folder-size totals used by the "What Grew?" diff view.</li>
+                <li><strong>Downloads Organizer Undo Log:</strong> Local move history so you can undo any folder sort in 1 click.</li>
+                <li><strong>Preferences &amp; Exclusions:</strong> Your theme, custom exclusion paths, and retention settings.</li>
+              </ul>
+
+              <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">3. WHAT RB DISKCLEANER NEVER TOUCHES</h2>
+              <p className="text-sm text-gray-700">
+                Smart Scan never modifies or deletes your personal Documents, Pictures, Videos, Desktop files, source code repositories, browser saved passwords, logins, autofill entries, or bookmarks. Privacy Trace Sweeper and Secure 3-Pass Shredder only run when explicitly selected and confirmed by you.
+              </p>
+
+              <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">4. VOLUNTARY FEEDBACK &amp; EXTERNAL LINKS</h2>
+              <p className="text-sm text-gray-700">
+                The app only opens an external link or your default email client when you explicitly click "Send Feedback" or visit <a href="https://rbtechs.online" className="text-blue-600 font-semibold hover:underline">rbtechs.online</a>. Diagnostic reports copied from <em>Guide &amp; Info → This PC</em> contain only OS/hardware specs and are never sent automatically.
+              </p>
+
+              <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">5. CONTACT US &amp; SUPPORT</h2>
+              <ul className="text-sm text-gray-700 space-y-1">
+                <li><strong>Application Name</strong>: {appName} (v2.1.0)</li>
+                <li><strong>Developer</strong>: {developerName}</li>
+                <li><strong>Support Email</strong>: <a href="mailto:support@rbtechs.online" className="text-blue-600 font-semibold hover:underline">support@rbtechs.online</a></li>
+                <li><strong>Support Portal</strong>: <Link to="/support/rb-disk-cleaner" className="text-blue-600 font-semibold hover:underline">Official Developer Support &amp; SHA-256 Verification</Link></li>
+              </ul>
+            </>
+          ) : id === 'rb-share' ? (
             language === 'cn' ? (
               /* --- RB SHARE CHINESE VERSION --- */
               <>
