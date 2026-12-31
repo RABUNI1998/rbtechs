@@ -179,14 +179,14 @@ export default function PrivacyPolicy() {
                   <strong>{appName}</strong> 的全部文件传输、剪贴板同步及设备发现仅在您的私有局域网（Wi-Fi 或手机热点）内直接在两台设备之间点对点进行。您的文件与剪贴板内容绝不经过任何外部中继服务器或第三方云端存储。
                 </p>
 
-                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">2. 军工级 AES-256 链路加密 (MILITARY AES-256 ENCRYPTION)</h2>
+                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">2. 仅访问您选择的文件与文件夹 (ONLY FILES YOU CHOOSE)</h2>
                 <p className="text-sm text-gray-700">
-                  数据流采用 AES-256 CBC 模式加密与动态 SHA-256 密钥派生，有效防止局域网内的数据嗅探与拦截。
+                  {appName} 仅读取您主动选择发送的文件，并仅将接收到的文件保存到您指定的下载文件夹（Windows 默认为 Downloads\RBShare）。您的偏好设置仅保存在本机。
                 </p>
 
-                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">3. 零遥测与零追踪 (ZERO TELEMETRY & NO ADS)</h2>
+                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">3. 无广告与无隐蔽追踪 (NO ADS & NO HIDDEN TRACKING)</h2>
                 <p className="text-sm text-gray-700">
-                  应用内不集成任何第三方广告 SDK、遥测 SDK、数据抓取工具或分析跟踪器。
+                  应用内不集成任何广告网络或行为追踪工具。仅当您主动打开 RB 应用商店、发表公开评分评论或检查版本更新时，才会使用可选的网络连接。
                 </p>
 
                 <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">4. 联系与支持 (CONTACT & SUPPORT)</h2>
@@ -218,14 +218,14 @@ export default function PrivacyPolicy() {
                   All file transfers, clipboard synchronization, and device discoveries occur strictly over your local Wi-Fi or mobile hotspot. No file content or clipboard data is ever sent to or stored on external cloud servers.
                 </p>
 
-                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">2. MILITARY AES-256 WIRE ENCRYPTION</h2>
+                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">2. ONLY THE FILES YOU PICK</h2>
                 <p className="text-sm text-gray-700">
-                  All data streams are protected using industry-standard AES-256 encryption in CBC mode with dynamic SHA-256 key derivation, preventing packet sniffing across open Wi-Fi networks.
+                  {appName} only reads files you choose to send and only saves incoming files to your chosen Save Folder (default: Downloads\RBShare on Windows). App settings stay stored locally on your device.
                 </p>
 
-                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">3. ZERO TRACKING & ZERO TELEMETRY</h2>
+                <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">3. NO ADS & NO HIDDEN TRACKING</h2>
                 <p className="text-sm text-gray-700">
-                  We do not collect personal identifiers, telemetry, or user analytics. There are zero tracking SDKs and zero third-party ads.
+                  {appName} has no ads and no tracking SDKs. Optional internet access is only used when you open the built-in RB Apps Store, submit a public app review, or check for software updates.
                 </p>
 
                 <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">4. CONTACT US & SUPPORT</h2>

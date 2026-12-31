@@ -75,9 +75,9 @@ const HERO_SLIDES: HeroSlide[] = [
     id: 'rb-share',
     label: 'RBShare',
     name: 'RBShare',
-    meta: 'Windows & Android · v1.0.0 · 100+ MB/s',
+    meta: 'Windows & Android · v1.0.0 · Offline Wi-Fi',
     tagline:
-      'Local Wi-Fi P2P file transfer with AES-256 encryption, WebShare portal & live clipboard sync.',
+      'Fast offline Wi-Fi file sharing with iPhone Web Share, built-in media players, Clean Space & 2-way text sync.',
     image: rbShareBanner,
     icon: rbShareLogo,
   },
@@ -448,11 +448,11 @@ const RECENT_RELEASES = [
     note: 'Hardware-accelerated 4K playback, 10-band equalizer, native audio extraction, and floating mini-player.',
   },
   {
-    date: 'Aug 2026',
+    date: 'Dec 2026',
     appId: 'rb-share',
     appName: 'RBShare',
     version: 'v1.0.0',
-    note: 'Initial Windows & Android release with 4-worker LAN acceleration, AES-256 encryption, and WebShare portal.',
+    note: 'Official Windows & Android release with offline Wi-Fi folder sharing, iPhone Web Share, built-in media players, Clean Space, and OLED dark mode.',
   },
   {
     date: 'Aug 2026',
