@@ -1,0 +1,45 @@
+{
+  "updated_at": "2026-12-31",
+  "rbshare_android": {
+    "latest_version": "1.0.0",
+    "build": 1,
+    "mandatory": false,
+    "release_notes": "Official RBSHARE release with offline Wi-Fi sharing, built-in music & video players, side-by-side duplicate cleaner, and live notifications.",
+    "download_url": "https://github.com/RB-TECHS/rb-apps-releases/releases/latest/download/RBShare_android.apk"
+  },
+  "rbshare_windows": {
+    "latest_version": "1.0.0",
+    "build": 1,
+    "mandatory": false,
+    "release_notes": "RBSHARE for Windows — fast local Wi-Fi file sharing with Android devices.",
+    "download_url": "https://github.com/RB-TECHS/rb-apps-releases/releases/latest/download/RBShare_Setup_1.0.0.exe"
+  },
+  "rb_diskcleaner_windows": {
+    "latest_version": "2.1.0",
+    "build": 210,
+    "mandatory": false,
+    "release_notes": "100% offline storage analyzer, exact & similar photo finder, NTFS folder shrinker, and phone media offloader.",
+    "download_url": "https://github.com/RB-TECHS/rb-apps-releases/releases/latest/download/DiskCleaner-2.1.0-Portable.exe"
+  },
+  "rbplayer_android": {
+    "latest_version": "1.2.1",
+    "build": 12,
+    "mandatory": false,
+    "release_notes": "Universal video & audio playback with instant media indexing and playlist sync.",
+    "download_url": "https://github.com/RB-TECHS/rb-apps-releases/releases/latest/download/RBPLAYER_android.apk"
+  },
+  "rbplayer_windows": {
+    "latest_version": "1.2.1",
+    "build": 12,
+    "mandatory": false,
+    "release_notes": "RBPlayer for Windows with bundled streaming engine and equalizer.",
+    "download_url": "https://github.com/RB-TECHS/rb-apps-releases/releases/latest/download/RBPlayer_Setup_1.2.1.exe"
+  },
+  "rb_audioextractor_windows": {
+    "latest_version": "1.2.0",
+    "build": 12,
+    "mandatory": false,
+    "release_notes": "Fast offline audio extraction, trimming, tag editing, and built-in preview player.",
+    "download_url": "https://github.com/RB-TECHS/rb-apps-releases/releases/latest/download/RB_AudioExtractor_Installer_1.2.0.exe"
+  }
+}
