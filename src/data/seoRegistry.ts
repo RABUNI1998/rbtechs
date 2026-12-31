@@ -50,10 +50,10 @@ export const SEO_REGISTRY: Record<string, PageSeoMetadata> = {
   },
   '/products/rb-audio-extractor': {
     path: '/products/rb-audio-extractor',
-    title: 'Download RB Audio Extractor (Free) - Audio Studio | RBTECHS',
-    h1: 'RB Audio Extractor - Lossless Audio Studio',
-    description: 'Download RB Audio Extractor for Windows. High-performance native C++ audio extraction, 320k MP3/FLAC converter, waveform trimmer, and ID3 tag editor.',
-    keywords: 'RB Audio Extractor, extract audio from video, MP3 converter, FLAC extractor, lossless audio converter, audio trimmer, RBTECHS',
+    title: 'Download RB Audio Extractor (Free) - Windows & Android | RBTECHS',
+    h1: 'RB Audio Extractor - Lossless Audio Studio for Windows & Android',
+    description: 'Download RB Audio Extractor for Windows & Android. 100% free offline MP3/FLAC/WAV converter, lossless MP4 trimmer, Audio Merger, Slowed + Reverb, and cover art editor.',
+    keywords: 'RB Audio Extractor, extract audio from video Android, MP3 converter, FLAC extractor, video trimmer, audio merger, slowed reverb, RBTECHS',
     image: 'https://rbtechs.online/apps/rb-audio-extractor/logo.png'
   },
   '/products/rb-calculator': {
@@ -198,8 +198,8 @@ export const SEO_REGISTRY: Record<string, PageSeoMetadata> = {
     path: '/support/rb-audio-extractor',
     title: 'RB Audio Extractor Support & Help Center | RBTECHS',
     h1: 'RB Audio Extractor Customer Support',
-    description: 'Get developer help and technical assistance for RB Audio Extractor native DSP audio conversion on Windows desktop.',
-    keywords: 'RB Audio Extractor support, audio converter help, RBTECHS',
+    description: 'Get developer help, SHA-256 verification checksums, and technical assistance for RB Audio Extractor on Windows and Android.',
+    keywords: 'RB Audio Extractor support, audio converter help, Android APK SHA-256, RBTECHS',
     image: 'https://rbtechs.online/apps/rb-audio-extractor/logo.png'
   },
   '/support/rb-calculator': {

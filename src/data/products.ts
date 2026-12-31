@@ -190,19 +190,19 @@ export const productsData: Product[] = [
     ],
     privacyPolicyUrl: '/privacy/rb-share',
     supportUrl: '/support/rb-share',
-    size: '12.25 MB (Windows) / 34.29 MB (Android)',
+    size: '12.11 MB (Windows) / 33.77 MB (Android)',
     checksums: [
       {
         label: 'Windows Setup Installer',
         filename: 'RBShare_Setup_1.0.0.exe',
-        sha256: 'FCB5C280F6A7516BF8D6494849A226E9EA23DFC0FFE08A5FEBE3558F280823F4',
-        size: '12.25 MB',
+        sha256: 'D7EA90ADCCC040282316CBAD3EFC6A9571ADF0574D1B2CFC5233F484FDAC701E',
+        size: '12.11 MB',
       },
       {
         label: 'Android APK (64-bit)',
         filename: 'RBShare_android.apk',
-        sha256: '87832D41E127FDDD9EC32EA1B720F5BF3F61930957C7D7A88C36ECF89B37C50C',
-        size: '34.29 MB',
+        sha256: 'E297BBD463D9FA754A73EC072AF58CDC97CF23A3CBF0022E499A8801A8B166B7',
+        size: '33.77 MB',
       },
     ],
     developer: 'RBTECHS TEAM',
@@ -219,7 +219,7 @@ export const productsData: Product[] = [
         version: '1.0.0',
         date: '2026-12-31',
         changes: [
-          'Official v1.0.0 Release for Windows (12.25 MB) & Android (34.29 MB split APK)',
+          'Official v1.0.0 Release for Windows (12.11 MB) & Android (33.77 MB split APK)',
           'New official 3-wave RBSHARE icon & Deep Pure Black OLED dark theme on Windows and Android',
           'Built-in Music & Video Players, Phone Clone, and side-by-side Clean Space Duplicate & Large Files manager on Android',
           'Connect iPhone Web Share portal, QR pairing, Rescan Radar, and live transfer progress & completion notifications',
@@ -246,11 +246,12 @@ export const productsData: Product[] = [
     id: 'rb-audio-extractor',
     name: 'RB Audio Extractor',
     category: 'Audio & Music Studio',
-    description: 'Ultra-fast native C++ audio extractor, high-bitrate MP3/FLAC converter, DSP studio & ID3 tag editor.',
-    longDescription: 'RB Audio Extractor is a professional, high-performance desktop studio app for Windows designed to extract crystal-clear audio from any video or audio file with lightning speed.\n\nBuilt with Flutter and native embedded FFmpeg, it offers instant zero-second batch processing, high-bitrate MP3 (320 kbps), bit-for-bit FLAC lossless, uncompressed WAV PCM, AI Vocal & Instrumental stem separation, live audition audio trimming, DSP volume normalization, 2s smooth fade transitions, equalizer presets, and ID3 metadata + album cover tagging.\n\nFeatures custom app color skins (Emerald, Sunset Orange, Crimson Red, Electric Purple, Sapphire Blue) and Pitch Black OLED dark mode.',
-    platforms: ['Windows (GitHub)'],
+    description: '100% free offline video-to-audio converter, lossless MP4 trimmer, Audio Merger, Slowed + Reverb & cover art editor for Windows & Android.',
+    longDescription: 'RB Audio Extractor is a fast, 100% free, offline video-to-audio converter and audio studio available for both Windows and Android.\n\nExtract crystal-clear audio from any video or WhatsApp voice note into MP3 (320 / 256 / 192 / 128 kbps), M4A Fast Copy, FLAC Lossless, WAV PCM, AAC, or OGG—or trim and save lossless MP4 video clips directly to your Gallery.\n\nIncludes a live timeline trimmer with a 1-tap 30s Ringtone preset, auto-embedded video frame cover art, Song Info & ID3 tag editor, Batch Queue with live Cancel, multi-track Audio Merger, Equalizer presets, Volume Boost, Fade In/Out, Vocal Focus, Karaoke mode, Slowed + Reverb, in-app Audio & Video players, Android "Share to RB AudioExtractor", and true background extraction with live progress notifications.',
+    platforms: ['Windows (GitHub)', 'Android (GitHub)'],
     downloadUrls: {
       'Windows (GitHub)': 'https://github.com/RB-TECHS/rb-apps-releases/releases/latest',
+      'Android (GitHub)': 'https://github.com/RB-TECHS/rb-apps-releases/releases/latest',
     },
     rating: 5.0,
     downloads: '10k+',
@@ -266,28 +267,48 @@ export const productsData: Product[] = [
       rbAudioExtractorWhiteTheme,
     ],
     features: [
-      'Native C++ Engine: 0.2s Direct Copy M4A Instant & 320 kbps High-Bitrate MP3/FLAC/WAV extraction.',
-      'AI Stem Focus Modes: AI Vocal Focus and Karaoke Mode phase-cancel filters.',
-      'Live Audition Trimmer: Visual wave audition trimmer to cut audio with millisecond accuracy.',
-      'Pro DSP Studio: Automatic Volume Normalization (loudnorm), 2s Fade In/Out transitions & Bass/Vocal EQ presets.',
-      'ID3 Tag & Cover Editor: Edit track titles, artist, album, genre, year, and embed custom high-res album artwork.',
-      'In-App Background Player: Listen to extracted files in-app without interrupting background playback.',
-      'Custom Accent Color Skins: Switch between Studio Emerald, Sunset Orange, Crimson Red, Electric Purple, and Sapphire Blue.',
+      'Fast Offline Conversion (Windows & Android): Extract MP3 (320/256/192/128 kbps), M4A Fast Copy, FLAC Lossless, WAV, AAC, or OGG—plus convert WhatsApp voice notes (.opus/.ogg).',
+      'Live Trim Timeline & Lossless Video Trimmer: Preview video or audio inline, drag handles to cut (with 1-tap 30s Ringtone preset), and save either audio or a lossless trimmed MP4 clip.',
+      'Auto-Embedded Cover Art & Song Info Editor: Automatically captures a crisp video frame as album cover art inside MP3/M4A/FLAC files, or pick custom cover art and edit tags.',
+      'Audio Merger & Batch Queue: Extract multiple videos at once with live progress and Cancel, or merge 2+ tracks from your Library into one seamless 320 kbps MP3.',
+      'Sound Effects & Vibe Studio: Equalizer presets, Volume Boost (up to 200%), Balance Volume, 2s Fade In/Out, Vocal Focus, Karaoke mode, and Slowed + Reverb.',
+      'In-App Audio & Video Players + Background Service: Play saved audio & videos inside the app, set any clip as your phone ringtone, share directly from Gallery/WhatsApp, and keep converting in the background.',
+      'Custom Accent Colors & Pure Black OLED Mode: 100% free with zero ads, zero daily limits, and zero tracking.',
     ],
     privacyPolicyUrl: '/privacy/rb-audio-extractor',
     supportUrl: '/support/rb-audio-extractor',
-    size: '22.59 MB',
+    size: '22.6 MB (Windows) / 48.52 MB (Android)',
+    checksums: [
+      {
+        label: 'Android APK (64-bit)',
+        filename: 'RBAudioExtractor_android.apk',
+        sha256: '33A895ABA515AC358B65C31BAFDAEF2C0B49121C437B1F962C90FD3E5DF398A4',
+        size: '48.52 MB',
+      },
+    ],
     developer: 'RBTECHS TEAM',
     ageRating: '4+',
-    version: '1.2.0',
-    releaseDate: '2026-08-04',
+    version: '1.2.0 (Win) / 1.0.0 (Android)',
+    releaseDate: '2026-12-31',
     languages: ['English'],
     systemRequirements: {
-      'Windows': { os: 'Windows 10 / 11 (64-bit)', ram: '2 GB minimum', storage: '150 MB', architecture: 'x64' }
+      'Windows': { os: 'Windows 10 / 11 (64-bit)', ram: '2 GB minimum', storage: '150 MB', architecture: 'x64' },
+      'Android': { os: 'Android 8.0 or higher', ram: '2 GB minimum', storage: '100 MB', architecture: 'arm64-v8a / armeabi-v7a' }
     },
     changelog: [
       {
-        version: '1.2.0',
+        version: '1.0.0 (Android)',
+        date: '2026-12-31',
+        changes: [
+          'Official Android v1.0.0 Release (48.52 MB split APK) — 100% free with zero ads or daily caps',
+          'Inline CapCut-style video & audio preview timeline with 1-tap 30s Ringtone preset & lossless MP4 video saver',
+          'Auto-embedded video frame cover art inside MP3/M4A/FLAC + Song Info & Cover editor',
+          'Batch extraction queue with live Cancel, multi-track Audio Merger, Slowed + Reverb, EQ, and WhatsApp voice note converter',
+          'Built-in Audio & Video players, organized Library (List/Grid, Sort, Multi-Share), Android Share-to-App, and Background Extraction Service'
+        ]
+      },
+      {
+        version: '1.2.0 (Windows)',
         date: '2026-08-04',
         changes: [
           'Release Version 1.2.0 for Windows Desktop',
@@ -300,16 +321,16 @@ export const productsData: Product[] = [
     ],
     faqs: [
       {
-        question: 'Does RB Audio Extractor require installing FFmpeg separately?',
-        answer: 'No! The app bundles native C++ FFmpeg dynamic libraries internally. It runs 100% standalone and offline without requiring external software.'
+        question: 'Does RB Audio Extractor require internet or installing FFmpeg separately?',
+        answer: 'No! Both the Windows and Android versions bundle FFmpeg internally and run 100% offline with zero internet required.'
       },
       {
-        question: 'What audio formats can I extract to?',
-        answer: 'You can extract to M4A Instant (0.2s direct copy), MP3 320 kbps, MP3 256 kbps, MP3 192 kbps, FLAC Lossless, WAV Studio PCM, AAC, OGG, AI Vocal Focus, and AI Instrumental Karaoke Mode.'
+        question: 'What formats and features are supported on Android?',
+        answer: 'You can convert videos and WhatsApp voice notes to MP3 (320/256/192/128 kbps), M4A Fast Copy, FLAC, WAV, AAC, or OGG, save lossless trimmed MP4 videos, merge multiple audio tracks, apply Slowed + Reverb or EQ, embed cover art, and set any track as your ringtone.'
       },
       {
         question: 'Is RB Audio Extractor free to use?',
-        answer: 'Yes! RB Audio Extractor is 100% free with unlimited extractions, high-res FLAC/320k formats, DSP FX, and ID3 artwork tagging.'
+        answer: 'Yes! RB Audio Extractor is 100% free on both Windows and Android with unlimited extractions, zero ads, and zero paywalls.'
       }
     ]
   },
