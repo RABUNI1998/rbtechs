@@ -33,8 +33,6 @@ import rbAudioExtractorMainUi from '../assets/rbaudioextractor/main_ui.png';
 import rbAudioExtractorProFx from '../assets/rbaudioextractor/pro_fx.png';
 import rbAudioExtractorTrim from '../assets/rbaudioextractor/trim.png';
 import rbAudioExtractorTagEdit from '../assets/rbaudioextractor/tag_edit.png';
-import rbAudioExtractorInAppPlay from '../assets/rbaudioextractor/in_app_play.png';
-import rbAudioExtractorWhiteTheme from '../assets/rbaudioextractor/white_theme.png';
 import rbPdfReaderLogo from '../assets/rbpdfreader/logo.png';
 import rbPdfReaderScreenshot from '../assets/rbpdfreader/screenshot.png';
 
@@ -74,12 +72,13 @@ export const productsData: Product[] = [
     id: 'rb-disk-cleaner',
     name: 'RB DiskCleaner',
     category: 'System Utilities',
-    description: '100% offline Windows 10/11 storage analyzer, exact & similar photo finder, NTFS folder shrinker, phone media offloader & safe cleaner.',
-    longDescription: 'RB DiskCleaner (v2.1.0) is a fast, lightweight, 100% offline Windows 10 & Windows 11 storage analyzer, photo deduplicator, and safe system cleaner engineered natively in Rust + Tauri v2.\n\nUnlike bloated cleaners that run background services or collect telemetry, RB DiskCleaner launches instantly in a 2.90 MB installer (or 12.87 MB zero-install portable EXE) with zero ads, zero accounts, and zero background daemons.\n\nReclaim gigabytes safely using Smart Cache Scan with a 7-Day Recovery Vault (1-Click Undo), Visual Disk Map + "What Grew?" drive snapshots, Exact SHA-256 & Offline Similar/Burst-Shot Photo Finder with live thumbnails, transparent NTFS LZX folder shrinking & Windows CompactOS, Smart Downloads Organizer, S.M.A.R.T. drive health monitoring, Privacy Trace Sweeper, Secure 3-Pass File Shredder, and Zero-Setup Android/iPhone media backup.\n\nNever touches personal documents, photos, browser logins, passwords, bookmarks, or source code.',
-    platforms: ['Windows Setup (GitHub)', 'Windows Portable'],
+    description: '100% offline Windows & Android storage cleaner, WhatsApp & burst photo finder, hardware Video/Photo Shrinker, visual disk map & 7-Day Undo Vault.',
+    longDescription: 'RB DiskCleaner is a fast, lightweight, 100% offline storage analyzer, photo deduplicator, media shrinker, and safe cleaner for both Windows 10/11 (v2.1.0, native Rust + Tauri v2) and Android (v1.0.0).\n\nUnlike bloated cleaners filled with ads, fake RAM boosters, or cloud tracking, RB DiskCleaner works 100% offline with zero ads, zero accounts, and zero telemetry.\n\nOn Android, clean WhatsApp & Telegram media clutter, burst/similar photos (offline perceptual dHash), screenshots, large files, and safe junk with a 7-Day Recovery Vault, Visual Disk Map + "What Grew?" diff, Heavy & Unused Apps inspector, Smart Downloads Organizer, and hardware-accelerated H.264 Video & Batch/Manual Photo Shrinker.\n\nOn Windows, reclaim gigabytes safely using Smart Cache Scan with 7-Day Recovery Vault, Visual Disk Map, Exact & Similar Photo Finder, transparent NTFS LZX folder shrinking & Windows CompactOS, S.M.A.R.T. drive health monitoring, Privacy Trace Sweeper, Secure 3-Pass File Shredder, and Zero-Setup Android/iPhone media backup.',
+    platforms: ['Windows Setup (GitHub)', 'Windows Portable', 'Android (GitHub)'],
     downloadUrls: {
       'Windows Setup (GitHub)': 'https://github.com/RB-TECHS/rb-apps-releases/releases/latest',
       'Windows Portable': 'https://github.com/RB-TECHS/rb-apps-releases/releases/latest',
+      'Android (GitHub)': 'https://github.com/RB-TECHS/rb-apps-releases/releases/latest',
     },
     rating: 5.0,
     downloads: 'New',
@@ -88,20 +87,30 @@ export const productsData: Product[] = [
     bannerUrl: rbDiskCleanerBanner,
     screenshots: [
       rbDiskCleanerBanner,
+      '/store/rbdiskcleaner/screens/screen_1.jpg',
+      '/store/rbdiskcleaner/screens/screen_2.jpg',
+      '/store/rbdiskcleaner/screens/screen_3.jpg',
+      '/store/rbdiskcleaner/screens/screen_4.jpg',
     ],
     features: [
-      'Smart Scan & 7-Day Recovery Vault: Safely clears Windows temp, browser caches, dev caches, and leftovers with a Folder-Style Category Grid and 1-Click Undo.',
-      'Exact & Similar Photo Finder: SHA-256 exact deduplication plus offline perceptual (dHash) Similar & Burst-Shot Photo detection with live image thumbnails and Keep Highest Quality.',
-      'Visual Disk Map & "What Grew?" Diff: Interactive treemap with Explorer breadcrumbs, protected Windows folder locks, in-app file previewer, and folder-growth snapshots.',
-      'Shrink Without Deleting (NTFS LZX & CompactOS): Transparently compress heavy game/project folders or Windows OS files (saving 2–4 GB on C:) with 100% reversibility.',
-      'Smart Downloads Organizer: Dry-run preview sorts cluttered Downloads into clean folders by file type with built-in 1-Click Undo.',
-      'S.M.A.R.T. Drive Health & Privacy Tools: Real-time SSD/HDD health, temperature & wear tracking, Windows Privacy Trace Sweeper, and Secure 3-Pass File Shredder.',
-      'Zero-Setup Phone & USB Offloader: Visual media grid for Android (MTP) and iPhone (PTP) backups plus USB/SD drive inspection — 100% offline with zero telemetry.'
+      'Smart Scan & 7-Day Recovery Vault (Windows & Android): Safely clears caches, WhatsApp/Telegram clutter, screenshots, and leftovers with 1-tap Undo for 7 days.',
+      'Hardware Video & Photo Space Shrinker (Android): GPU-accelerated H.264 video compression (480p / 720p / 1080p) plus interactive manual & 1-tap Auto Photo Shrinker.',
+      'Exact & Similar/Burst Photo Finder: Offline perceptual (dHash) Similar & Burst-Shot Photo detection with live thumbnails and automatic Keep Best.',
+      'Visual Disk Map & "What Grew?" Diff: Proportional storage treemap and folder-growth snapshots across both Windows and Android.',
+      'Heavy & Unused Apps + Smart Downloads Organizer: Spot largest apps & cache on Android, and organize messy Downloads folders with dry-run preview & 1-tap Undo.',
+      'Shrink Without Deleting on Windows (NTFS LZX & CompactOS): Transparently compress heavy folders or Windows OS files (saving 2–4 GB) with 100% reversibility.',
+      'S.M.A.R.T. Drive Health, Privacy Sweeper & Phone Offloader (Windows): Real-time SSD/HDD health & temperature tracking plus zero-setup Android/iPhone backup.'
     ],
     privacyPolicyUrl: '/privacy/rb-disk-cleaner',
     supportUrl: '/support/rb-disk-cleaner',
-    size: '2.90 MB (Setup) / 12.87 MB (Portable)',
+    size: '2.90 MB (Win Setup) / 12.87 MB (Portable) / 27.75 MB (Android)',
     checksums: [
+      {
+        label: 'Android APK (64-bit)',
+        filename: 'RBDiskCleaner_android.apk',
+        sha256: '5F10B0A89F8A1CE34629FECA3F43C8012044A6B7D6B4BC7C33EB207FBE44BF58',
+        size: '27.75 MB',
+      },
       {
         label: 'Windows Setup Installer',
         filename: 'DiskCleaner_2.1.0_x64-setup.exe',
@@ -117,15 +126,27 @@ export const productsData: Product[] = [
     ],
     developer: 'RBTECHS TEAM',
     ageRating: '4+',
-    version: '2.1.0',
-    releaseDate: '2026-12-30',
+    version: '2.1.0 (Win) / 1.0.0 (Android)',
+    releaseDate: '2027-01-01',
     languages: ['English'],
     systemRequirements: {
-      'Windows': { os: 'Windows 10 (v1809+) / Windows 11 (64-bit)', ram: '2 GB minimum (4 GB recommended)', storage: '15 MB', architecture: 'x64 (Built-in Edge WebView2)' }
+      'Windows': { os: 'Windows 10 (v1809+) / Windows 11 (64-bit)', ram: '2 GB minimum (4 GB recommended)', storage: '15 MB', architecture: 'x64 (Built-in Edge WebView2)' },
+      'Android': { os: 'Android 7.0 or higher', ram: '2 GB minimum', storage: '50 MB', architecture: 'arm64-v8a' }
     },
     changelog: [
       {
-        version: '2.1.0',
+        version: '1.0.0 (Android)',
+        date: '2027-01-01',
+        changes: [
+          'Official Android v1.0.0 Release (27.75 MB split APK) — 100% free, offline, zero ads, zero fake RAM boosters',
+          'Sky Light & Starry Night OLED Dark themes with transparent glass logo and animated cleaning mascot',
+          'WhatsApp & Telegram deep cleaner, offline Burst/Similar Photo Finder (dHash), Screenshots, Large Files & Safe Junk',
+          'Hardware-accelerated H.264 Video Shrinker (480p/720p/1080p) + interactive Visual Photo Picker & 1-Tap Auto Photo Shrinker',
+          'Visual Disk Map, "What Grew?" growth tracker, Heavy & Unused Apps inspector, Smart Downloads Organizer, and 7-Day Recovery Vault'
+        ]
+      },
+      {
+        version: '2.1.0 (Windows)',
         date: '2026-12-30',
         changes: [
           'Offline Similar & Burst-Shot Photo Finder with live thumbnails and Keep Highest Quality',
@@ -178,6 +199,11 @@ export const productsData: Product[] = [
     bannerUrl: rbShareBanner,
     screenshots: [
       rbShareBanner,
+      '/store/rbshare/screens/screen_1.jpg',
+      '/store/rbshare/screens/screen_2.jpg',
+      '/store/rbshare/screens/screen_3.jpg',
+      '/store/rbshare/screens/screen_4.jpg',
+      '/store/rbshare/screens/screen_5.jpg',
     ],
     features: [
       'Fast Offline Wi-Fi Sharing: Send photos, videos, apps, documents, and entire folders directly between Android and Windows with zero mobile data.',
@@ -259,12 +285,14 @@ export const productsData: Product[] = [
     iconUrl: rbAudioExtractorLogo,
     bannerUrl: rbAudioExtractorBanner,
     screenshots: [
+      '/store/rbaudioextractor/screens/screen_1.jpg',
+      '/store/rbaudioextractor/screens/screen_2.jpg',
+      '/store/rbaudioextractor/screens/screen_3.jpg',
+      '/store/rbaudioextractor/screens/screen_4.jpg',
       rbAudioExtractorMainUi,
       rbAudioExtractorProFx,
       rbAudioExtractorTrim,
       rbAudioExtractorTagEdit,
-      rbAudioExtractorInAppPlay,
-      rbAudioExtractorWhiteTheme,
     ],
     features: [
       'Fast Offline Conversion (Windows & Android): Extract MP3 (320/256/192/128 kbps), M4A Fast Copy, FLAC Lossless, WAV, AAC, or OGG—plus convert WhatsApp voice notes (.opus/.ogg).',

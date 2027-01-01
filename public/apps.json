@@ -1,6 +1,34 @@
 {
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "apps": [
+    {
+      "id": "rb_diskcleaner_android",
+      "name": "RB DiskCleaner",
+      "developer": "RBTECHS",
+      "tagline": "Smart Storage Cleaner & Media Shrinker",
+      "description": "Free up gigabytes offline on Android with zero ads or fake RAM boosters. Clean WhatsApp clutter, burst/similar photos, screenshots, and large files safely with a 7-Day Recovery Vault, Visual Disk Map, Heavy Apps inspector, Smart Downloads Organizer, and hardware-accelerated Video & Photo Shrinker.",
+      "whats_new": "Official v1.0.0 Android release: Sky Light & Starry Night themes, animated cleaning mascot, WhatsApp & burst photo cleaner, hardware Media3 Video Shrinker, interactive Photo Shrinker, Visual Disk Map, and 7-Day Recovery Vault.",
+      "category": "Tools & Storage",
+      "platform": "android",
+      "version": "1.0.0",
+      "size": "27.8 MB",
+      "rating": 5.0,
+      "downloads": "New",
+      "featured": true,
+      "package_name": "com.rbtechs.rb_disk_cleaner",
+      "icon": "cleaner",
+      "icon_url": "https://rbtechs.online/store/rbdiskcleaner/icon.png",
+      "banner_url": "https://rbtechs.online/store/rbdiskcleaner/banner.jpg",
+      "screenshots": [
+        "https://rbtechs.online/store/rbdiskcleaner/screens/screen_1.jpg",
+        "https://rbtechs.online/store/rbdiskcleaner/screens/screen_2.jpg",
+        "https://rbtechs.online/store/rbdiskcleaner/screens/screen_3.jpg",
+        "https://rbtechs.online/store/rbdiskcleaner/screens/screen_4.jpg"
+      ],
+      "accent_hex": 4278221567,
+      "coming_soon": false,
+      "download_url": "https://github.com/RB-TECHS/rb-apps-releases/releases/latest/download/RBDiskCleaner_android.apk"
+    },
     {
       "id": "rbshare_android",
       "name": "RBSHARE",
@@ -20,7 +48,11 @@
       "icon_url": "https://rbtechs.online/store/rbshare/icon.png",
       "banner_url": "https://rbtechs.online/store/rbshare/banner.jpg",
       "screenshots": [
-        "https://rbtechs.online/store/rbshare/banner.jpg"
+        "https://rbtechs.online/store/rbshare/screens/screen_1.jpg",
+        "https://rbtechs.online/store/rbshare/screens/screen_2.jpg",
+        "https://rbtechs.online/store/rbshare/screens/screen_3.jpg",
+        "https://rbtechs.online/store/rbshare/screens/screen_4.jpg",
+        "https://rbtechs.online/store/rbshare/screens/screen_5.jpg"
       ],
       "accent_hex": 4278355143,
       "coming_soon": false,
@@ -45,10 +77,10 @@
       "icon_url": "https://rbtechs.online/store/rbaudioextractor/icon.png",
       "banner_url": "https://rbtechs.online/store/rbaudioextractor/banner.jpg",
       "screenshots": [
-        "https://rbtechs.online/store/rbaudioextractor/shot1.jpg",
-        "https://rbtechs.online/store/rbaudioextractor/shot2.jpg",
-        "https://rbtechs.online/store/rbaudioextractor/shot3.jpg",
-        "https://rbtechs.online/store/rbaudioextractor/shot4.jpg"
+        "https://rbtechs.online/store/rbaudioextractor/screens/screen_1.jpg",
+        "https://rbtechs.online/store/rbaudioextractor/screens/screen_2.jpg",
+        "https://rbtechs.online/store/rbaudioextractor/screens/screen_3.jpg",
+        "https://rbtechs.online/store/rbaudioextractor/screens/screen_4.jpg"
       ],
       "accent_hex": 4278216396,
       "coming_soon": false,
@@ -124,7 +156,11 @@
       "icon_url": "https://rbtechs.online/store/rbshare/icon.png",
       "banner_url": "https://rbtechs.online/store/rbshare/banner.jpg",
       "screenshots": [
-        "https://rbtechs.online/store/rbshare/banner.jpg"
+        "https://rbtechs.online/store/rbshare/screens/screen_1.jpg",
+        "https://rbtechs.online/store/rbshare/screens/screen_2.jpg",
+        "https://rbtechs.online/store/rbshare/screens/screen_3.jpg",
+        "https://rbtechs.online/store/rbshare/screens/screen_4.jpg",
+        "https://rbtechs.online/store/rbshare/screens/screen_5.jpg"
       ],
       "accent_hex": 4278355143,
       "coming_soon": false,

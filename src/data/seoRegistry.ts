@@ -26,11 +26,11 @@ export const SEO_REGISTRY: Record<string, PageSeoMetadata> = {
   },
   '/products/rb-disk-cleaner': {
     path: '/products/rb-disk-cleaner',
-    title: 'Download RB DiskCleaner (Free) - Windows Cleaner | RBTECHS',
-    h1: 'RB DiskCleaner - Safe Windows Storage Cleaner & Analyzer',
-    description: 'Download RB DiskCleaner for Windows 10/11. 100% offline storage analyzer, exact & similar photo finder, NTFS folder shrinker, phone backup & 7-day undo vault.',
-    keywords: 'RB DiskCleaner, Windows disk cleaner, duplicate photo finder, similar photo finder, storage analyzer, treemap, NTFS compression, CompactOS, free disk space, RBTECHS',
-    image: 'https://rbtechs.online/apps/rb-disk-cleaner/banner.png'
+    title: 'Download RB DiskCleaner (Free) - Windows & Android Cleaner | RBTECHS',
+    h1: 'RB DiskCleaner - Safe Storage Cleaner & Media Shrinker',
+    description: 'Download RB DiskCleaner for Windows 10/11 and Android. 100% offline storage analyzer, WhatsApp & burst photo cleaner, hardware video & photo shrinker, visual disk map & 7-day undo vault.',
+    keywords: 'RB DiskCleaner, Windows disk cleaner, Android storage cleaner, WhatsApp cleaner, duplicate photo finder, video compressor Android, visual disk map, CompactOS, free disk space, RBTECHS',
+    image: 'https://rbtechs.online/store/rbdiskcleaner/banner.jpg'
   },
   '/products/rb-share': {
     path: '/products/rb-share',

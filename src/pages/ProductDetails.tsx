@@ -489,6 +489,7 @@ export default function ProductDetails() {
                   <img
                     src={img}
                     alt={`${product.name} screenshot ${index + 1}`}
+                    loading="lazy"
                     className="h-64 sm:h-80 w-auto object-cover"
                   />
                 </button>
