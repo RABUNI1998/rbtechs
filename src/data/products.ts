@@ -82,7 +82,12 @@ export const productsData: Product[] = [
     downloads: 'New',
     featured: true,
     iconUrl: '/store/rbdownloader/icon.png',
-    screenshots: [],
+    screenshots: [
+      '/store/rbdownloader/screens/screen_1.jpg',
+      '/store/rbdownloader/screens/screen_2.jpg',
+      '/store/rbdownloader/screens/screen_3.jpg',
+      '/store/rbdownloader/screens/screen_4.jpg',
+    ],
     features: [
       'Save from 1,000+ Websites: Paste any public link or tap Share from another app to save HD/4K MP4 videos or MP3/M4A audio with cover art.',
       'Ad-Free Watch Tab: Search YouTube, browse trending videos for your country, get personalized feeds, and watch smoothly without ads.',
@@ -93,7 +98,15 @@ export const productsData: Product[] = [
     ],
     privacyPolicyUrl: '/privacy/general',
     supportUrl: '/contact',
-    size: '72.6 MB (Android)',
+    size: '74.0 MB (Android)',
+    checksums: [
+      {
+        label: 'Android APK (64-bit)',
+        filename: 'RBDownloader_android.apk',
+        sha256: '732D930B5472F02757BE735123FEA746F9468EE080796AD5AC0DEDA183DBEFBE',
+        size: '73.99 MB',
+      },
+    ],
     developer: 'RBTECHS TEAM',
     ageRating: '4+',
     version: '1.0.0',
@@ -460,7 +473,15 @@ export const productsData: Product[] = [
     ],
     privacyPolicyUrl: '/privacy/rb-player',
     supportUrl: '/support/rb-player',
-    size: '52.60 MB',
+    size: '52.60 MB (Windows) / 39.02 MB (Android)',
+    checksums: [
+      {
+        label: 'Android APK (64-bit)',
+        filename: 'RBPLAYER_android.apk',
+        sha256: '02E2BF5E0F21DFFF81568449440971FD63512F0187F294C075A70B8C5672D16F',
+        size: '39.02 MB',
+      },
+    ],
     developer: 'RBTECHS TEAM',
     ageRating: '4+',
     version: '1.2.1',

@@ -151,8 +151,14 @@ const routesSeo = [
           "operatingSystem": "Android 7.0+",
           "applicationCategory": "MultimediaApplication",
           "softwareVersion": "1.0.0",
-          "fileSize": "72.6 MB",
+          "fileSize": "74.0 MB",
           "image": "https://rbtechs.online/store/rbdownloader/icon.png",
+          "screenshot": [
+            "https://rbtechs.online/store/rbdownloader/screens/screen_1.jpg",
+            "https://rbtechs.online/store/rbdownloader/screens/screen_2.jpg",
+            "https://rbtechs.online/store/rbdownloader/screens/screen_3.jpg",
+            "https://rbtechs.online/store/rbdownloader/screens/screen_4.jpg"
+          ],
           "offers": {
             "@type": "Offer",
             "price": "0",
