@@ -24,6 +24,14 @@ export const SEO_REGISTRY: Record<string, PageSeoMetadata> = {
     keywords: 'RBTECHS apps, download apps, RB DiskCleaner, RBShare, RB Player, RB Audio Extractor, Windows utilities, Android software, app store',
     image: 'https://rbtechs.online/og-image.png'
   },
+  '/products/rb-downloader': {
+    path: '/products/rb-downloader',
+    title: 'Download RB Downloader (Free) - Video & Audio Saver | RBTECHS',
+    h1: 'RB Downloader - Fast Video & Audio Downloader for Android',
+    description: 'Download RB Downloader for Android. Save HD/4K MP4 videos and MP3 audio from 1,000+ websites with ad-free Watch feeds, playlists, and background floating audio player.',
+    keywords: 'RB Downloader, Android video downloader, MP3 downloader, ad-free watch, offline video saver, RBTECHS',
+    image: 'https://rbtechs.online/store/rbdownloader/icon.png'
+  },
   '/products/rb-disk-cleaner': {
     path: '/products/rb-disk-cleaner',
     title: 'Download RB DiskCleaner (Free) - Windows & Android Cleaner | RBTECHS',

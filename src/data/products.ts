@@ -69,6 +69,63 @@ export interface Product {
 
 export const productsData: Product[] = [
   {
+    id: 'rb-downloader',
+    name: 'RB Downloader',
+    category: 'Media & Video',
+    description: 'Fast universal video & audio downloader for Android with ad-free Watch feed, playlists, subscriptions, and background floating audio player.',
+    longDescription: 'RB Downloader is a fast, clean, ad-free Android app for saving publicly accessible videos and audio from 1,000+ websites for personal offline viewing.\n\nPaste any link on the Home screen to save HD/4K MP4 videos or MP3/M4A music with embedded cover art, or browse the built-in Watch tab with country-based feeds, channel Subscriptions, Watch Later, Favorites, and imported playlists.\n\nIncludes a redesigned Downloads queue, built-in offline Video & Audio players with a draggable floating mini-player bubble, automatic pausing for phone calls and other apps, 1-tap Open in RB Player, and the shared RB Apps Store.\n\nPersonal Use Notice: RB Downloader saves publicly accessible, non-DRM media for personal offline viewing. Please respect creators and copyright rules.',
+    platforms: ['Android (GitHub)'],
+    downloadUrls: {
+      'Android (GitHub)': 'https://github.com/RB-TECHS/rb-apps-releases/releases/latest/download/RBDownloader_android.apk',
+    },
+    rating: 5.0,
+    downloads: 'New',
+    featured: true,
+    iconUrl: '/store/rbdownloader/icon.png',
+    screenshots: [],
+    features: [
+      'Save from 1,000+ Websites: Paste any public link or tap Share from another app to save HD/4K MP4 videos or MP3/M4A audio with cover art.',
+      'Ad-Free Watch Tab: Search YouTube, browse trending videos for your country, get personalized feeds, and watch smoothly without ads.',
+      'Subscriptions & Playlists: Follow channels with new-upload alerts, manage Watch Later & Favorites, create playlists, or import public YouTube playlists.',
+      'Background Audio & Floating Bubble: Keep listening while using other tabs with a draggable square floating mini-player that pauses automatically for phone calls.',
+      'Redesigned Downloads Queue: Compact Live/Saved/Retry filters with background progress notifications and instant offline playback.',
+      '1-Tap Open in RB Player & RB Store: Hand off saved videos or songs straight into RB Player, or install RBTECHS apps directly from the built-in store.'
+    ],
+    privacyPolicyUrl: '/privacy/general',
+    supportUrl: '/contact',
+    size: '72.6 MB (Android)',
+    developer: 'RBTECHS TEAM',
+    ageRating: '4+',
+    version: '1.0.0',
+    releaseDate: '2027-01-01',
+    languages: ['English'],
+    systemRequirements: {
+      'Android': { os: 'Android 7.0 or higher', ram: '2 GB minimum', storage: '120 MB', architecture: 'arm64-v8a' }
+    },
+    changelog: [
+      {
+        version: '1.0.0',
+        date: '2027-01-01',
+        changes: [
+          'Official v1.0.0 Android release with the new Glossy Red Glass icon',
+          'Paste Link Home screen, redesigned compact Downloads queue, and plain-English helpful error messages',
+          'Watch tab with fast ad-free streaming, Related Videos, Country feed, Subscriptions & Playlists',
+          'Background Audio Player with draggable floating square bubble, automatic phone call pausing, and 1-tap Open in RB Player'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: 'Does RB Downloader work offline after saving videos?',
+        answer: 'Yes! Once a video or MP3 finishes downloading, it appears in the Saved tab and plays 100% offline with the built-in Video & Audio players or RB Player.'
+      },
+      {
+        question: 'Why does RB Downloader pause audio when I get a call?',
+        answer: 'RB Downloader respects Android audio focus, so it automatically pauses for incoming or outgoing phone calls, other audio apps, and unplugged headphones.'
+      }
+    ]
+  },
+  {
     id: 'rb-disk-cleaner',
     name: 'RB DiskCleaner',
     category: 'System Utilities',

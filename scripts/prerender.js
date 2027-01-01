@@ -128,6 +128,45 @@ const routesSeo = [
 
   // --- PRODUCTS ---
   {
+    path: '/products/rb-downloader',
+    title: 'Download RB Downloader (Free) - Video & Audio Saver | RBTECHS',
+    h1: 'RB Downloader - Fast Video & Audio Downloader for Android',
+    description: 'Download RB Downloader for Android. Save HD/4K MP4 videos and MP3 audio from 1,000+ websites with ad-free Watch feeds, playlists, and background floating audio player.',
+    keywords: 'RB Downloader, Android video downloader, MP3 downloader, ad-free watch, offline video saver, RBTECHS',
+    image: 'https://rbtechs.online/store/rbdownloader/icon.png',
+    schema: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://rbtechs.online/" },
+            { "@type": "ListItem", "position": 2, "name": "App Store", "item": "https://rbtechs.online/products" },
+            { "@type": "ListItem", "position": 3, "name": "RB Downloader", "item": "https://rbtechs.online/products/rb-downloader" }
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "RB Downloader",
+          "operatingSystem": "Android 7.0+",
+          "applicationCategory": "MultimediaApplication",
+          "softwareVersion": "1.0.0",
+          "fileSize": "72.6 MB",
+          "image": "https://rbtechs.online/store/rbdownloader/icon.png",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock"
+          },
+          "author": { "@type": "Organization", "name": "RBTECHS TEAM", "url": "https://rbtechs.online/" },
+          "description": "Fast universal video & audio downloader for Android with ad-free Watch feed, playlists, subscriptions, and background floating audio player.",
+          "downloadUrl": "https://github.com/RB-TECHS/rb-apps-releases/releases/latest/download/RBDownloader_android.apk"
+        }
+      ]
+    }
+  },
+  {
     path: '/products/rb-disk-cleaner',
     title: 'Download RB DiskCleaner (Free) - Windows Cleaner | RBTECHS',
     h1: 'RB DiskCleaner - Safe Windows Storage Cleaner & Analyzer',
