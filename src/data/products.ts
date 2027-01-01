@@ -103,7 +103,7 @@ export const productsData: Product[] = [
     ],
     privacyPolicyUrl: '/privacy/rb-disk-cleaner',
     supportUrl: '/support/rb-disk-cleaner',
-    size: '2.90 MB (Win Setup) / 12.87 MB (Portable) / 27.75 MB (Android)',
+    size: '3.07 MB (Win Setup) / 12.99 MB (Portable) / 27.75 MB (Android)',
     checksums: [
       {
         label: 'Android APK (64-bit)',
@@ -114,14 +114,14 @@ export const productsData: Product[] = [
       {
         label: 'Windows Setup Installer',
         filename: 'DiskCleaner_2.1.0_x64-setup.exe',
-        sha256: '5E8B72FA1440E876A65E8190CB74A4CDC7F3487B844B123F0E873BB982C5A674',
-        size: '2.90 MB',
+        sha256: '8E12B009AB496DC4DDD35421E152833A7056DEDF887940A43E4421BD0A16EDE8',
+        size: '3.07 MB',
       },
       {
         label: 'Windows Portable EXE',
         filename: 'DiskCleaner-2.1.0-Portable.exe',
-        sha256: '9A683CC091A516E8274535BD1DC8FFD21EB9F1F0C4F1C1720144E4286966CF4F',
-        size: '12.87 MB',
+        sha256: '1B47C673DD88CAD7A8C29AFAD6A1B206D2F154EEF7D0A3D966E6442060669AF9',
+        size: '12.99 MB',
       },
     ],
     developer: 'RBTECHS TEAM',
@@ -216,19 +216,19 @@ export const productsData: Product[] = [
     ],
     privacyPolicyUrl: '/privacy/rb-share',
     supportUrl: '/support/rb-share',
-    size: '12.11 MB (Windows) / 33.77 MB (Android)',
+    size: '12.12 MB (Windows) / 34.35 MB (Android)',
     checksums: [
       {
         label: 'Windows Setup Installer',
         filename: 'RBShare_Setup_1.0.0.exe',
-        sha256: 'D7EA90ADCCC040282316CBAD3EFC6A9571ADF0574D1B2CFC5233F484FDAC701E',
-        size: '12.11 MB',
+        sha256: '00D3DAFAF26985C729C565429D3E7EED39B37E5B20AA805011556BD3791CF6F6',
+        size: '12.12 MB',
       },
       {
         label: 'Android APK (64-bit)',
         filename: 'RBShare_android.apk',
-        sha256: 'E297BBD463D9FA754A73EC072AF58CDC97CF23A3CBF0022E499A8801A8B166B7',
-        size: '33.77 MB',
+        sha256: '6144F241EE149C8B94FFE643915C73C86579D27D2D11522901AFE51FA5764A99',
+        size: '34.35 MB',
       },
     ],
     developer: 'RBTECHS TEAM',
